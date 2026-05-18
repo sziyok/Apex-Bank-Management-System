@@ -1,0 +1,8866 @@
+prompt --application/set_environment
+set define off verify off feedback off
+whenever sqlerror exit sql.sqlcode rollback
+--------------------------------------------------------------------------------
+--
+-- Oracle APEX export file
+--
+-- You should run this script using a SQL client connected to the database as
+-- the owner (parsing schema) of the application or as a database user with the
+-- APEX_ADMINISTRATOR_ROLE role.
+--
+-- This export file has been automatically generated. Modifying this file is not
+-- supported by Oracle and can lead to unexpected application and/or instance
+-- behavior now or in the future.
+--
+-- NOTE: Calls to apex_application_install override the defaults below.
+--
+--------------------------------------------------------------------------------
+begin
+wwv_flow_imp.import_begin (
+ p_version_yyyy_mm_dd=>'2026.03.30'
+,p_release=>'26.1.0'
+,p_default_workspace_id=>134426109699595452770
+,p_default_application_id=>200163
+,p_default_id_offset=>0
+,p_default_owner=>'WKSP_SZIYOK'
+);
+end;
+/
+ 
+prompt APPLICATION 200163 - Apex Bank
+--
+-- Application Export:
+--   Application:     200163
+--   Name:            Apex Bank
+--   Date and Time:   11:33 Monday May 18, 2026
+--   Exported By:     230107189@SDU.EDU.KZ
+--   Flashback:       0
+--   Export Type:     Application Export
+--     Pages:                     15
+--       Items:                   28
+--       Validations:             23
+--       Processes:                9
+--       Regions:                 60
+--       Buttons:                 12
+--       Dynamic Actions:          3
+--     Shared Components:
+--       Logic:
+--         Build Options:          1
+--       Navigation:
+--         Lists:                  2
+--         Breadcrumbs:            1
+--           Entries:             12
+--       Security:
+--         Authentication:         1
+--         Authorization:          3
+--         ACL Roles:              2
+--       User Interface:
+--         Themes:                 1
+--         Templates:
+--       PWA:
+--       Globalization:
+--       Reports:
+--       E-Mail:
+--     Supporting Objects:  Included
+--   Version:         26.1.0
+--   Instance ID:     63113759365424
+--
+
+prompt --application/delete_application
+begin
+wwv_flow_imp.remove_flow(wwv_flow.g_flow_id);
+end;
+/
+prompt --application/create_application
+begin
+wwv_imp_workspace.create_flow(
+ p_id=>wwv_flow.g_flow_id
+,p_owner=>nvl(wwv_flow_application_install.get_schema,'WKSP_SZIYOK')
+,p_name=>nvl(wwv_flow_application_install.get_application_name,'Apex Bank')
+,p_alias=>nvl(wwv_flow_application_install.get_application_alias,'APEX-BANK')
+,p_page_view_logging=>'YES'
+,p_page_protection_enabled_y_n=>'Y'
+,p_checksum_salt=>'057A56DCDBE67077B8E2D8D7E051EC1CD5236BAE34F301F9FBDF76CA69F89963'
+,p_bookmark_checksum_function=>'SH512'
+,p_compatibility_mode=>'24.2'
+,p_flow_language=>'en'
+,p_flow_language_derived_from=>'FLOW_PRIMARY_LANGUAGE'
+,p_allow_feedback_yn=>'Y'
+,p_date_format=>'DS'
+,p_timestamp_format=>'DS'
+,p_timestamp_tz_format=>'DS'
+,p_flow_image_prefix=>nvl(wwv_flow_application_install.get_image_prefix,'')
+,p_authentication_id=>wwv_flow_imp.id(163968829773220389454)
+,p_application_tab_set=>0
+,p_logo_type=>'T'
+,p_logo_text=>'Apex Bank'
+,p_proxy_server=>nvl(wwv_flow_application_install.get_proxy,'')
+,p_no_proxy_domains=>nvl(wwv_flow_application_install.get_no_proxy_domains,'')
+,p_flow_version=>'Release 1.0'
+,p_flow_status=>'AVAILABLE_W_EDIT_LINK'
+,p_exact_substitutions_only=>'Y'
+,p_browser_cache=>'N'
+,p_browser_frame=>'D'
+,p_rejoin_existing_sessions=>'N'
+,p_csv_encoding=>'Y'
+,p_modernization_available=>'Y'
+,p_substitution_string_01=>'APP_NAME'
+,p_substitution_value_01=>'Apex Bank'
+,p_created_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20260517071608Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_last_updated_by=>'230107189@SDU.EDU.KZ'
+,p_file_prefix=>nvl(wwv_flow_application_install.get_static_app_file_prefix,'')
+,p_files_version=>6
+,p_version_scn=>'15769599258527'
+,p_print_server_type=>'INSTANCE'
+,p_file_storage=>'DB'
+,p_is_pwa=>'Y'
+,p_pwa_is_installable=>'N'
+,p_pwa_is_push_enabled=>'N'
+,p_theme_id=>42
+,p_home_url=>'f?p=&APP_ID.:1:&APP_SESSION.::&DEBUG.:::'
+,p_login_url=>'f?p=&APP_ID.:LOGIN:&APP_SESSION.::&DEBUG.:::'
+,p_theme_style_by_user_pref=>false
+,p_built_with_love=>false
+,p_global_page_id=>0
+,p_navigation_list_id=>wwv_flow_imp.id(163968830547960389455)
+,p_navigation_list_position=>'SIDE'
+,p_navigation_list_template_id=>2467739217141810545
+,p_nav_list_template_options=>'#DEFAULT#:t-TreeNav--styleA:js-navCollapsed--hidden'
+,p_nav_bar_type=>'LIST'
+,p_nav_bar_list_id=>wwv_flow_imp.id(163968831797492389458)
+,p_nav_bar_list_template_id=>2847543055748234966
+,p_nav_bar_template_options=>'#DEFAULT#'
+);
+end;
+/
+prompt --application/plugin_settings
+begin
+wwv_flow_imp_shared.create_plugin_setting(
+ p_id=>wwv_flow_imp.id(163968825298729389450)
+,p_plugin_type=>'DYNAMIC ACTION'
+,p_plugin=>'NATIVE_OPEN_AI_ASSISTANT'
+,p_version_scn=>'15763327343925'
+,p_created_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_updated_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_shared.create_plugin_setting(
+ p_id=>wwv_flow_imp.id(163968825507509389451)
+,p_plugin_type=>'ITEM TYPE'
+,p_plugin=>'NATIVE_COLOR_PICKER'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'display_as', 'POPUP',
+  'mode', 'FULL')).to_clob
+,p_version_scn=>'15763327343929'
+,p_created_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_updated_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_shared.create_plugin_setting(
+ p_id=>wwv_flow_imp.id(163968825878049389451)
+,p_plugin_type=>'ITEM TYPE'
+,p_plugin=>'NATIVE_DATE_PICKER_APEX'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'appearance_behavior', 'MONTH-PICKER:YEAR-PICKER:TODAY-BUTTON',
+  'days_outside_month', 'VISIBLE',
+  'show_on', 'FOCUS',
+  'time_increment', '15')).to_clob
+,p_version_scn=>'15763327343937'
+,p_created_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_updated_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_shared.create_plugin_setting(
+ p_id=>wwv_flow_imp.id(163968826178959389451)
+,p_plugin_type=>'ITEM TYPE'
+,p_plugin=>'NATIVE_GEOCODED_ADDRESS'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'background', 'default',
+  'display_as', 'LIST',
+  'map_preview', 'POPUP:ITEM',
+  'match_mode', 'RELAX_HOUSE_NUMBER',
+  'show_coordinates', 'N')).to_clob
+,p_version_scn=>'15763327343955'
+,p_created_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_updated_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_shared.create_plugin_setting(
+ p_id=>wwv_flow_imp.id(163968826408556389451)
+,p_plugin_type=>'ITEM TYPE'
+,p_plugin=>'NATIVE_SELECT_MANY'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'display_values_as', 'separated')).to_clob
+,p_version_scn=>'15763327343970'
+,p_created_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_updated_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_shared.create_plugin_setting(
+ p_id=>wwv_flow_imp.id(163968826786444389451)
+,p_plugin_type=>'ITEM TYPE'
+,p_plugin=>'NATIVE_SINGLE_CHECKBOX'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'checked_value', 'Y',
+  'unchecked_value', 'N')).to_clob
+,p_version_scn=>'15763327343985'
+,p_created_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_updated_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_shared.create_plugin_setting(
+ p_id=>wwv_flow_imp.id(163968827032007389452)
+,p_plugin_type=>'ITEM TYPE'
+,p_plugin=>'NATIVE_STAR_RATING'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'default_icon', 'fa-star',
+  'tooltip', '#VALUE#')).to_clob
+,p_version_scn=>'15763327344003'
+,p_created_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_updated_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_shared.create_plugin_setting(
+ p_id=>wwv_flow_imp.id(163968827327114389452)
+,p_plugin_type=>'ITEM TYPE'
+,p_plugin=>'NATIVE_YES_NO'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'display_style', 'SWITCH_CB',
+  'off_value', 'N',
+  'on_value', 'Y')).to_clob
+,p_version_scn=>'15763327344019'
+,p_created_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_updated_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_shared.create_plugin_setting(
+ p_id=>wwv_flow_imp.id(163968827624967389452)
+,p_plugin_type=>'PROCESS TYPE'
+,p_plugin=>'NATIVE_GEOCODING'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'match_mode', 'RELAX_HOUSE_NUMBER')).to_clob
+,p_version_scn=>'15763327344036'
+,p_created_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_updated_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_shared.create_plugin_setting(
+ p_id=>wwv_flow_imp.id(163968827917666389452)
+,p_plugin_type=>'REGION TYPE'
+,p_plugin=>'NATIVE_DISPLAY_SELECTOR'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'include_slider', 'Y')).to_clob
+,p_version_scn=>'15763327344049'
+,p_created_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_updated_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_shared.create_plugin_setting(
+ p_id=>wwv_flow_imp.id(163968828240889389453)
+,p_plugin_type=>'REGION TYPE'
+,p_plugin=>'NATIVE_IR'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'actions_menu_structure', 'IG')).to_clob
+,p_version_scn=>'15763327344063'
+,p_created_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_updated_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_shared.create_plugin_setting(
+ p_id=>wwv_flow_imp.id(163968828563651389453)
+,p_plugin_type=>'REGION TYPE'
+,p_plugin=>'NATIVE_MAP_REGION'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'use_vector_tile_layers', 'Y')).to_clob
+,p_version_scn=>'15763327344074'
+,p_created_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_updated_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_shared.create_plugin_setting(
+ p_id=>wwv_flow_imp.id(163968828828807389453)
+,p_plugin_type=>'WEB SOURCE TYPE'
+,p_plugin=>'NATIVE_ADFBC'
+,p_version_scn=>'15763327344091'
+,p_created_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_updated_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_shared.create_plugin_setting(
+ p_id=>wwv_flow_imp.id(163968829118392389453)
+,p_plugin_type=>'WEB SOURCE TYPE'
+,p_plugin=>'NATIVE_BOSS'
+,p_version_scn=>'15763327344094'
+,p_created_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_updated_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+end;
+/
+prompt --application/shared_components/navigation/lists/navigation_bar
+begin
+wwv_flow_imp_shared.create_list(
+ p_id=>wwv_flow_imp.id(163968831797492389458)
+,p_name=>'Navigation Bar'
+,p_static_id=>'navigation-bar'
+,p_version_scn=>'15763327344550'
+,p_created_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_updated_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(163968844024569389477)
+,p_list_item_display_sequence=>10
+,p_list_item_link_text=>'&APP_USER.'
+,p_static_id=>'app-user'
+,p_list_item_link_target=>'#'
+,p_list_item_icon=>'fa-user'
+,p_list_text_02=>'has-username'
+,p_list_item_current_type=>'TARGET_PAGE'
+,p_created_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_updated_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(163968844514444389478)
+,p_list_item_display_sequence=>20
+,p_list_item_link_text=>'---'
+,p_static_id=>'list_item'
+,p_list_item_link_target=>'separator'
+,p_list_item_disp_cond_type=>'USER_IS_NOT_PUBLIC_USER'
+,p_parent_list_item_id=>wwv_flow_imp.id(163968844024569389477)
+,p_list_item_current_type=>'TARGET_PAGE'
+,p_created_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_updated_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(163968844905930389478)
+,p_list_item_display_sequence=>30
+,p_list_item_link_text=>'Sign Out'
+,p_static_id=>'sign-out'
+,p_list_item_link_target=>'&LOGOUT_URL.'
+,p_list_item_icon=>'fa-sign-out'
+,p_list_item_disp_cond_type=>'USER_IS_NOT_PUBLIC_USER'
+,p_parent_list_item_id=>wwv_flow_imp.id(163968844024569389477)
+,p_list_item_current_type=>'TARGET_PAGE'
+,p_created_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_updated_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+end;
+/
+prompt --application/shared_components/navigation/lists/navigation_menu
+begin
+wwv_flow_imp_shared.create_list(
+ p_id=>wwv_flow_imp.id(163968830547960389455)
+,p_name=>'Navigation Menu'
+,p_static_id=>'navigation-menu'
+,p_version_scn=>'15767683532510'
+,p_created_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_updated_on=>wwv_flow_imp.dz('20260510141600Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(166541809134584270788)
+,p_list_item_display_sequence=>40
+,p_list_item_link_text=>'Accounts'
+,p_static_id=>'accounts'
+,p_list_item_link_target=>'f?p=&APP_ID.:3:&SESSION.::&DEBUG.::::'
+,p_list_item_icon=>'fa-file-o'
+,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
+,p_list_item_current_for_pages=>'3'
+,p_created_on=>wwv_flow_imp.dz('20260506180347Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506183937Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(166581151718349502440)
+,p_list_item_display_sequence=>90
+,p_list_item_link_text=>'Card Payments'
+,p_static_id=>'card-payments'
+,p_list_item_link_target=>'f?p=&APP_ID.:8:&SESSION.::&DEBUG.::::'
+,p_list_item_icon=>'fa-credit-card'
+,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
+,p_list_item_current_for_pages=>'8'
+,p_created_on=>wwv_flow_imp.dz('20260506212903Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506213949Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(165323033828213697976)
+,p_list_item_display_sequence=>20
+,p_list_item_link_text=>'Customers'
+,p_static_id=>'customers'
+,p_list_item_link_target=>'f?p=&APP_ID.:2:&SESSION.::&DEBUG.::::'
+,p_list_item_icon=>'fa-users'
+,p_security_scheme=>wwv_flow_imp.id(167322953407908128784)
+,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
+,p_list_item_current_for_pages=>'2'
+,p_created_on=>wwv_flow_imp.dz('20260502172109Z')
+,p_updated_on=>wwv_flow_imp.dz('20260510141523Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(166561734852110229319)
+,p_list_item_display_sequence=>70
+,p_list_item_link_text=>'Deposits'
+,p_static_id=>'deposits'
+,p_list_item_link_target=>'f?p=&APP_ID.:6:&SESSION.::&DEBUG.::::'
+,p_list_item_icon=>'fa-arrow-circle-down'
+,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
+,p_list_item_current_for_pages=>'6'
+,p_created_on=>wwv_flow_imp.dz('20260506194544Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506203307Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(166859616747206155290)
+,p_list_item_display_sequence=>110
+,p_list_item_link_text=>'Employees'
+,p_static_id=>'employees'
+,p_list_item_link_target=>'f?p=&APP_ID.:10:&SESSION.::&DEBUG.::::'
+,p_list_item_icon=>'fa-id-badge'
+,p_security_scheme=>wwv_flow_imp.id(167322953407908128784)
+,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
+,p_list_item_current_for_pages=>'10'
+,p_created_on=>wwv_flow_imp.dz('20260507155752Z')
+,p_updated_on=>wwv_flow_imp.dz('20260510141545Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(163968842497055389474)
+,p_list_item_display_sequence=>10
+,p_list_item_link_text=>'Home'
+,p_static_id=>'home'
+,p_list_item_link_target=>'f?p=&APP_ID.:1:&APP_SESSION.::&DEBUG.:::'
+,p_list_item_icon=>'fa-home'
+,p_list_item_current_type=>'TARGET_PAGE'
+,p_created_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_updated_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(166853040536833279819)
+,p_list_item_display_sequence=>100
+,p_list_item_link_text=>'Loans'
+,p_static_id=>'loans'
+,p_list_item_link_target=>'f?p=&APP_ID.:9:&SESSION.::&DEBUG.::::'
+,p_list_item_icon=>'fa-money'
+,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
+,p_list_item_current_for_pages=>'9'
+,p_created_on=>wwv_flow_imp.dz('20260507152049Z')
+,p_updated_on=>wwv_flow_imp.dz('20260507154540Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(167080410843269306119)
+,p_list_item_display_sequence=>130
+,p_list_item_link_text=>'Profile'
+,p_static_id=>'profile'
+,p_list_item_link_target=>'f?p=&APP_ID.:12:&SESSION.::&DEBUG.::::'
+,p_list_item_icon=>'fa-user-circle'
+,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
+,p_list_item_current_for_pages=>'12'
+,p_created_on=>wwv_flow_imp.dz('20260508114940Z')
+,p_updated_on=>wwv_flow_imp.dz('20260508121258Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(167078446040052560669)
+,p_list_item_display_sequence=>120
+,p_list_item_link_text=>'Reports'
+,p_static_id=>'reports'
+,p_list_item_link_target=>'f?p=&APP_ID.:11:&SESSION.::&DEBUG.::::'
+,p_list_item_icon=>'fa-bar-chart'
+,p_security_scheme=>wwv_flow_imp.id(167322953407908128784)
+,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
+,p_list_item_current_for_pages=>'11'
+,p_created_on=>wwv_flow_imp.dz('20260508113418Z')
+,p_updated_on=>wwv_flow_imp.dz('20260510141600Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(166549381776551474823)
+,p_list_item_display_sequence=>50
+,p_list_item_link_text=>'Transactions'
+,p_static_id=>'transactions'
+,p_list_item_link_target=>'f?p=&APP_ID.:4:&SESSION.::&DEBUG.::::'
+,p_list_item_icon=>'fa-exchange'
+,p_list_item_current_type=>'TARGET_PAGE'
+,p_created_on=>wwv_flow_imp.dz('20260506183747Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506183747Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(166557615942171131103)
+,p_list_item_display_sequence=>60
+,p_list_item_link_text=>'Transfers'
+,p_static_id=>'transfers'
+,p_list_item_link_target=>'f?p=&APP_ID.:5:&SESSION.::&DEBUG.::::'
+,p_list_item_icon=>'fa-exchange'
+,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
+,p_list_item_current_for_pages=>'5'
+,p_created_on=>wwv_flow_imp.dz('20260506192922Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506194148Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(166578109447384801556)
+,p_list_item_display_sequence=>80
+,p_list_item_link_text=>'Withdraw'
+,p_static_id=>'withdraw'
+,p_list_item_link_target=>'f?p=&APP_ID.:7:&SESSION.::&DEBUG.::::'
+,p_list_item_icon=>'fa-arrow-circle-up'
+,p_list_item_current_type=>'COLON_DELIMITED_PAGE_LIST'
+,p_list_item_current_for_pages=>'7'
+,p_created_on=>wwv_flow_imp.dz('20260506212107Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506212800Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+end;
+/
+prompt --application/shared_components/navigation/listentry
+begin
+null;
+end;
+/
+prompt --application/shared_components/files/icons_app_icon_144_rounded_png
+begin
+wwv_flow_imp.g_varchar2_table := wwv_flow_imp.empty_varchar2_table;
+wwv_flow_imp.g_varchar2_table(1) := '89504E470D0A1A0A0000000D4948445200000090000000900806000000E746E2B800000B0E494441547801EC9DDF8B5D5715C7F7FC100C4D2BB5C9C420FEC04AA2A6ADBEA92DD1167CB42F3AE28F48FF084104419ABE0822F84704638D4EFB521F855643';
+wwv_flow_imp.g_varchar2_table(2) := '059F94B61113ACA844E234914293328564667A3EBB5DD3736FCF39F7DCB3D7B9E79EBDD69075CF3EFBE7DADFF599BDF79DFB23ABC17F5C8104051CA004F1BC69080E905390A4800394249F3776809C8124051CA024F9BCB103E40C2429D019A0A451BD71';
+wwv_flow_imp.g_varchar2_table(3) := '360A3840D9847298893840C3E89ECDA80E5036A11C66220ED030BA6733AA03944D2887998803348CEED98CBA7880664877FD896F9F98B0339B5FBF6EDD4A9ACC906FE1C5830374EDFB9B8F5EFBDEE6D9D7CE6C3EBF7D66737F6F77F7F28485F0DC9E752B';
+wwv_flow_imp.g_varchar2_table(4) := '698246E815ADD06EE1C44C0D3808404023C0ACEE87E75757C293FB213C1AFCA79502E815ADD0AE0C54ABC6CA95160A908003340E8C5E24234CC52FA1C0A4D7F3EC9E160210CB2D937370660724B50630A1359AA7F6D5A67DEF00311126D5C619AFA3A700';
+wwv_flow_imp.g_varchar2_table(5) := '9AA3BD5E8FD53DF506D0C176552CADD5437B6EDF0A0011674D62D1D758BD0084C3FADB555F12E4DD2F674D62414CFA98A93A40388AC37D38EB7D76578098109BEE3D54B75407686D3F3C593D94E70EAD401FB1510588431B4BE6D042F9F8D50A101B6254';
+wwv_flow_imp.g_varchar2_table(6) := '5DDA2D570D201CE3D0D6CD0D6FB528058811B1D21A4F0D201CD372CAFBE95701CD58A900A44974BFD279EFA280D6815A05204DA265828A57EFAA4201AD03753240BEFA5444670459F140ADF06A7E324023D0CA5DAC514063154A06C8B7AF9AE88C209B55';
+wwv_flow_imp.g_varchar2_table(7) := '28D5CD2480B40E62A993F0F6DD15488D611240612FF89BC0C2C87F12639806D0C8B573F743585B095F4DD12109A0DCCF3F29C28EA56DEA39A833407C72622C22B99FCD0AA4C4B23340CD2E79A915051C202B91EE699EDD01DADD3DD1934FDEED8814E80E';
+wwv_flow_imp.g_varchar2_table(8) := 'D08826E9AECE5020613170806668EBC5CD0A3840CDFA742B35D4CA016A08F6F6CE5B016BA862BEC801AA410070FEB7B31330D235D5CC673B401508000CE0DC7B742360A4C9ABA86A3ECB019A4200500006704E9C3E1D30D2E4513655DDFCAD0354420040';
+wwv_flow_imp.g_varchar2_table(9) := '00056000478A489347197524DFAFC1FFB71E81003000847B80E15AB68F7EF673F1963AD48D37FEE000C100400006E907BE52FD16A7BB8EDC17A48CBAB76EDFA1BAB28DAF3BDFC28A98014471099F3CF5400014D255469940F4EACD9B5555CCE5990788D5';
+wwv_flow_imp.g_varchar2_table(10) := '87A803CFB1932749361A1051974AD296B455330D1000C8EAD3061E8184BA72A8B6BE959906E8D6EDDB91095951E24DCB0739546F177F6C6CD924CB6A660162F5B975E74E3CF7B0A2CC1B5DD9CAE883BEE66D9F4B7DB300C9D675F8BE23E1CD1BFFEF64B4';
+wwv_flow_imp.g_varchar2_table(11) := 'B5BE959904A8BC62BCF2C717428ABD7EFDB5B8980CBC95451F8678300990AC3E0F9E792268D8F187BE10D8CA2C1EA8CD0124AB0FE01CFBE6B782867DEA3BDF1DE2977F29C63407903CF3021CAD081CFACC3B2F7358DCC64C01C416C356C3EAA3058FF463';
+wwv_flow_imp.g_varchar2_table(12) := '751B3305D09BC5D37609F8ACEBCEDFFF162E9DFD49B4ED677E3BAB7A906DCCDA2A640A20393C376D5F02CE8B3FFE51B8F6D25FA3BD7CFE5CF8FD371E0F94D59124DB585D79AEF966002A1F9E9B82F9CF5F3F1DA1F9F423A7C3C33FF86134D2B4A18C6B9D';
+wwv_flow_imp.g_varchar2_table(13) := '8D711BAB9B4BDB7C3300B51184158655076036BEF8A58326A48F7CFC13112CEA1C144C25641B9B67AB9CEA6274B7E600BAE7D4A9DA20BD71E9526DD9C7BEFC702C6BAA132B140FF24CAF4866FFCF0C4012D4A6B34A135C37AF5E9D094353DF331B8FB482';
+wwv_flow_imp.g_varchar2_table(14) := '1D80E67806F68F172F4E8473E7BF5783E4351DC0271A19B9310310F1E490CBB5CE5841E46F447FFAC5CFC395ADDF44FBCB85A76313298B37350F8CC1DF9A6A8AB3CB3605509BE8B1C2082837FEF3EF80D1EE919FFE2CBEEC41DAED3D054C00C45FA099F2';
+wwv_flow_imp.g_varchar2_table(15) := '91071FE232D380E86BCF3E1730C0E1CAEA34B3615141C690318BAC3CFFBD3B2B1300A53CAD6E0BCEBB7A9ABB9800E8AEF5F585073605DA853B9B30A0098012F4E9DC7408683B3B9BD0D01440375E7E29412A6F5AA5802980AA04D0CEB306A9098086788B';
+wwv_flow_imp.g_varchar2_table(16) := 'C510636AFF32B4E92F7B805E7DE3667CBF3262F04229D7B6C60BA76DDE0B54EE4FC6E08F898C5D2ECB313D3F402352810012483E7A83E13A50706D63BC2788F702B5A95BAEC30715198FB1F1A15C965B3A5B80081C0124907C5D8B7C92B4CF0096572BC6';
+wwv_flow_imp.g_varchar2_table(17) := '646C7CC0973EC71DB2EF2C012260048E0012C8B2C0B3DE1456AEDB352D9F74656C7CC0177CEADADF32B7CB0E20DE7948C0081C0114F1F92832797246917CCD6BD576870F8C8B4FF8A639DE32F4951540BCFE24EF7B26707502CF730EAAEB633A5FB62FCE';
+wwv_flow_imp.g_varchar2_table(18) := '3FD365F80244F8868FD3E563BECF0A2079EA5C15448224E7A03EB7313E2FCF58D326638B8FD3E563BDCF0A20B6097ED3E50C321D14B6B1E93CAD7BD9BEEAC6201FDFF0516BCC65E8678100F53B5DD91A3EB4B1D13810AB13E720CD6DAC69FB2A3B23BE89';
+wwv_flow_imp.g_varchar2_table(19) := 'AFE5B2B1A6B301A8EDABDFB23A696E63B2FA48DF7530C8F6D6D6D7BA7E96293F1B8044540992DC575D3557A1B6AB4F951F39E46507509BA0C84AA1B10AB55D7DDAF835C63A260122501AAB90F5D5071DCD0224AB10AF77753D505B5F7D4C03C4E4795ACD';
+wwv_flow_imp.g_varchar2_table(20) := 'B5CB56C63777D056FA206DD1C6B002F512972B172F06F97E439ED6CB76D46630EAD286BAF4415FA42D9A3980F84656024EE00FAFAF87CF7FF8DE1877B6A3365B19F0509746B4FDC8A1431144FAA46FF22D9929800830DFC80A3C04FEFE7BEE8EB1BEFFEE';
+wwv_flow_imp.g_varchar2_table(21) := '77AE9C876246CD0380093CB4A7DAB1431F0CA4E993BE19837C2B6606A0EDCB97E3D7F91258024EE04963873FB01E2120CD1749B1CA60DC63A439F30860D3EDE98B3CEA02116391B660260022A0FFBAF44A8C27AB0D018F37A507F2040256194C8A49CB99';
+wwv_flow_imp.g_varchar2_table(22) := '873AD49532B9924719F78CC598A473B7EC012290049440020FAB0DE92A0302CE35D4C3A40E698C32EA48FEF49532EA91CF988C4D3A67CB1620CE221C6C09A41C969BE02907997A98E491C6E4BEE94A3D40634CC6C6879C41CA0E20CE207F7EF69978DEE1';
+wwv_flow_imp.g_varchar2_table(23) := '604B20E5B0DC1478ED32C6644BC30740129FB4C719BABF6C00E2A3C4C05236B61302D9556400C0BAB6674BA33D56F60B5FBBF6B96CEDB20188AD0358CA465E8AE0008069F4A1E9578A3FDA6DB301485B18EFAF9D020E503B9DBC568D02DD015A5BBB52D3';
+wwv_flow_imp.g_varchar2_table(24) := 'A7671B52A03B408644CA7EAA098B8103544587E7B556C0016A2D9557AC52A0334047CF5DF0335095A223CC4B89656780D06925841782FF8C5A81BDFDF054CA049200DADD0F7F4819DCDB8E5F812480C26AF015288CFC27318649001DFFE5960334727E52';
+wwv_flow_imp.g_varchar2_table(25) := '63980410DAF9390815C4C6754D3DFF30DB6480765742D2210C27DCC6AB4032402C81BE0A8D1380E3BFDA3A9BEA79324038E0AB102A8CCB34B62F66AC0210AB109DB98D47018DD587D9AA0044475A44D3975BBF0A68C64A0D2088D674AC5F09EDF64E8C88';
+wwv_flow_imp.g_varchar2_table(26) := '9596026A00E1108EF9811A25E6B685342036C4487330558070CC0FD4A8B09CD6476CD401E240BDB7121E5B4E09ED7A454C888DB602EA00E1208EE2304B26F76EC329400C880531E9C38B5E00C2511CDE38BFF5188736EEDD16AF00DA130362D1D7E8BD01';
+wwv_flow_imp.g_varchar2_table(27) := '240E7368632272EFD7C52880E668DFF768BD03C40498C8B1F35B2B4C8A7BB77E1490ED0AADD1BC9F51267B5D08403224936272808449BE5FBB2B404B01A7EFED8AB1A66DA100C9E0808445988A676CC08449B95F9B1588C0EC87A7381CA3E110E0888783';
+wwv_flow_imp.g_varchar2_table(28) := '00248373E580074C1862ACAEAD9D3CB0101E2F1CB46D653D8A341A45608A57D2D10E0D87B4223E430EFFFEB1F984C0819DDFFADD51EB76EEC295033D8AF4FB151B3667E9001A560E1F7D5E051CA07915F3FA130A38401372F8CDBC0A3840F32A964B7DA5';
+wwv_flow_imp.g_varchar2_table(29) := '7938404A425AEDC601B21A79A5793B404A425AEDC601B21A79A5793B404A425AEDC601B21A79A5793B404A42DAE96672A60ED0A41E7E37A7020ED09C8279F54905DE060000FFFF288F27550000000649444154030000D8FF6CE2D8DFE70000000049454E';
+wwv_flow_imp.g_varchar2_table(30) := '44AE426082';
+wwv_flow_imp_shared.create_app_static_file(
+ p_id=>wwv_flow_imp.id(163968833174045389462)
+,p_file_name=>'icons/app-icon-144-rounded.png'
+,p_mime_type=>'image/png'
+,p_file_charset=>'utf-8'
+,p_file_content=>wwv_flow_imp.varchar2_to_blob(wwv_flow_imp.g_varchar2_table)
+,p_created_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_updated_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+end;
+/
+prompt --application/shared_components/files/icons_app_icon_192_png
+begin
+wwv_flow_imp.g_varchar2_table := wwv_flow_imp.empty_varchar2_table;
+wwv_flow_imp.g_varchar2_table(1) := '89504E470D0A1A0A0000000D49484452000000C0000000C0080600000052DC6C0700000F19494441547801EC9DDDCB1D5715C6879282214935264D9468152B8D6DD2AA578A25A517BDED4DAD1FA5E01F2148A12014044104FF0841EA5772D3DB5E882162';
+wwv_flow_imp.g_varchar2_table(2) := 'AE9436115B8CD4AA686A446952222460CF6FD2355967CE99337B66F6CC3B7BF613DE7DF6F7DA6B3D7B3D7BD63EE77D4FEEB9FAFCB3FF571206B9FAC03D85FE09818C11100132DE7C995E142280BC206B044480ACB75FC6674C006DBE105008241FC81C01';
+wwv_flow_imp.g_varchar2_table(3) := '3D01327780DCCD170172F780CCED1701327780DCCD170172F400D95C2120025450A890230222408EBB2E9B2B0444800A0A1572444004C871D765738580085041A1420E08D46D1401EA88A89E1502224056DB2D63EB088800754454CF0A011120ABED96B1';
+wwv_flow_imp.g_varchar2_table(4) := '750444803A22AA6785404604C86A5F656C2002224020501AB64C04448065EEABAC0A44400408044AC396898008B0CC7D9555810888008140253D4CCA372220023442A38E1C10100172D865D9D8888008D0088D3A72404004C861976563230222402334EA';
+wwv_flow_imp.g_varchar2_table(5) := '5802026D3688006D08A97FD10888008BDE5E19D7868008D08690FA178D8008B0E8ED95716D0888006D08A97FD1082C98008BDE3719170901112012901293260222409AFB26AD2321200244025262D24440044873DFA475240444804840CE4A8C94094640';
+wwv_flow_imp.g_varchar2_table(6) := '0408864A0397888008B0C45D954DC1088800C15069E01211100196B8ABB22918011120182A0D4C0181AE3A8A005D118B34FEC6ADDBC59577AF97897224B112D3110111A023603186E3F057AE5F2F6EDCBE5DA6B2BC22440CD992D10D0111A01B5E83479B';
+wwv_flow_imp.g_varchar2_table(7) := 'F3D70589047544A6A98B00D3E05CAED2E4FC65E7EA4524588130F18F083011E0DB9CFFF4134F1624AF8248E0D118BFBC20028C0F56DF15AEDEFC5F8163FBF938FE81A3470A1265DFC75808E3DB541E070111601C5C2BA938F23F6FDEACEA1470781C9F32';
+wwv_flow_imp.g_varchar2_table(8) := '89326D942D890486C4B8B908302EBE1B27FFA74F9D2E4FFDFAB2DB4870B5469CFA1CD5872320020CC7B05102EFF3FB4E9CFFF8C993BE69AD0C0918638DBC4D5A97617DCAE3202002C4C171430A713F0E6C1D38F62EE7B7718C61ACD591812CAB2B8F8B80';
+wwv_flow_imp.g_varchar2_table(9) := '081017CF521A0EEBE37E1C1AC72E3B035E18CB1C1B8A2C645A7D2357436F044480DED06D9F88A3E2B0D68B23E3D0560FCD99C35C1B8F4C2ED456571E070111200E8E95141CD52A87EF3F56E0C856EF9A331719364F976243225E2E02C4C3B2E0F4F7E24E';
+wwv_flow_imp.g_varchar2_table(10) := '3CFC88AFF62A7B19DC077429EE0563E32411A0119A6E1D38BF3FFD095F7857A79B94CDD1C84096F54002854286C6F05C04188E6129C13B3F610BE14BD911E10559C834517C4866E5DCF3A1F68B0043115CCDE7F45F65D58F0F5BAAC68185BA4C85420301';
+wwv_flow_imp.g_varchar2_table(11) := 'FD60BA08F001107D339CDF9FFE842B842D7DE535CD4326B2AD5FA19021312C170186E157D49D9F7065A0C8C6E9C8F6A190DE156A842AB8430408866A7320A7BF6FC5417D7D8CB20F85F414188EB0083000C3FAE93F4054F0D47A28A40B7130745B07264C';
+wwv_flow_imp.g_varchar2_table(12) := '80ADF64CD6583FFDDFBA7CA9B878EEEC2489B5BCA1755D7C9FCABB11100176E3D3D8EB4FFFC6411375CC4997894C8EB68C08D003CA399EB8FA70ACC746AEA688002B10BAFEF813F7D1E7BF553C75EE953D498F7FFF0795EA7A47A882A2534104E80457B1';
+wwv_flow_imp.g_varchar2_table(13) := 'F1FB3EC7BFFAB58E12E20DDFFFB9BBBF6BA47784FAE12A02F4C3AD9CC5E95F16A67E71EB791DF41470C00416458040A06C980F7FF6F2F4377DEE3B75CA8AE5B7CCE92E50C1115410018260BA33C85F7EFDC97BA7776F5E09833EFED817AAC5F514A8A008';
+wwv_flow_imp.g_varchar2_table(14) := '2A88004130DD19E44FFF3B2DF378FDCC379F9B8722096A2102046E5A3DB41812FE5C3DFB8BE2F24BDF2D5E7DE6E93251A62D50958D613C05AC51976143222C1701C2702ADEBB7DBB1AD937FCB9F9C73F940EFFFA4F7E5CFCE3B5DF57F228D30621FA12C1';
+wwv_flow_imp.g_varchar2_table(15) := '874195E00516629B240204227AE3D6ADC091DB87E1D8175E7C617BA76B85088C754D41451F06E91E1004593948042861687F21B4B0515DC31F4E7E1CDBE61F7DE053C517BFF15CF1956F7FA74C9F7DFC4C419BF5339639560FC9EB6150C81C8D290A1120';
+wwv_flow_imp.g_varchar2_table(16) := 'C00BFCBB3F7D428D3FFFF4E56A159CFDA167BF5EEC3FF189AAEDD897BE5CD0E649E0E754035B0A5EB7FA9DA5656AB6DD2240C7AD3FFAE8631D67146BF13ECEDE240012581FF782AE4F01AF9BC2204372772E02ECC6A7ECF5F1BFFFE0A9EC6C79F1F13CA7';
+wwv_flow_imp.g_varchar2_table(17) := '7FCBF0B550A86D6CBDBFAB6EF5F939D61322C0DE6D8F8FFF7DAC3D86461FF9E40395D8772F5FAECA5D0B5EE7AE73731A2F028CBCDBFE54FEEF5FDF1E75B53A39750F68875B0468C1C83B91BF64B64CDBDA7DEDEDBF6C6DF78D7FBA70BEAA767DB7898943';
+wwv_flow_imp.g_varchar2_table(18) := '7544464E490468D96DFF0198BF64B64CABBA3995BD53BEF9CB9F577DF5C23B177F5B35F9395563C782D7BDE3D46C868B00136CB5FF908AA70024F0CE7EF3EF7F2B68F3A7BF9FD345453FCF5FDEBBC8C869AC08D0B2DBDE897C3CDF326DAD9BA780FFF509';
+wwv_flow_imp.g_varchar2_table(19) := '4880B3FFE6473F2C48BFFBD9CB056D3689B1CCB17AA1C268088800A341BB2E98781EC75E6FDDACF1678E8CDDEC51CB1808880063A0DA2013C77EEADC2B0544F0313E65DAE8D3C9DF00DE48CD22C048C0EE120B114EBDF4BDEA0FE929D3B66B8EFAC64140';
+wwv_flow_imp.g_varchar2_table(20) := '0468C1D57FA094C2E9EC75F4BAB798996DB70890EDD6A761F8D85A8A0063232CF9B346400498F5F648B9B11110015A103EB86F5F35A2EBAF275713272C781DBDEE13AA90D452224052DB256563232002C44654F2924260C604480AC7D9283BE46F086663';
+wwv_flow_imp.g_varchar2_table(21) := 'C4848A88002D601FBCF7DE6A849CAB826231051160C756F2C7F0FEDBE0AEBDFEDA8ED1F3EBE283306C989F66F3D1480468D80B1CC73B7FC3B0D935D7498A0DD8323B4567A29008B0652370181CA7DEC53735D4DB86D4F94A44927FEB72883CE66ED3115B';
+wwv_flow_imp.g_varchar2_table(22) := 'B0897EA575044480753CCAFF000387B166FF9F53D316CB59F9B6089C9584DCB514A9E275C7269160135811C0618283E028D684031D3F79B2387CFF316B1A258F75B98654A6203AA33B36581BB661A3D595EB9BE12A1FC03170106BC0717020EA1F3E7697';
+wwv_flow_imp.g_varchar2_table(23) := '007DBEB10D195327D3191BB0C5D6C7466CB57AEEB99E002B0FC021708C55B1FCC161709CB2B27A3978E4E8EA75FE3FFE02EC75C6166C320BB0159BAD9E739E3D0170041CC29C0047C161AC4E7EE0E811B2328D19B3970B0C78F1BA799D11894DD8469984';
+wwv_flow_imp.g_varchar2_table(24) := 'CDD84E39E794350170001CC11C0007C151ACEE73626AABC7BA089BBC18793DFEDF2613DBB0D1FAB01D0CAC3E877C6A1DB225001B8F0318E038060E62F55DF9DCEF0116FF6FB3011BB1D5FAC0C07FF997B5E792674B0036DE3699D31DC7B0FAB6FCC4C38F';
+wwv_flow_imp.g_varchar2_table(25) := '54CD3ED4A81AF7B8C0FF29602AB4D9423F36DBF89CBF493A4B0270FADBE6933F74E60CD9CE444CED9D664E615048F85337CEDBCCAF4CE4FA14C89200FEF4F7E140DD49EA75FF14986B18B42BFCA9DBE36DBF72FD7ABD3B8B7A7604A89F7484037D767A4E';
+wwv_flow_imp.g_varchar2_table(26) := '615097F0C7DB8AEDFEA956C7C68F5D6A794604980662FF85B1FE040C59BD1E06F9D02364FE1863BC0E5DEDA9EB93E35D203B02F8EFFAAC3B4048DD8741FE83A790B9638CF1A77F1FF9DE9E3EF3539F931D01FC86F94F4B7DFBAEB27F0A1006EDE565D89F';
+wwv_flow_imp.g_varchar2_table(27) := 'FEE84C4843AE148E407604E01D0F830767B67297DC9F9A73B90CF70D7F3C061E9B2E78A43C363B02C4D82CEF347BF514E0F4F7E18F4EFF7E3B2B02F4C3ADF027EEE0A7400F1DFCFDC3EBD24354D65344809EDBEF4FDCA99F029CFEAC69AA7B5DAC4D7918';
+wwv_flow_imp.g_varchar2_table(28) := '022240184E5B479D7EE2C9AA7DCAA7800F7D74FA575BD0AB2002F482EDCE24EE02F64112273227F39D9EF15EFD1AACADD37F18D622C030FC0AFF8E1027F3986F8B229B354CE52EBFF6607394AF232002ACE3D1B9E69F024C1E3314F2B2097D9670FA83D9';
+wwv_flow_imp.g_varchar2_table(29) := '5E26112002FAFE241E2B1422F44176047525C22120023830FA14AFBEF146F1D6E54B6B5309530857D61A075490854C2F823559DBB7A9DC1D0111A03B66D58C37CF9FDF707EEBF4E18AB5F5CDBD2CFF9DFF22415F44EFCE1301EE62115C7AEFDABF0B9CFF';
+wwv_flow_imp.g_varchar2_table(30) := '3FFF7AA79AF3B1FDFB8BCF7FF470610E4AB8C2B7BE55037A16EAA1CF83F71D2A58CBC4410274B1BAF26E088800DDF02A70FE4BBFFE555177FEE3FB3F544A3ABE22425958BD40021C7855ECF5C35C1FFA3C78E85029E7F86A2D4F0274B978EE6CA95B3940';
+wwv_flow_imp.g_varchar2_table(31) := '2FC108EC210182759CCD40626E9CDF2B8423E290D676F0DE7D6B27340E8C235B7F68CE1CE6DA78D641B6D5599336AB93A31B3A52560A43400408C3A9C0B10837FC704E641CD1B751A6CD3B278E8C43D3D796B8F0329639361659C8B4BAE5B4A183D5C9D1';
+wwv_flow_imp.g_varchar2_table(32) := '115D292BB5232002B463B4E1FCC4F9389E3F91EB62704EC6593B0EFDEA334F1796A86FEBBBF0E20B85EF4306B26C6C3D47077FF7A05F240085B02402B4E0C4051387B261382417511CCFDA9A72C6717A37F5B7B5DB5A6DE3E8AFAF85CE7A1280CCEE2402';
+wwv_flow_imp.g_varchar2_table(33) := '34E0C36517E7E782694370661CCDEA2139A737F34821E3717A124F98BE6BD93A90001BACAE7C130111601393F2DD142E9475E7C799B70C6F6D621E8950A54CABB74B3D21285B3B4E4F0A79C26C5B987590677DD8A077880C8DCD5C04A86142D880F3FB66';
+wwv_flow_imp.g_varchar2_table(34) := '1C0AC7F26D732EA32B3A7B1DB109DB7C9BCA452102ACBC80708744B840D8B06AAA7E084570A8AA2191023AA3BB5717DB2001C9B7E75CCE9A008406244E4712E1823983C5E17D431193B39739BA135A618BE9010948D86DC9FA72CCB32640D386133E0C89';
+wwv_flow_imp.g_varchar2_table(35) := 'C39BE4FAF603FBF6F9EAA8656CC1A651174954787604D8E6089C9024FA081B081FA6D84FD6244DB11E6BF034C046D236FB9ADAB78DEDDB36B779D911C01C0167B0C40949A28FB0618A4D621DD6244DB19EAD818D24B3DDE7B4DBB85CF2EC0890CBC6CACE';
+wwv_flow_imp.g_varchar2_table(36) := '30044480309C346AA10888000BDD589915868008108693462D14810909B050046556D2088800496F9F941F8A8008301441CD4F1A011120E9ED93F2431110018622A8F9492320024CB17D5A63B6088800B3DD1A2936050222C014286B8DD9222002CC766B';
+wwv_flow_imp.g_varchar2_table(37) := 'A4D81408880053A0AC35668B800830DBAD59866273B7420498FB0E49BF51111001468557C2E78E800830F71D927EA32220028C0AAF84CF1D011160EE3B24FD46456044028CAAB7840B8128088800516094905411100152DD39E91D050111200A8C12922A';
+wwv_flow_imp.g_varchar2_table(38) := '022240AA3B27BDA32020024481B12644D56410100192D92A293A060222C018A84A6632088800C96C95141D030111600C5425331904448064B62A0D4553D35204486DC7A46F54044480A8704A586A088800A9ED98F48D8A800810154E094B0D011120B51D';
+wwv_flow_imp.g_varchar2_table(39) := '93BE5111884880A87A49981098040111601298B5C85C111001E6BA33D26B120444804960D6227345400498EBCE48AF4910100162C02C19C922200224BB75523C060222400C1425235904448064B74E8AC74040048881A264248B800890ECD6CD43F1D4B5';
+wwv_flow_imp.g_varchar2_table(40) := '781F0000FFFFDD91FC6800000006494441540300F6B6AC1B5C6B9ABE0000000049454E44AE426082';
+wwv_flow_imp_shared.create_app_static_file(
+ p_id=>wwv_flow_imp.id(163968833432444389462)
+,p_file_name=>'icons/app-icon-192.png'
+,p_mime_type=>'image/png'
+,p_file_charset=>'utf-8'
+,p_file_content=>wwv_flow_imp.varchar2_to_blob(wwv_flow_imp.g_varchar2_table)
+,p_created_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_updated_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+end;
+/
+prompt --application/shared_components/files/icons_app_icon_256_rounded_png
+begin
+wwv_flow_imp.g_varchar2_table := wwv_flow_imp.empty_varchar2_table;
+wwv_flow_imp.g_varchar2_table(1) := '89504E470D0A1A0A0000000D49484452000001000000010008060000005C72A86600001000494441547801EC9DDBAF5D5775C6974322D58A0D4A63EC46A12D2A5552E240DB275A90A991FADA17702F3455FF884A55A54A0847952AF5DFA808F46278E96B';
+wwv_flow_imp.g_varchar2_table(2) := '25682D6E4F5C8D202288AB824D202209329243CCFA2D9FB13CCEDC6BEFB3F6DA6BCDCB9A9F75E69EF739C7F8C61CDF9C73EDE5731E68F44F0808816A111001546B7A292E049A4604A05520042A46400450B1F1A57ADD08A0BD080014148440A50888002A';
+wwv_flow_imp.g_varchar2_table(3) := '35BCD416022020020005052150290222804A0D2FB5EB46C0B4170118128A8540850888002A34BA541602868008C090502C042A44400450A1D1A572DD0878ED45001E0DA58540650888002A33B8D415021E011180474369215019022280CA0C2E75EB4620';
+wwv_flow_imp.g_varchar2_table(4) := 'D45E041022A2BC10A80801114045C696AA42204440041022A2BC10A80801114045C696AA752330A4BD086008159509814A101001546268A92904861010010CA1A2322150090222804A0C2D35EB46609BF622806DC8A85C0854808008608B915FFCBB2B97';
+wwv_flow_imp.g_varchar2_table(5) := '07C3DF5EB9FAA242BE186CB1DB1633575F5C2D01F4CEDD3AF3AD67AE7CDAC2CD67AEDC253C70B7F9F46038D57CF401857C31D862376C6AC16CDD13794B1AB53241350480C39BE15908BD73B7CE7CB7692E5BA87521D4A4B7D9BA27F296345813AC0F2385';
+wwv_flow_imp.g_varchar2_table(6) := '35E1B14B97D512000E8F31312AC6C5E1CDF0BB00515DBD08B03E8C145833AC1DD6106B69ADA8AC8E00301686C3E13126465DABF1A4D7B208B0765843AC250801325876C6F8A3AF8200CCE93112C6C270F1A1D48C6B470032608D41048435E85B340198E3';
+wwv_flow_imp.g_varchar2_table(7) := 'CBE9D7B014CBD10122204002849C253F49B62209408E7F9259551F0301488050320914470080AD1D3FC6F2D61C63118004EC6A30B64F2EED8A21807ED76FBFB6CB053CC921043C0210011B942FCB3D5D040100AA76FDDC9792E40301482097D300F29C14';
+wwv_flow_imp.g_varchar2_table(8) := 'B22780CEF9B5EB9F6447D567860044C0DACD4CAC0D71B226000004C80DA95520040A4080B5CB1ACE59D46C0900E0003067F0249B10380901D6306BF9A476A9EAB324000003B854A0685E21302702AC65D6F49C639E34D6D8FAEC0800A0006CAC026A2704';
+wwv_flow_imp.g_varchar2_table(9) := '4A408035CDDACE4DD6AC080080002A3790248F10980301D6366B7C8EB1E61A232B0200A0B914D3384220470458E3BCD3928B6CD910406ECC988B8124C7FA1078D3DDE6A34B6AB5CFD8591000CE0F33EE23B8DA0A815211E07FABB2E673903F0B0290F3E7';
+wwv_flow_imp.g_varchar2_table(10) := 'B01424434C0458F3395C059213402E4C18D3F89A4B0880400E5781A40480F3C38480A120046A43A0BB0ACCFC0B49F7C5302901EC2BACDA0B81B52190FA14908C00B4FBAF6D294B9F2908A43E052423802960A98F10582302294F01C9084077FF352E65E9';
+wwv_flow_imp.g_varchar2_table(11) := '3405014E0153FA857DA6E4931000C7FF29C2AA8F10582B02A9BE124C4200DAFDD7BA8CA5D75404525D03A213402AA69B6A18F513023110E01A90C237A21340F34673B9D13F212004361138C03736071B57129D00DE74AAF9B371A2A99510A80B8114BE11';
+wwv_flow_imp.g_varchar2_table(12) := '9D0038EAD46556692B04C62190C237A212809EFE8F5B086A552F02B19F034425807ACD2ACD85C03804A67C1B306EE4E156510920C51D67586D950A01210002510920C51D07251584402908C4F691680410FB6E538AC125A710081188E92BD10840DFFF87';
+wwv_flow_imp.g_varchar2_table(13) := '66565E081C8EC0A123C423804325557F21500B02115F088A46007A0058CBEA959E872210D357A211C0A1A0A8BF101002F323108D00623FDD9C1F2A8D2804F242600E69A211C01CC26A0C2150030231374B11400D2B4A3A0A812D0844218098DF6B6ED153';
+wwv_flow_imp.g_varchar2_table(14) := 'C542A0280462F94C1402280A79092B040A40602E1145007321A9718440810888000A349A44160273212002980B498D23040A44400450A0D12472DD08CCA97D1C0288F86EF39CE0682C21900C81483E13870092A1A889B72170F3F62F9BAFFCECE52E90DE';
+wwv_flow_imp.g_varchar2_table(15) := 'D64EE5EB464004B06EFB0E6A87C3FFF8F6EDBE8E34657D8112D5202002A8C6D4F714C5D171F87BB9FB9F945177BF44A91C11985B2611C0DC88663C1E0E8EA36F13913ADA6CAB57F9FA101001ACCFA6831AE1D838B8AF7CFAFD971B822FA30D6D7D99D2EB';
+wwv_flow_imp.g_varchar2_table(16) := '454004B05EDBF69AE1D038765FD02670FC87CF3DDA1048B745FD0F6DE9D31728B15A044400AB35ED3DC570641CFA5EAE691E79EBF96ED7C7F19BA37FA445024760641C2D219A08600954331933747EC47AE2D2A56ED727ED0324F09E0F7EA823082B8738';
+wwv_flow_imp.g_varchar2_table(17) := '5EBBF3BA6515AF100111C00A8D8A4A382E0E4CDA42B8CB5BB98F1F7FE7533EDBBCF0EAAB0D631D2B5466350888005663CAE38ADC74DFF35383F3B3CB93DE1568435BDF261CCBD7295D36022280B2ED3728FD0BAFB4BBF6EBF78FEE6FBFF8F4E0B17FB073';
+wwv_flow_imp.g_varchar2_table(18) := '5B0809D0A74D763FAFB563316697D1471204969A5404B014B289C6E5DE8FC3DAF438F285279FB4ECE8983EF4B50E8CC9D89657BC0E044400EBB063A7050EEAEFFD38308EDC554EF8A02FDF1A5857C6D6F30043631DB108601D76ECB4C041BBC4D1070E7C';
+wwv_flow_imp.g_varchar2_table(19) := '949C1CF1AD8127011E0A4E1E4C1DB3434004909D49A609C4EEEF7B860FF27CDDBEE98D6F06DA670CFB8EA1F6D31158B2A708604974238D8DF3FBDD9FA33F0FF2E69A9EB118D3C6D3F30043A2FC580450BE0D9BD0F9E738FA87B030A6BF0A30A79E078428';
+wwv_flow_imp.g_varchar2_table(20) := '959717019467B36312B3FBFB021CD5E7E74C875701BD1F3027BA69C61201A4C17D9659717E76621BCC1FD3AD6CCE78E82AA053C09C086F8EB5748908606984171CDF3B3FC7F325777F53833998CBF23A05181265C6228032EDD6B0FB7BD1DF72FEBCCF2E';
+wwv_flow_imp.g_varchar2_table(21) := '9AF657013D105C14EAC50717012C0EF13213F8DD9FA33F3BF332336D8ECA55C09F02BC2C9BAD5592330222809CADB345B670F7FFF9AD5BCDF3D7AF470DA168A14C61BDF2FB2310A387082006CA33CF11EEB82FFFE456932278B590490F043D2265A44500';
+wwv_flow_imp.g_varchar2_table(22) := '65D8A99732E79D560F047B33159310011463AA7B82B2D3DE4B35CD63EFFEA3E65DCFFC7DF260F2F040D0D28ACB40400450869D3A29C3DDFFE2D57F692E7CE82F9386375FBCD8C9661FBA06181287C5B17A8B0062213DC33CAFDDB9D38FC2CEDF6712264E';
+wwv_flow_imp.g_varchar2_table(23) := 'FFC153DD49C444D035C090282316019461A7EEF7F2E57AC4FEBDBFF9708F2232EA14D0C3917D420490BD89EE09F88BD7EFFF8A2F4A38FA13E710740AC8C10AD36410014CC32D7A2FFFF02F97E3BF07213C05F83AA5F74320666B11404CB427CE153EFC9B';
+wwv_flow_imp.g_varchar2_table(24) := '6BF7BFFDCD6F4C9468B31BA7005FAA6B804723DFB408205FDB0C4A76E8EE8FD3DFB8FA91E67F3FF817CD67FFF99FBA983465373FF9DF83738E2DE46B496BAB87818644DEB108206FFB74D2F9E37F5730F10307C7E95FFCEA973746A0EC6BCFFD7B439B8D';
+wwv_flow_imp.g_varchar2_table(25) := 'CA9105BA068C042AA36622808C8C31244A78949E7AFC6797C7C187E6F065B4E134E0CBA6A643D9A78E5353BFD8BA8A006223BEE77CFEE9BF3F62EF334CB8AB9FFB9DDF6DFEF8AF3FDCBCF71FFEB10BBFFFBE4B0D653626A781B08FD5ED8A790EE065F4B2';
+wwv_flow_imp.g_varchar2_table(26) := 'EFEAA7BA74088800D2613F6A66FFF2CFB977BD7B541FDF883B3FBBBA95E1EC4F5CF9ABE6F4E36FB3A2E6FC7BFEA4A18C3A2BA40F7D2D3F25F6B24FE9AF3ECB232002581EE38366E0C51A1B207CEDD6CA77C5AFDCB871AC1A673F56E032D4F993C077FEE3';
+wwv_flow_imp.g_varchar2_table(27) := '13AE765C52CF01C6E1944B2B11402E96189023BC4373C41E68B6B3E8A5AF7DB5AFF73B7C5F18247EFB4FDF1B94EC970D650C75D86FB4BA5AA7D056049002F59173FA3BB4BF5B8FECDE35E33EDF25DA8FB36FBB7FEC6FB327FEF8BE2736760DA6CAEA8650';
+wwv_flow_imp.g_varchar2_table(28) := '321202228048401F3ACD94FB3F73EEEB8CAFFEF087749B2DE87D80D9A05C642011C022B0CE33E8DC0FD17EF0F9CFED25D8D4978EA692D55EC2A9F12C0888006681719941FC03C0A933F887722F7DFF7BCDED1F6DDFE1A9FBF667AF4F9DAAEFE71F56CEA1';
+wwv_flow_imp.g_varchar2_table(29) := '433FF08A13A9541301A4427ECF79BD53EDD3958772FE1AF0A5FFFC4473EB8B5FD81802E70F4F08535F3A0A07D783C010917CF222807C6C714C92D06970E4630DF6C8F85300DDD8E521010BCF5FFBAF0662E084403D61EAF19FBE87C84A7F8578088800E2';
+wwv_flow_imp.g_varchar2_table(30) := '619D6C261C32746848C082777C84A4ED5CBB3FE329E48B8008205FDBCC2A190E8D63EF1A94ABC2FBFEF5DFBADF31B8ABDD983AC61AD34E6D9A262506228094E8EF987B8E7700C2E121813FFFD4FFF4BF45182725400C383EBF6494D342D8EFD0BCD7E5D0';
+wwv_flow_imp.g_varchar2_table(31) := 'B1D47F5E044400F3E259C4681001018727905EC2F18B00A372214500952F00A95F3702228002ECAF176B0A30D2441153771301A4B6C088F9FD7FE819D13C8B2622AD2CCC70A210228013215283290894485A53F42CBD8F08A0740B4A7E21700002228003';
+wwv_flow_imp.g_varchar2_table(32) := 'C05BB2EBC30F3EB8E4F01A3B030472104104908315562E83C82C5F038B00F2B54D2FD9D45FCCD10F902051A2CC09604A3EA50820B90924801048878008201DF63B670E7F93CEA1BFA177E764335786B286BACC3C5D91C3E522B40820174B38395E78E5D5';
+wwv_flow_imp.g_varchar2_table(33) := 'A6E45FA411FE2662744127A7A29299202002C8C41026068E82C358DEE2D0A9ACFC90989D9A70C81863FBA213BA8D6DAF7671101001C4C179D42C38088E32D478EE176BF8CB3FFC9D4082486008F13ACA440099D83974FE47DE7ABE79FAFD979B18FFE63E';
+wwv_flow_imp.g_varchar2_table(34) := '5DF057854CEEB75F7CBA4117CB4370E86AF91AE39C74160164600D1C02C730517098272E5DB26C1797FAB5DA9947CF35E8824E9D22ED07BAA2739BD44F62044400890D8023E01026068E82C3907FF8DCA3447D887554EF279C90E06AE1BB990EE8846E56';
+wwv_flow_imp.g_varchar2_table(35) := '87CEE86E79C569101001A4C1BD9B1507C011BA4CFB8183E0286DB2FFA1CC3253FE569FF54D117BD9991FDD7C19BA8301750A69101001A4C1BDB979FB97C7BEEAC3317090509CB79C3F1F16659DF70F2B876447477435256A2301D33B97580490C01238FF';
+wwv_flow_imp.g_varchar2_table(36) := '8F6FDFEE67C621708CBEC025B8435BB684E7005E462FBBE9408CAEE84C9A000980096985B8088800E2E2DDEDFC639D1FD1EC0E4D9A90F373806DF77FE40E43480260221208515A3E2F02581EE36333B0D0AD805D1047B0FCB698765657CA7300BEFE3399';
+wwv_flow_imp.g_varchar2_table(37) := 'B7C5E8EE75F3D86CEBA3F279111001CC8BE7CED1C21DEEF1773EB5B3BD55FA76FE886DF5B9C4FEFBFFB13279DDE8B3E68782E8975B100144B488DFE1D821C3E3FD3651C276395E03C2E3FF85279FDCA6CEB17274030B2BE47940F867D1AC4EF1FC088800';
+wwv_flow_imp.g_varchar2_table(38) := 'E6C77470C470F71FEB2036983F2AE77E0DF00E6DF2EF8AF7C562D758AADB0F0111C07E784D6EFDDA9D3B7DDF7D1D848EFEA8CC3520B753803FFE6F7BFA8F1EDB822738FDF7E16D28CD5F2E02981FD3C11139DA0E568C2CE4A8EC9D24A7534078FC47D691';
+wwv_flow_imp.g_varchar2_table(39) := '6AF5CD3CC11D8A553F6846895C45110144B04C78A79D7AE4F54EC2292082E8A3A6F0BBFF94D30D9384A41162461B85F9111001CC8FE96223E224FE1410EEBC8B4DBC63E05086A9E4B6630A552D8880086041706D68FFD771BD035BFD3EB17FBDD6BF76BB';
+wwv_flow_imp.g_varchar2_table(40) := 'CF1873B69D63F737790EC5C6C6513C1E0111C078ACB268E97758AE01E10E1C53C8706E2FDBA17278D23C74ACD4FD739E5F0490B375B6C8E6774ABF036F69BE58B19F7BEADD7F31E134F028044400A360CAAB11AFD07A89C29DD8D72D950EE79C73F75F4A';
+wwv_flow_imp.g_varchar2_table(41) := '668DBB898008601393224AFC8ECB4E1CFBBD00E634A0BC2C56A6B80C04440065D869434A765C7F1588F95E80DFFD910159360454418740EE1F2280DC2DB443BEF0BD8018A7009CDFEFFEFE5B891DA2AA2A53044400991A668C58E17B01FC8AEF31FD0E69';
+wwv_flow_imp.g_varchar2_table(42) := 'E39D9FA3BF76FF43D04CDF570490DE06074910EEC037AE7EE4A0F1767566F7DF55AFBAF2107C15EC55000008084944415410019467B35EE29BDFFA56F3DD1B5FEFF32478376089AB00CEEF777FE6626E6420ADB089400925228012AC3420238E87030E54';
+wwv_flow_imp.g_varchar2_table(43) := '355C05E62681D0F96D5E644016CB2B2E0B01114059F6EAA47DFEFAF58D9DFFB74E9FEEEAEC63CE6F05C26BC53BCE9EB569BA5824D0C150E48708A030B3E1FC2FFFE4562FF599071F6C70C80BA77FA38BAD82AB40E8B856B74FCCD19FB1AC0F4473E6A17B';
+wwv_flow_imp.g_varchar2_table(44) := '7332B7954302C86679C56520200228C34ECD2F5EFA69F3C54F7DB2D970FE379F6D7048D420C6414913705C1C98F494405F7FF4676C8886B198EB1DCCDD12107902B22123B292AF3994A2BB08A0004BE1505FFFFFCF1C931467C4018F15B6191CD4EFCC38';
+wwv_flow_imp.g_varchar2_table(45) := '308EDC56EDF5431FFA5A27E6636CCB5B8C0CD4599E1859F55C0024F20F2280CC6D8423E1505E4C1C6EC819AD0D4E39440238B505FF5F89495B39315707EFFC8CBB6B3EEA90897616B81220BBE515E7898008204FBB7452E14038529739FAC0D170B8A3EC';
+wwv_flow_imp.g_varchar2_table(46) := 'D6E842F0501087F681EB817526BDAD8E363C6320DE152EB4CF2090CDB7417674F0654AE7858008202F7BF4D2F0400D07EA0BDA048E88A3B5C9137FB8A3FFE16F3ED2F893C0899D8206F4654EC60AAA06B3C8467B5F890EB59180D73FF7B40820430BE1FC';
+wwv_flow_imp.g_varchar2_table(47) := '3C5033D1F67544EB47CC75809D99C03816A8B3606516D31647A6EF58E7EFC7D23704064511B108202333F1B08FA7E81BCECFD3F6D6B1A68ACACE4CC0A12DE0E436DE99871E6AAC9C98B6670E988FBE8C03A1D81CE8846EE868658AD3232002486F834E02';
+wwv_flow_imp.g_varchar2_table(48) := '1C63E8611F8ED43528F003D93DD1A0023AEA4A001279041140423BE0F4048EFC38861705C76127F66525A6D1015DBCECF65C0022407F5F577ABA34F94500912D6647618EC3383D81322F060E83E3F8B292D3E8824E5E07488080FE60410871F0ED955E06';
+wwv_flow_imp.g_varchar2_table(49) := '0111C032B81E1BF561F7B6DCB18A20C39D99876F384C50557C169DF856222482E2152B5C0111400403F2506CDB34383D01C7E7CEBCABEDB631A6948F25A52963EFEA03114002846DEDC08376DBEA553E1F022280F9B0DC3912BB5FE7E467CF76FF698774';
+wwv_flow_imp.g_varchar2_table(50) := '57D63EE18FE9F8262444C3FC84D8CEC67C04E62680C5B1D0626272961497286B1C0278A039FE227B53E73F9CCE873A51D8D4DA63427AB3458525917C260E0154683FA92C044A40400450829524A31058080111C042C06AD8BA1028555B1140A99693DC42';
+wwv_flow_imp.g_varchar2_table(51) := '60060444003380A8218440A908442180C73E764DDF0294BA422477120462F94C14024882A0261502911028799A680470AA69740A68F44F08E485403402C84B6D492304F24520E6662902C8771D483221B03802D108E057779BFF5B5C1B4D20042223B0C4';
+wwv_flow_imp.g_varchar2_table(52) := '74317D251A013491DE6D5EC2201A5308AC15817804B05604A59710981B81889B65340288F5BDE6DCB6D07842203602317D251A010062CCA79BCCA7200496446089B163FB4854025802308D2904D68440CC0780E01695007E75AA79964915848010C80381';
+wwv_flow_imp.g_varchar2_table(53) := 'A80410F36E9307BC924208EC87C0631FBF7675BF1E87B58E4A00881AFB8EC39C0A42606E0496182F856F442780D8779C250CA53185C01208A4F08DE804A0178296583A1A73150844FCFEDFF08A4E003C074871D43185150B815C11C03762CB169D005050';
+wwv_flow_imp.g_varchar2_table(54) := 'DF06808242A9082C21F71B77D37C439684005230DD1246D39842602E04623FFD37B993100093EB1A000A0A42A06952EDFE609F8C00740D007E05219016816404C03540A780B4C6D7ECFB2330770F76FF54C77F744946004CAE5300282808817408242500';
+wwv_flow_imp.g_varchar2_table(55) := '9D02D2195E33A74720F5EE0F0249090001740A0005851A114879F437BC931300A70098D004522C047245604EB97259F3C909005061423D100409851A10C0F959F339E89A05010084AE02A0A0500302B9383F58674300BA0A600E85B523C0EE9F938ED910';
+wwv_flow_imp.g_varchar2_table(56) := '00A0C08CB901845C0A42600E0458DBACF139C69A6B8CAC0800A50008A0482B0881B520C09A666DE7A64F76040040000560A4158440E908B09659D339EA912501001480011C690521502A02AC61D672AEF2674B0000067000485A4108A44260EABCAC5DD6';
+wwv_flow_imp.g_varchar2_table(57) := 'F0D4FE31FA654D0000008000495A41089482006B96B59BBBBCD913000002E485E7AE9D0254F20A4220570478A1ED8D53CD0758B3B9CAE8E52A82004C60401509181A8A734380B579FEB96B1FE09D96DC64DB264F5104801290804E0320A1100381317394';
+wwv_flow_imp.g_varchar2_table(58) := 'B6EB7B9D8A2300131E2280710956A65808C444C01CBFB45DDF63542C01A004244080040894290881A5115883E31B46451380290109107435304414CF8D80393D6BACE41D3FC4651504E095EA89A07D12CBA900C3F97AA585C05804583BAC219EEAAFC9E9';
+wwv_flow_imp.g_varchar2_table(59) := 'BDFEAB2300538E27B190018683B53B43DE6D9EC5A8D646B110F008B03608383C6B86B5C31A622DF9766B4AAF960042237586FCF8B5AB1815E362644F0A183EECA3FCFA10C0CE163AFB73526C036B82B54158B3C38716AD860042C531B227050CCF22B0D0';
+wwv_flow_imp.g_varchar2_table(60) := '1144BB3036E2F614D12D1CC5CF6689C390CDDA32B32B76B6D0D9FF63D73EC35A08D7472DF96A09E02403B32806437B8AE8168EE2AB59E270E4D0A1ED4EB277585F4B5E04508BA5A5A7101840400430008A8A84402D0888006AB1B4F41402030888000640';
+wwv_flow_imp.g_varchar2_table(61) := '5151DD08D4A4BD08A0266B4B5721102020020800515608D4848008A0266B4B572110202002080051B66E046AD35E04509BC5A5AF10700888001C184A0A81DA101001D46671E92B041C022200078692752350A3F622801AAD2E9D85C01102228023201409';
+wwv_flow_imp.g_varchar2_table(62) := '811A111001D46875E92C048E1010011C01A1A86E046AD55E0450ABE5A5B71068111001B420E84708D48A8008A056CB4B6F21D02220026841D04FDD08D4ACBD08A066EB4BF7EA11100154BF040440CD0888006AB6BE74AF1E011140F54BA06E006AD7FED7';
+wwv_flow_imp.g_varchar2_table(63) := '000000FFFFF50C9DCF0000000649444154030046EAFD976311A0EE0000000049454E44AE426082';
+wwv_flow_imp_shared.create_app_static_file(
+ p_id=>wwv_flow_imp.id(163968833752711389462)
+,p_file_name=>'icons/app-icon-256-rounded.png'
+,p_mime_type=>'image/png'
+,p_file_charset=>'utf-8'
+,p_file_content=>wwv_flow_imp.varchar2_to_blob(wwv_flow_imp.g_varchar2_table)
+,p_created_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_updated_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+end;
+/
+prompt --application/shared_components/files/icons_app_icon_32_png
+begin
+wwv_flow_imp.g_varchar2_table := wwv_flow_imp.empty_varchar2_table;
+wwv_flow_imp.g_varchar2_table(1) := '89504E470D0A1A0A0000000D4948445200000020000000200806000000737A7AF4000001BC494441547801EC944B4BC34010C7871AB16F491BC94D7CD7EAC1937816BCE94D3DF96D14F13B089E158A0A1EF4E2E3A867A5620F3E2A949ADA4315316D63D1';
+wwv_flow_imp.g_varchar2_table(2) := 'FC1712A387663739144A4AFFD999D9EDCC6FA7D90D696B2BDF9D54883AFC0900820E041DF0D5014DAF13E4E7247B0640E1F0C82829B373BE203C0158C5D54C86624A9A00F2617C796A84270049965931AD5020088EA6EB1884250C80DDCBF30B34B6B1F5';
+wwv_flow_imp.g_varchar2_table(3) := '4733EB9BE4A50BC200D8A2BABC8A814A3BDB4C7022935344E3133085240C10CB9A85CC12FADD2D19B51A93E97AFE0A0344B3D3AC18761C191A26757189F9785873B079250C50BDB9B673E3AF00881DF0600801E0056C5703706E6BFEFF9E1B008971DEFB';
+wwv_flow_imp.g_varchar2_table(4) := '5ABFE71DEF016425C51CD6889C066E80A43240B878E269859C45ADE2DA7E8ECD634D2391B0C2AE233740339964C970F355CF4E99ED7C4846D376253965DB6E0637803351E3A54CD8B11583FD74716EB942A33000AEDE9EE722BD1EE4E8616F97DEF37966';
+wwv_flow_imp.g_varchar2_table(5) := 'A7EABA7D2D8B107003BC552A54BABAA4FE7289E2BD12A99130451FEFE9F3E890D98861AE78724C58CB0BC10D30D832286DEED299184521670C6058EB8CB5B3B901DA25F1331700041DE8FE0EB89D901F000000FFFF5FA848560000000649444154030023';
+wwv_flow_imp.g_varchar2_table(6) := 'F1E92173362AA20000000049454E44AE426082';
+wwv_flow_imp_shared.create_app_static_file(
+ p_id=>wwv_flow_imp.id(163968832819257389461)
+,p_file_name=>'icons/app-icon-32.png'
+,p_mime_type=>'image/png'
+,p_file_charset=>'utf-8'
+,p_file_content=>wwv_flow_imp.varchar2_to_blob(wwv_flow_imp.g_varchar2_table)
+,p_created_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_updated_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+end;
+/
+prompt --application/shared_components/files/icons_app_icon_512_png
+begin
+wwv_flow_imp.g_varchar2_table := wwv_flow_imp.empty_varchar2_table;
+wwv_flow_imp.g_varchar2_table(1) := '89504E470D0A1A0A0000000D4948445200000200000002000806000000F478D4FA00001000494441547801ECDD5FCF6C595E17F00A9949E8D03D88D3746B00256266849E41B852214DB8E0960B105142C28B30512209C9242626C6C417418283E2CC0DB7';
+wwv_flow_imp.g_varchar2_table(2) := '5C206410AEC4996904E210540C340E924CF7A449FA24FA7C9F3E75BA4E9DAA5AABAAF69FB5F6FA4C7A9FAADA7BEDB5D6EFB3766AFDF69F7AE61BDEFEE99FF87F16068E01C78063C031E01818EB18F8869DFF112040800001028309EC761280E1865CC004';
+wwv_flow_imp.g_varchar2_table(3) := '081020404002E018204080000102C30924605700A26021408000010283094800061B70E112204080C0E8021FC42F01F8C0C1BF040810204060280109C050C32D5802040810185D601FBF04602FE19500010204080C2420011868B0854A80000102A30B7C';
+wwv_flow_imp.g_varchar2_table(4) := '18BF04E0430BEF0810204080C03002128061865AA00408102030BAC061FC1280430DEF0910204080C02002128041065A980408102030BAC0F3F14B009EF7F08900010204080C212001186298054980000102A30B1CC72F013816F19900010204080C2020';
+wwv_flow_imp.g_varchar2_table(5) := '01186090854880000102A30BBC18BF04E045136B0810204080C0E60524009B1F620112204080C0E802A7E297009C52B18E00010204086C5C4002B0F101161E010204088C2E703A7E09C069176B0910204080C0A60524009B1E5EC111204080C0E802E7E2';
+wwv_flow_imp.g_varchar2_table(6) := '97009C93B19E00010204086C584002B0E1C1151A010204088C2E703E7E09C0791B5B0810204080C0660524009B1D5A8111204080C0E80297E297005CD2B18D00010204086C544002B0D1811516010204088C2E70397E09C0651F5B0910204080C0260524';
+wwv_flow_imp.g_varchar2_table(7) := '009B1C564111204080C0E802A5F825002521DB0910204080C0060524001B1C542111204080C0E802E5F825006523250810204080C0E60424009B1B520111204080C0E80235F14B006A94942140800001021B1390006C6C40854380000102A30BD4C52F01';
+wwv_flow_imp.g_varchar2_table(8) := 'A873528A00010204086C4A4002B0A9E1140C010204088C2E501BBF04A0564A390204081020B0210109C0860653280408102030BA407DFC12807A2B250910204080C0660424009B194A8110204080C0E802D7C42F01B8464B590204081020B0110109C046';
+wwv_flow_imp.g_varchar2_table(9) := '0652180408102030BAC075F14B00AEF3529A00010204086C424002B089611404010204088C2E706DFC12806BC5942740800001021B1090006C6010854080000102A30B5C1FBF04E07A337B102040800081EE052400DD0FA100081020406074815BE29700';
+wwv_flow_imp.g_varchar2_table(10) := 'DCA2661F0204081020D0B98004A0F301D47D02040810185DE0B6F82500B7B9D98B0001020408742D2001E87AF8749E000102044617B8357E09C0AD72F62340800001021D0B48003A1E3C5D2740800081D1056E8F5F0270BB9D3D091020408040B7021280';
+wwv_flow_imp.g_varchar2_table(11) := '6E874EC7091020406074817BE29700DCA3675F0204081020D0A98004A0D381D36D02040810185DE0BEF82500F7F9D99B000102040874292001E872D8749A000102044617B8377E09C0BD82F62740800001021D0A48003A1C345D2640800081D105EE8F5F';
+wwv_flow_imp.g_varchar2_table(12) := '0270BFA11A08102040804077021280EE864C870910204060748129E297004CA1A80E0204081020D0998004A0B301D35D02040810185D609AF82500D338AA85000102040874252001E86AB87496000102044617982A7E09C05492EA2140800001021D0948';
+wwv_flow_imp.g_varchar2_table(13) := '003A1A2C5D2540800081D105A68B5F02309DA59A081020408040370212806E864A470910204060748129E397004CA9A92E0204081020D0898004A09381D24D02040810185D60DAF82500D37AAA8D000102040874212001E862987492000102044617983A';
+wwv_flow_imp.g_varchar2_table(14) := '7E09C0D4A2EA2340800001021D0848003A18245D2440800081D105A68F5F0230BDA91A091020408040F3021280E68748070910204060748139E29700CCA1AA4E0204081020D0B88004A0F101D23D02040810185D609EF82500F3B8AA950001020408342D';
+wwv_flow_imp.g_varchar2_table(15) := '2001687A78748E000102044617982B7E09C05CB2EA2540800001020D0B48001A1E1C5D2340800081D105E68B5F02309FAD9A091020408040B3021280668746C70810204060748139E39700CCA9AB6E0204081020D0A88004A0D181D12D02040810185D60';
+wwv_flow_imp.g_varchar2_table(16) := 'DEF82500F3FAAA9D000102040834292001687258748A000102044617983B7E09C0DCC2EA2740800001020D0A48001A1C145D2240800081D105E68F5F0230BFB11608102040804073021280E68644870810204060748125E297002CA1AC0D0204081020D0';
+wwv_flow_imp.g_varchar2_table(17) := '988004A0B101D11D02040810185D6099F82500CB386B85000102040834252001686A387486000102044617582A7E09C052D2DA2140800001020D0948001A1A0C5D2140800081D105968B5F02B09CB5960810204080403302128066864247081020406074';
+wwv_flow_imp.g_varchar2_table(18) := '8125E397002CA9AD2D0204081020D0888004A09181D00D02040810185D60D9F82500CB7A6B8D0001020408342120016862187482000102044617583A7E09C0D2E2DA2340800001020D0848001A18045D2040800081D105968F5F02B0BCB9160910204080';
+wwv_flow_imp.g_varchar2_table(19) := 'C0EA021280D58740070810204060748135E29700ACA1AE4D0204081020B0B2800460E501D03C010204088C2EB04EFC128075DCB54A800001020456159000ACCAAF7102040810185D60ADF825006BC96B970001020408AC28200158115FD30408102030BA';
+wwv_flow_imp.g_varchar2_table(20) := 'C07AF14B00D6B3D7320102040810584D4002B01ABD860910204060748135E39700ACA9AF6D0204081020B0928004602578CD12204080C0E802EBC62F0158D75FEB040810204060150109C02AEC1A2540800081D105D68E5F02B0F608689FC0C202EFBEFF';
+wwv_flow_imp.g_varchar2_table(21) := '64F795AFBDB3FBAFFFF72F1E97B7DFFBCB857BA03902045A109000B4300AFA40602181C7C9FF9D7776EF3E79F2ACC53F7DEFBDC74420DB9EADF48600819905D6AF5E02B0FE18E80181450472A6FF9587C9FF5C63D99632E7B65B4F80C0B6042400DB1A4F';
+wwv_flow_imp.g_varchar2_table(22) := 'D110382990893D67FA27371EAC4C99943D58E52D01023308B450A504A08551D00702330A6442CFC45EDB44CA669FDAF2CA1120D0A78004A0CF71D36B02550299C833A157153E28947DB2EFC12A6F0910984CA08D8A24006D8C835E10985C20137826F25B';
+wwv_flow_imp.g_varchar2_table(23) := '2BCEBEA9E3D6FDED478040DB021280B6C747EF08DC2490893B13F84D3B1FEC943A52D7C12A6F0910B853A095DD2500AD8C847E10984820137626EE89AADBA5AED439557DEA2140A00D0109401BE3A017042611C8449D09BBA6B26FF9D6D776596ACAA6CE';
+wwv_flow_imp.g_varchar2_table(24) := 'D45D53561902042E09B4B34D02D0CE58E80981BB04324167A2AEA92413FF27DE7C739725EF6BF649DD69A3A6AC320408B42F2001687F8CF490405120137326E862C1870299F033F13FBC7DFC2FEFB3EEF143E19FB491B60AC56C2640E08C404BAB25002D';
+wwv_flow_imp.g_varchar2_table(25) := '8D86BE10B84120137226E69A5D33D167C23F2E9B75D976BCFED4E7B495364F6DB38E00817E042400FD8C959E12784120137126E417369C5891093E13FD894D8FABB22D651E3F14FE499B69BB50CC6602049E1368EB8304A0ADF1D01B02D50299803311D7';
+wwv_flow_imp.g_varchar2_table(26) := 'EC90893D137CA96CCAA46CA95CB6A7EDF421EF2D0408F4272001E86FCCF498C02E136F26E01A8A4CE899D86BCAA64CCA669FBC2F2DE943FA522A673B0102BB5D6B061280D646447F08140432E166E22D147BDC9C893C13FAE3872BFEC93ED9B76697F425';
+wwv_flow_imp.g_varchar2_table(27) := '7DAA29AB0C0102ED084800DA190B3D21501478F7FD278F7F98A758F0A14026F04CE40F6F6FFA2FFB7EE71B9FAADA374940FA5655582102430AB417B404A0BD31D12302270532C17EE59D774E6E3B5E99893B13F8F1FA6B3FBFFEC94FEE5257CD7EE95BFA';
+wwv_flow_imp.g_varchar2_table(28) := '585356190204D6179000AC3F067A40A04A20136C4DC14CD899B86BCAD694495DA9B3A66CFA2809A8915266348116E39500B4382AFA44E048E02B5FAB3BF3CF65FF4CD847BBDFFD3175A6EE9A8ADE7EEFBD9A62CA1020B0B2800460E501D03C81924026FF';
+wwv_flow_imp.g_varchar2_table(29) := '779F3C29157BFCBBFE535CF63FD750EAAE4902D2D7F4F95C3DD613184FA0CD8825006D8E8B5E117814C8D3F599501F3F14FEF9B6EFFE9E4289FB37D7B6913EA7EFF7B7A8060204E6129000CC25AB5E02770A6402CDD3F535D57CEA877E78F74DAF7EBCA6';
+wwv_flow_imp.g_varchar2_table(30) := 'E85D65D246DAAAA9247D4F0C35659521B0658156639300B43A32FA35B44026CE4CA0350879402F13734DD929CAA4ADB459535762F050608D943204961790002C6FAE450245814C9CC5420F053211E701BD87B78BFE9736D3764DA37E1950A3A4CC7605DA';
+wwv_flow_imp.g_varchar2_table(31) := '8D4C02D0EED8E8D9A002B50FD06502CE44BC1653DA4E1F6ADAF7CB801A2565082C2B200158D65B6B042E0AE4D27F1EA0BB58E8616326DE4CC00F6F57FD2F7DA8FD6540625BB5B31A27B08240CB4D4A005A1E1D7D1B4A201364CDA5FF4CB899785BC1A9FD';
+wwv_flow_imp.g_varchar2_table(32) := '7960624B8CADF45B3F088C2E200118FD08107F130299183341D67426136E4DB925CBD4FE3C30317A2870C991D1D6BA026DB72E01687B7CF46E10814C8C35A1D6FE04AFA6AE29CBE49701B57DCB438153B6AD2E02046E139000DCE6662F029309E4ECBFA6';
+wwv_flow_imp.g_varchar2_table(33) := 'B2DCF7CF445B53768D32E95BFA58D376ED838E35752943A05581D6FB2501687D84F46FD30299FC6BCEFE33B1B674DFFFDCA0A48FE9EBB9EDFBF579D031B1EF3F7B254060790109C0F2E65A24F028907BE135937F6B0FFD3D76FEC23F4902D2E70B451E37';
+wwv_flow_imp.g_varchar2_table(34) := '25F6183C7EF00F81CD09B41F9004A0FD31D2C38D0AD4DE0BAF7DC0AE25A6DA3EFBFB002D8D9ABE8C262001186DC4C5DB8440EDE5EF5C4ECFBDF5263A7D4527D2E7F4BDB48B5B012521DB7B15E8A1DF12801E46491F372590C93F97BF4B416502CDE5F452';
+wwv_flow_imp.g_varchar2_table(35) := 'B956B7A7EF6E05B43A3AFA4560B79300380A082C2C5033F9A74B9940F3DAF352FB370B6A6F87F46CA1EF2309F411AB04A08F71D2CB8D08E4ECBF26949CFDD794EBA14CF5DF07F8DA3B3D84A38F0436232001D8CC500AA475814CFE3567FF99FCB770F6BF';
+wwv_flow_imp.g_varchar2_table(36) := '1F8F6B9E07F0AB80BD9AD79E057AE9BB04A09791D2CFEE056A26FFDC33DFD2E4BF1FB4C494D8F69FCFBDBA15704EC67A02D30B4800A637552381170472F6FFC2CA132B6AEF999FD8B5F955B53F0DF457029B1F4A1DBC28D0CF4609403F63A5A79D0A64F2';
+wwv_flow_imp.g_varchar2_table(37) := 'AF39FBCFA5FF4E43ACEA766E05D43C0F909F06BA155045AA1081BB04240077F1D9994059A076F2CF65F2726D7D974812E05640DF63A8F797057ADA2A01E869B4F4B53B819CFDD7747A84C97FEF507B9BA3D66E5FAF570204AE1390005CE7A534816A815C';
+wwv_flow_imp.g_varchar2_table(38) := 'C6AE3DFBAFAE7423056B6E77C42E861B0959184308F415A404A0AFF1D2DB8E04BEFEE449B1B79908473AFBDF8324E69A5B01FEBF02F6625E094C2F200198DE548D0476B97C9D33D812C5CB1F7FB55464B3DB6B7E15E081C0CD0EFF2603EB2D2809406F23';
+wwv_flow_imp.g_varchar2_table(39) := 'A6BF5D08D44CFE39FBCF43715D04344327137B0C4A55BB0A5012B29DC06D021280DBDCEC45E0AC40CEFECF6E3CD890CBE0071F877C5B6390AB00B5A643220ABA1181FEBA2101E86FCCF4B87181DAB3FFC6C358AC7B357F1B20A61E085C6C483434888004';
+wwv_flow_imp.g_varchar2_table(40) := '60908116E632023567AAB9EC5D73E6BB4C8FD76F25B7023C10B8FE38E8C17D023DEE2D01E871D4F4B949814CFE39532D75CEE4FFA29007025F34B186C0DC021280B985D54FE0402067FF071FBD7D2A90AB0035361E087C0AE6A531813EBB2301E873DCF4';
+wwv_flow_imp.g_varchar2_table(41) := 'BA310167FFF70F48AE8C946E05E48140CF02DC6FAD060211900044C1426001819A33DC05BAD1741335B7025C05687A0887EC5CAF414B007A1D39FD6E46A0F6ECFF8FDEFAF2EEB73FFF39CB05832FFFFAAF15C7D5558022910204AA042400554C0A11382F';
+wwv_flow_imp.g_varchar2_table(42) := '50F3E0DFF9BD6DB945C055805BD4EC338F40BFB54A00FA1D3B3D6F402067FF0D7463B82EB803A8E72C00001000494441540A30DC900B78060109C00CA8AA1C47C0D9FF7A63ED2AC07AF65AFE50A0E77712809E474FDF571570F6BF2AFFCE558075FDB5DE';
+wwv_flow_imp.g_varchar2_table(43) := 'BF8004A0FF3114C14A02EFBEFFFE4A2D6B762FE02AC05EC2EB3A027DB72A01E87BFCF47E25819CFDE70C74A5E635FB542063E0EF023CC5F042E04A0109C095608A1320D09680AB006D8DC748BDE93D560940EF23A8FFAB08941EFEFBF44FFFCCEE473EFF';
+wwv_flow_imp.g_varchar2_table(44) := '2B96090CFEFAF77EDFC5317615E0228F8D04CE0A4800CED2D840E0B4402EFF9FDEF2E1DA8FBDF1C6871FBCBB4BE06FFD939F2AEEEF2A40914881C905FAAF5002D0FF188A6061819AB3FF97FECEF72CDCABED3617CB9AAB00DB1510198179042400F3B8AA';
+wwv_flow_imp.g_varchar2_table(45) := '75A3023567FF1B0D7DD5B0EAAE02FCE5AA7DD4F858025B885602B0855114C36202A5B3FF74E4F57FF88FF2629950A0E62A40CDD84CD8255511E85E4002D0FD100A6029819AB3FF3CFCB7547F466BA7E62A809F048E7654AC15EF36DA95006C631C45D188';
+wwv_flow_imp.g_varchar2_table(46) := '80B3FFF906A2E62A808701E7F357F3F6042400DB1B5311CD2450BAC4ECEC7F26F8836A5FFDF4F71E7C7AF1AD9F04BE6862CDF4025BA95102B0959114C7AC023597FF9DFDCF3A048F95D7FCBCF2EB4F9E3C96F50F010297052400977D6C25F028E0ECFF91';
+wwv_flow_imp.g_varchar2_table(47) := '61F57F6A6E03F8FF68587D9836DE81ED842701D8CE588A6426819AB3FF999A56ED0981D2C3806E039C40B38AC0090109C00914AB085C2BE0F2FFB562B797CF5580D2DE1E062C09D97EABC096F693006C6934C5328B80CBFFB3B0DE55A9BF0C78179F9D09';
+wwv_flow_imp.g_varchar2_table(48) := '3C0A48001E19FC43E0B440CDE57F67FFA7EDE65C5BBA0D90B6FD4D802858A615D8566D12806D8DA7681616F0D3BF85C19F3697DB00A5AB006E033CC5F242E08C8004E00C8CD5042250BAFC9F329675044A5701F230E03A3DD3EA5605B6169704606B232A';
+wwv_flow_imp.g_varchar2_table(49) := '9EC904B674F9FFBDDFFBDD5D96B73EF3F3BBFDF2AB3FFEA3BB2CFBCF6F7FEE97775926039CB9A25C052835E1364049C8F691052400238FBED8EF12285D82BEABF28976CE849E09FE0B3FF7B3BB2C7FF2C5DFD9ED977D13FBCF5FFAC55FD8654952F05B3F';
+wwv_flow_imp.g_varchar2_table(50) := 'F9635D2403A531701B603FCA5EEF17D85E0D1280ED8DA9882612285DFE2FFD59DA89BA71533599F833916742CF047F6D25B97C9E7D5347EABA76FFA5CABB0DB094B476B6282001D8E2A88AE96E815E2FFFE7327F26ED4CDE77233CAD2075A5CE961381A7';
+wwv_flow_imp.g_varchar2_table(51) := '5D3DF9E236C049162BAF14D8627109C01647554CB30B942E3DCFDE81130D6482CE65FE139B26599544206D4C52D94495E43980D258B80D3011B66A36272001D8DC900A680A81DE2EFF6762CE043D45EC97EA481B69EB5299A5B7B90DB0B4F888ED6D3366';
+wwv_flow_imp.g_varchar2_table(52) := '09C036C755547708D45C326EE98FFF6442CEC47C47C857ED9AB6D2E6553BAD5CB8664C57EEA2E6092C2E2001589C5C83AD0B94FEEF644B979C978C2F137126E425DB4C5B69336DE7FDDA4BCD6D80B5FBA8FDBE05B6DA7B09C05647565CB309B4F2F47F26';
+wwv_flow_imp.g_varchar2_table(53) := 'E04CC4B581BEFA37FEE62ECBF7FFE39FDA65F9817FFACF7659F2FE6FFFE09BBB2CB575A55CDACE438779DFFAE23980D64748FFD6109000ACA1AECDA6054AF7FF5BE97C26E09ABEEC27FD4FFCC44FEEB2BCF46DDFBECBB2DF37EF5FFB7B7F7F972509C135';
+wwv_flow_imp.g_varchar2_table(54) := '89C09C0F1DEEFB57F3EA39801A25656E13D8EE5E1280ED8EADC86E10A8B957DCC2FDFF9CFDD78497C97F3FE9D7944F996B1381DABEA4EEB996DC0628D55D33B6A53A6C27B0250109C09646532C770BF472FFBFE6EC3F67F299FC6F454922903A4AFBD7F4';
+wwv_flow_imp.g_varchar2_table(55) := 'A554C714DB4BCF6694C6768A3EA8637B025B8E4802B0E5D115DBD502EFBEFFFEC57D5AB8FF5F73C69D893B13F8C5602A36A68E5C452815ADE953A98E7BB797C6A634B6F7B66F7F02BD0948007A1B31FD9D55207F02F752031F7BE38D4B9B17D95673C69D';
+wwv_flow_imp.g_varchar2_table(56) := '897BAACEE42A422909F8EA97BE38557337D7531A9BD2D8DEDCB01D372CB0EDD02400DB1E5FD15D2150738FB8E65EF3154DCE523467FF5357FC1DFFE0072E5699FFBF81B57F1150333635637C31501B096C484002B0A1C114CA7D02A57BC4A57BCCF7B55E';
+wwv_flow_imp.g_varchar2_table(57) := 'B777CDA5F629CFFEF7BDCA2F054A5701F665D77C6D618CD68C5FDBD30A6CBD3609C0D647587C930994EE314FD6D01D15CD71F65FDB9D3FFCA5CFD6165DAD9CBF07B01ABD861B149000343828BAB48E400F0F89AD79AFBD741B609D517BBED5D2DF0378BE';
+wwv_flow_imp.g_varchar2_table(58) := 'B44F042E096C7F9B0460FB632CC24A81D243622DFCFEBF14CA2BDFFEEDA522436F2F8DF1D038821F4E400230DC900BF894402F0F87E561BB53FDDFAFCBBDFAFDFBA95F4B7597FA36757F4ED5E741C0532AD6DD2230C23E12801146598C45811E1E002C06';
+wwv_flow_imp.g_varchar2_table(59) := 'A1C0A38007011F19FC43A02820012812294060B76BE501C0D2E4F6DEFFFEE3D986AB5477A96FB375ECA8E2D2587910F008CCC7130263AC92008C31CEA22C08F4F000602184D937BFF3C7F325175376BEF40781A66C4B5D047A169000F43C7AFA3E9940E9';
+wwv_flow_imp.g_varchar2_table(60) := 'E1B05E2695FFF59F7F7332936B2B2A9D795F5BDF5CE54B633D57BBEAED4760949E4A0046196971DE2550F370D95D0D54EEBCE6CFDCFEFB177EA3B297EB16AB19AB5E1EFA5C5752EB5B1790006C7D84C55714284D06ADDCDB2E06F250E0ABFFF37FEC4AF7';
+wwv_flow_imp.g_varchar2_table(61) := 'EA1F8A5DFDDF9FFDF66F15F769E967923D8D591156818505C6694E0230CE588BF48C40E9170067765B6575CE6E4B93DB1CB7014A67FF7FE58D4FAFE2A15102046E179000DC6E67CF41045ABBB75DEA4FAE02FCC17FFC0F938D4ECDD9FF777CDFF74FD6DE';
+wwv_flow_imp.g_varchar2_table(62) := '1415958C7A4AFAA6F05047BDC048252500238DB6584F0AF4F60B809A4BED49026A26EE9320072B5347E9EC3FC56BFA94724B2DA587367B1BF3A5DCB43396800460ACF116ED0D02A5C9E4862AEFDEE5D33FFD33C53A327167022F163C5320571152C799CD';
+wwv_flow_imp.g_varchar2_table(63) := 'CF56D7F4E559616F08342D3056E72400638DB7684F08947E1696FBEE27765B7555ED197726F0DFFCB7FF66774D2290870833F9E72A424D90B57DA9A96BA932A5315FAA1FDA21B0A68004604D7D6D13B843E007FFD5BFAEDEFB3011483290497EBF73DE67';
+wwv_flow_imp.g_varchar2_table(64) := 'C9A49FE5BFFCFBCFEE6A27FF56CFFE5B4CDAF6DE5EDB1518AD671280D1465CBCCF09947E02F85CE1C63E6492BB76024E229025937CAE0C64C9FB2C99F4B3D48699B67B3CFBDFC7D7F3D8EF63F04AE01E0109C03D7AF6DDBC40E927776B036402CE44BC74';
+wwv_flow_imp.g_varchar2_table(65) := '3FD266DA5EBADD6BDA6B7DECAE8945D92504C66B430230DE988B786302998833212F1556DA4A9B4BB5A71D0204E6119000CCE3AAD64E044ABF072FFD9EBC9530332167629EBB3F69236DCDDDCE12F597C67E893E68A31D81117B22011871D4C5BC49814C';
+wwv_flow_imp.g_varchar2_table(66) := 'CC99A0E70A2E0F1DA68DB9EA9FBADE5E92B7A9E3561F815A010940AD9472043A10C804FD239FFF95DD948940EA4A9D79E8B00382EA2EFA6340D55403141C334409C098E32EEAA7025B9D04EE4D04F200DD7EE24F5D4FB9BA7A69F10F387505A8B39B1790';
+wwv_flow_imp.g_varchar2_table(67) := '006C7E8805788F40EF934826EF9CBD67C9849E25937B96BD4BDEEF975CE6CFF2C667FEE52EFBEECB7825B06581516393008C3AF2E21E4E20137A964CEE59921464C9FBFD92CBFC5986C311308101052400030EBA9009102040602F30EEAB0460DCB11739';
+wwv_flow_imp.g_varchar2_table(68) := '010204080C2C20011878F0854E800081D105468E5F0230F2E88B7D57FA7F85733FBCDF83A43476A5B1EF37723D2750272001A873528A0001020436273076401280B1C75FF40408102030A8800460D08117360102044617183D7E09C0E84780F809102040';
+wwv_flow_imp.g_varchar2_table(69) := '60480109C090C32E680204088C2E207E09806380C00581F77EEF772F6CB5A9650163D7F2E8E85B0B0212801646411F561378F9231F59AD6D0D1320B09E8096773B0980A38000812105247F430EBBA00F0424000718DE12204080C00802628C8004200A16';
+wwv_flow_imp.g_varchar2_table(70) := '02043627F0B5B7DEDA5C4C022230A58004604A4D756D4EC024B2B9211510811D820F0424001F38F89700010204080C252001186AB8054B80C05EE0E58F7E74FFD6EB500282DD0B4800F6125E871430090C39EC822640E0414002F080E03F02E704BEFAA5';
+wwv_flow_imp.g_varchar2_table(71) := '2F9EDB647DE302C6AEF1015AA97B9AFD504002F0A18577030A7C933F0434E0A80B990081084800A2602140603801C9DF7043BEDBEDC47C28200138D4F09EC091C09F7CF1778ED6F8D88B80B1EB65A4F4732D0109C05AF2DA6D42E0E58FFAFF0268622056';
+wwv_flow_imp.g_varchar2_table(72) := 'E884B15F017DE52635FFBC8004E0790F9F08BC20E0FF55EE0592E65718B3E68748071B109000343008BAB09EC0BBEF3F59AF712DCF2650F3171C8DFD6CFC8D56AC5BC702128063119F8711C804F09577DE29C65B3399142B51A039818C7D8E81E63AA643';
+wwv_flow_imp.g_varchar2_table(73) := '04161290002C04AD99B604F2C59F09A0A6577E4F5EA3D467991C033916FAECBD5E5F23A0EC8B021280174DACD9B840BEF0F3C5BFF130870EEF9AA42DC7428E89A1C1043FA4800460C8611F37E87CD1E70BFF1A013F27BB46AB8DB2D78E598E891C1B6DF4';
+wwv_flow_imp.g_varchar2_table(74) := '5E2FA61750E3290109C02915EB3629902FF87CD16F323841DD2D906323C7C8DD15A98040270212804E064A37EF13C8177BBEE06FADC5CFCA6E955B7EBF7BC62AC7488E95E57BADC53905D47D5A400270DAC5DA0D09E40B3D5FEC1B0AE9AE50DEFFFDFFB6';
+wwv_flow_imp.g_varchar2_table(75) := '7BEB333FBFFBAD9FFCB1DDAFFEF88FEEDEFEDC2FDF555F6B3BDFFBAB8D1C2B39665A8B4B7F084C2D2001985A547D4D09E48B3C5FE8F776EADE49E5DEF6A7DCFF3FFD8B7FBECB3DF2779F7CF03710BEF48BBFF09808243198B29D9EEBCA319363A7E718F4';
+wwv_flow_imp.g_varchar2_table(76) := '7D2FE0F59C8004E09C8CF5DD0BE40B3C5FE4530472CD53E553B437571D97CEF6FFE0B3FF6EAE66BBAC37C74E8EA12E3BAFD3042A04240015488AF427902FEE7C81D7F6FC3BDFF8546DD1AECBE56CFF5C00B92A706E5B4FEB4BC9DAB77CEB6BD5E1E418CA';
+wwv_flow_imp.g_varchar2_table(77) := 'B154BD8382CD09E8D0790109C0791B5B3A15C81776BEB86BBBFFA91FFAE1DDCB1F7FF562F1AD4C8E1783DCC8C6D2587DDB777FCF2E635E1B6E8EA51C53B5E59523D08B8004A09791D2CF2A817C51E70BBBAAF043A14C04DFF4EAC777591E3E5EFCEF9EA7';
+wwv_flow_imp.g_varchar2_table(78) := 'CB2F566CE36402976E71EC1BC95867C9D8EFD7955E734CE5D82A95B3BD3501FDB9242001B8A4635B5702F982CE17756DA733016422D8972F5D1ADED28380FB98477B3DBCD593B1CF31506B90632BC7586D79E508B42E2001687D84F4AF4A205FCCF982AE';
+wwv_flow_imp.g_varchar2_table(79) := '2AFC50285FFC99001EDE3EFBEF9B5F7BEDD9FB536F4AF7964FED63DDB202D78E518E811C0BB5BDCC319663ADB6BC72EB0A68FDB28004E0B28FAD1D08E40B395FCCB55DCD177EBEF88FCB7B0EE058A4BFCFA5FBFFA7C638C7428E89DA6873ACE598AB2DAF';
+wwv_flow_imp.g_varchar2_table(80) := '1C8156052400AD8E8C7E5509E48B385FC855851F0AE58B3E5FF80F6F5FF8EFDCFAC3829E0338D468EB7DCDD89C1BE3ACCFB1511B518EB91C7BB5E5955B43409B2501094049C8F66605F2059C2FE2DA0EE60B3E5FF497CA7B0EE0924EDBDB4ACF6894C636';
+wwv_flow_imp.g_varchar2_table(81) := 'C7468E91DA2873ECE518AC2DAF1C81D6042400AD8D88FE5409E48B375FC055851F0AE58B3D5FF00F6F2FFEE739808B3C4D6F2CDDFF2F8D6D82CB31926325EF6B961C8339166BCA2AB3AC80D6CA021280B291128D09E40B375FBCB5DDCA177ABED86BCA9F';
+wwv_flow_imp.g_varchar2_table(82) := 'BA477CB85FE91EF36159EF9715288D4D696CF7BDCDB1926366FFB9F49A6331C764A99CED045A139000B43622FA7351205FB4F9C2BD58E86063BEC8F3857EB0EAE2DB9AB235F79A2F3662E3E40235635233B6FB8EA56C8E9DFDE7D26B8EC91C9BA572B62F';
+wwv_flow_imp.g_varchar2_table(83) := '25A09D1A0109408D92324D08E40B365FB4B59DC91778BEC86BCBEFCB95EE15EFCB796D47E0DEFBFFA722C9B193058BE194000010004944415463E8D4B653EB726CE6183DB5CD3A022D0A48005A1C157D3A29902FD8931B4EACCC1777BEC04F6CBA7BD51F';
+wwv_flow_imp.g_varchar2_table(84) := 'FED267EFAE4305CB0AD4DCFF3FD5A31C4339964E6D3BB5EE9A63F4D4FED64D23A0963A0109409D93522B0B7CE56BEF54F7205FD8F9E2AEDEE1A860FE56FCD1AAE73E96EE353F57D88745042EFD9F1CDDDB811C4B39A66AEBB9E658ADAD53390273084800';
+wwv_flow_imp.g_varchar2_table(85) := 'E65055E7A4026FBFF797BB779F3CA9AA335FD4F9C2AE2A7CA650CDFE35F79CCF546FF5C4023563F1FA273F7957AB3926726CD554926335C76C4D5965E6105067AD8004A0564AB95504F245FAA7EFBD57D576BEA0F3455D55B850A8F41C80DB0005C00537';
+wwv_flow_imp.g_varchar2_table(86) := 'CF71FFFF54F7736CE5183BB5ED785D8ED91CBBC7EB7D26D0928004A0A5D1D097E704F2059A2FD2E7569EF9902FE67C419FD96CF586054A97FF6FBDFF7F8A2CC7588EB553DB8ED7E5D8F550E0B1CAFC9FB5502F2001A8B7527261817C81D634992FE47C31';
+wwv_flow_imp.g_varchar2_table(87) := 'D794AD2D53F31C40CDA5E7DAF694BB4DA0660CEEBDFC7FDCB31C6B39E68ED79FFA9C87022501A764AC6B414002D0C228E8C30B0239FB7F61E58915F9BF77CD17F2894D77AD4A9D6E03DC45B8C8CE4B5DFE3F0E26C7478EBDE3F5A73EBF5D790BEBD4BED6';
+wwv_flow_imp.g_varchar2_table(88) := '5D2BA0FC350212806BB4945D4420937FCDD97FBE80A73EBB3B0CB07415E0B0ACF7EB082C79F9FF38C21C7B39068FD71F7FCE4381AE021CABF8DC828004A08551D087AB05F2C59B2FE0AB779C7087FC1CB0E612F4844DAAEA40A0C67EEE6324F597AE14A5';
+wwv_flow_imp.g_varchar2_table(89) := 'CBAE024461FE450BD7094800AEF3527A66819AB3FF7CE1E68B77E6AEEC7299376D5D6AC7AF012EE9CCBB6DADCBFFC7517DE2CD3777A5E3C4558063359F5B109000B4300AFAF04CA0E6D2FF9297E64B6DE52AC0B3CE7BB3A8C09A97FF8F032D1D2729EF2A';
+wwv_flow_imp.g_varchar2_table(90) := '4014E65CD47DAD8004E05A31E56713C8D97FA9F25CFACF9979A9DC92DB6B2E452FD99F11DA7AFB73BF5C0C7389AB44FB4EE498741560AFE1B5170109402F2335403F6BCEFE97FC520F79CD17BBDB00916A6B49A2B8748F5C05585AFCF9F67CBA5E400270';
+wwv_flow_imp.g_varchar2_table(91) := 'BD993D6610A8794A7A8D2FF5845AFA62771B204ACB2EA5CBFFCBF6E683D66A9245CF027C60E5DF360424006D8CC3F0BDF87AC5DFFA5FFAEC7F3F28F962DFBF3FF7EA36C03999E9D7B776F9FF30C23C1078F8F9D47BCF029C52B9779DFD6F119000DCA266';
+wwv_flow_imp.g_varchar2_table(92) := '9FC9054A97FFD73AFBDF075ABABFEB36C05E6AFDD7B58F95B5DB5F7F04F4A0170109402F2335783F5FFEF8ABAB0AD4DC0670156099216AF1F2FF61E4A563D56D8043AD69DEABE5360109C06D6EF69A50A0E6E9FF9ACBF01376E985AA6ADA2FFD2EFD854A';
+wwv_flow_imp.g_varchar2_table(93) := 'ADB85AA0E5CBFFFB6072AC94AE18EDCB7A25B0A68004604D7D6D3F0ABCFBFEFB8FAFE7FE69E5926AE94BBDF533D373BE3DAD2F19B772AC944C3D075012BA66BBB2B70A48006E95B3DF6402B9243A5965335654BA0D90A6DD0688C23C4BCDD9FF3C2D5F5F';
+wwv_flow_imp.g_varchar2_table(94) := '6BE958E9E598BF3E727BF4242001E869B436D8D79A9FFFADF5F4FF3177CDA55D0F031EAB4DF7B9E6ECBFA563A51479CDB15FAAC3F6DD8EC1ED021280DBEDEC398140E9E77FAD5DD22D9DD9E56F02B80A30C1817154454F67FFFBAE976E19EDCB7925B096';
+wwv_flow_imp.g_varchar2_table(95) := '8004602D79ED7629E02A40BBC3D6CAD9FF5EE89B5F7B6DFFF6E46B29F93DB9939547023EDE232001B847CFBE430AB80AB0FCB0D75CFE5FBE575A24D0B78004A0EFF1EBBEF7A55F00947E53BD0640AE0294DAF52C4049A87E7BCDE5FFD6CEFE135DE9D82D';
+wwv_flow_imp.g_varchar2_table(96) := '1DFBA9C37259C0D6FB042400F7F9D97B5081D2B309791660509AC9C376F63F39A90A093C0A48001E19FCB39640E9E7503567DB6BF4BDE68CB3E6CC758DBEF7D4668D61CD58F414B3BED60A2877AF8004E05E41FB0F2B507ACABB74E63A2CDC1581970C4B';
+wwv_flow_imp.g_varchar2_table(97) := '5762AE686AF2A2A5E4B594FC4EDE211512381290001C81F848A056A0F43060EAA939834D39CB8B023576CEFE5F741B658D38EF179000DC6FA88641057286E72AC07C83DFF3D9FF7C2A6A26309D8004603A4B350D28E02AC03C83EEEC7F1ED7EDD42A9229';
+wwv_flow_imp.g_varchar2_table(98) := '0424005328AA635881DAAB00FE3AE0758788B3FFEBBC9426708B8004E01635FB103810A8B90AE0EF021C8015DED69CFD17AAB079E302C29B464002308DA35A0616A8B90A90BF0BE02A40F920C9E45F73F6EFE1BFB2A512044A0212809290ED042A045C05';
+wwv_flow_imp.g_varchar2_table(99) := 'A8409AA848E92FEC4DD48C6A9A15D0B1A90424005349AA6768015701EE1FFEDAB3FF58DFDF9A1A081090003806084C24F08937DF2CD6E45980F344A54BFFD9D3A5FF288CBD887E3A0109C074966A22B02BFD653ACF029C3E4872F67F7ACB876B4BB61F96';
+wwv_flow_imp.g_varchar2_table(100) := 'F48E00811A0109408D9232042A0572865AFAE3405FF8B99FADAC6D9C62A5B3FF98C6761C11919E16B0764A0109C0949AEA22F02050F34060CD19EF435543FC5763F1CDAFBD36848520092C29200158525B5B4308E421B59CB15E0A3667BC7E16F881502C';
+wwv_flow_imp.g_varchar2_table(101) := '3E7877FADF5CFA77F67FDA66B4B5E29D56400230ADA7DA083C0AD45C05F040E06E5773F66FF27F3CA4FC4360720109C0E4A42A24B0DBE52A40CE5C2F59E481C09A09F0521D3D6F4BEC3567FF3DC7A8EF530AA86B6A0109C0D4A2EA23F0542067AE6E053C';
+wwv_flow_imp.g_varchar2_table(102) := 'C5387AC9ED8FD2E49F5D6298570B0102D30B4800A63755238167026E053CA378EE4DCDED8FD21594E72AF461F302029C5E400230BDA91A093C13C8AD80D25580D16E05E4D27F627E8674E24D267F67FF2760AC2230A1800460424C551138255073152097';
+wwv_flow_imp.g_varchar2_table(103) := 'C37359FCD4FE5B5A9718136B2926937F4968B4EDE29D4340023087AA3A091C08BCFBE75F3DF874FE6DCD65F1F37BF7B1A536C6B77FFFF7FB08482F09742C2001E878F074BD7D814C647FF4D697AB3A9ACBE2B93C5E55B8C342892D31D6743D66B1AB29AB';
+wwv_flow_imp.g_varchar2_table(104) := 'CCF60544388F8004601E57B512D86502CB44760D452E8FE732F935FBF450363125B66BFA1ABB185EB38FB20408D40B4800EAAD9424502DF007BFF11BBB4C60D53B1C14ACBD4C7EB04BF36F6F8D2986B16C3E401D9C5140D573094800E69255EF90025FFF';
+wwv_flow_imp.g_varchar2_table(105) := 'EA9FEF3261FDC5FFF9B39BE3CF65F25C2EBFB982C6764C2C89E9D66EC5F2B73FFFB95D6C6FADC37E0408BC28200178D1C41A0237096482FAF2AFFFDA2E13D64D151CEC94CBE599380F5675F936312496293A1F5BB704A690ECAB0EBD9D4F4002309FAD9A';
+wwv_flow_imp.g_varchar2_table(106) := '0712C8C49409AA36E4973FF29162D14C9CB9775E2CD86881F43D314CD9BDDC1288F59475AA8BC0A802128051475EDC93096442CAC4545B6126FFEFFAD82BBBBC96F6B9F5DE79A9DE25B67FE1E77EB6D84C0CFEEE5FFD96DD5F7BE9A562D97D8158C77CFF';
+wwv_flow_imp.g_varchar2_table(107) := 'D9EB9605C436A78004604E5D756F5E20135126A4DA4033D165F24FF9D72B26BDDC3B7FEB333F9FE25D2DB57DFED0E21B25015D8DB0CE6E414002B0855114C32A0279D8EFDAC9FFF597BEF1595F5FFEE847AA26BD2401B997FE6CC7C6DFA4AFE973A99B49';
+wwv_flow_imp.g_varchar2_table(108) := '860ECBC4E678DDE1F6E3F7B1CF181CAFF7793B02229957400230AFAFDA37289087FD32F15CF3B0DF77BDF2CA2E13DC3147D6D54C7AB9979E89F578FFD63EA78FE96BA95F8939B11F97CBBA6C3B5E7FEE73C6C02F04CEE9584FE0B28004E0B28FAD049E13';
+wwv_flow_imp.g_varchar2_table(109) := 'C8E49F87FD32F13CB7E1C2874CFE39DB3F5724935EEE859FDBBE5F9F89350FD6ED3FB7F67AEFE4BF8F271E31DB7FAE79CD98E4764C4D59657A11D0CFB9052400730BAB7F3302996032D1D40694493D0FB85D9AFCF775BD5EF13C40CAE6C1BA5693802428';
+wwv_flow_imp.g_varchar2_table(110) := 'E9636979FDE036C8B9B2317BB4ABF8B5C4BE8EDC12C818ED3F7B2540E0B28004E0B28FAD041E0532B1648279FC50F14F26FFFD036E15C57799F06A2F7DB7F8CB80EA87FE1E6E85D478ECCBC4B0D625FB648C3256796FE95B40EFE7179000CC6FAC85CE05';
+wwv_flow_imp.g_varchar2_table(111) := '32A16462A90D23135626AEDAF2FB723933CEBEFBCFE75EF3805D2EB79FDBBEF4FAF4257D2AB59BD892E894CA1D6FAF75D9EF97B1CA98ED3F7B2540E0B48004E0B48BB5041E05F2B05F2694C70F15FF6492CB845551F46491EC9BAB0727371EACCCE5F64C';
+wwv_flow_imp.g_varchar2_table(112) := 'BC07AB56799B3EA42FA5C6A770491DA576F6DB336619BBFD67AFBD09E8EF120212802594B5D19D401EF6CB0472EDC37E99C0EF0DB6F6EA4126DE5C7A5FE39980B499B6D38752BC4968A670491DD72401193BBF10288D8EED230B4800461E7DB19F14C8E4';
+wwv_flow_imp.g_varchar2_table(113) := '9F87FD32819C2C7062659E5ABFE5F2F689AA1E57A5BEC737857F72E93D0F06E64C3C4B26E6C22E376F4EDD5932F1A7CDB45D53596D4253535792805A9B7D7D194BB704F61A7DBCEAE532021280659CB5D28940268A4C18B5DDCDD9EDE3D3EA1FFD48ED2E';
+wwv_flow_imp.g_varchar2_table(114) := '55E5924C5C73B69B33F12C99987FF5C77F74776E29357E6EBFAC4FDD596A27FEB4754D0C295FB3C4E6D1DC2F046AB89421705640027096C686D10432F9E7DE716DDC99FCA73CBB3D6E3767BB734CA0C7EDCCF5397D4F0C73D51FFBB4515B7FC636635C5B';
+wwv_flow_imp.g_varchar2_table(115) := '5EB9B504B4BB948004602969ED342D90892113446D2733F16402AA2D7F6BB94CA069EBD6FDD7DA2F7D4EDFE76E3F6DA4ADDA7632C619EBDAF2CA11D8B2800460CBA32BB62A813CEC9789A1AAF043A14C3899781EDE2EF25FDA4A9B8B34364123E96BFA3C';
+wwv_flow_imp.g_varchar2_table(116) := '41555555A4ADB45955F8A150C63A63FEF0D67F0D0AE8D272021280E5ACB5D498401EF6CB4470EDC37E9970960E256D5E33C92DDDBF7D7BE963FABAFFBCD46BDA4CDBB5ED65CCFD42A0564BB9AD0A4800B63AB2E2BA2890C93F0FFB6522B858F0E9C6C7FB';
+wwv_flow_imp.g_varchar2_table(117) := 'FDAFBCF2F817FB9EAE5AFCE5DA496EC90EEE7DD2C725DB3D6C2B6DFB85C0A1488FEFF579490109C092DADA6A4220F78033F9D776E67172FBD8BA93FFBEAF99E4F2047CCE76D3AFFDFAB55ED3874CBA791E224FE7AFD58F7DBBE9437CD2AFFDBAD26B6E09';
+wwv_flow_imp.g_varchar2_table(118) := 'E4982895B39DC0D60424005B1B51F15C14C8177DBEF02F163AD898893693DBC1AA26DE261148BF32D9A58F99F0B2CCDDB9B491E571D27FB822923E64D29DBBDD6BEB4FBFE252BB5F8E891C1BB5E5959B4740ADCB0A480096F5D6DA8A02F982CF177D6D17';
+wwv_flow_imp.g_varchar2_table(119) := '328164A2AD2DBF56B9F431135E9624049796521F2FED9B6D69234B26FD2CA5FAD6DC1E978C616D1F726CE418A92DAF1C81DE052400BD8FA0FE5709E461BF7CC157157E2894892313C8C35BFF752C9031CC58D686906324C74A6D79E5A61450D7D2021280';
+wwv_flow_imp.g_varchar2_table(120) := 'A5C5B5B7A8401EF6CB177AEDC37EE95C2E6F67E2C87B4BFF0219CB6B92801C2B7E21D0FFB88BA02C2001281B29D1A94026FF3CEC972FF49A10F6F7B65BBFB45D138B32CF0B24094862F7FCDACB9F72ECB82570D968CAADEA5A5E4002B0BCB9161710C817';
+wwv_flow_imp.g_varchar2_table(121) := '77BEC06B9B7A9CFC1B79D2BFB6CFCA5D2790C42ECF3164AC6BF7CC2D811C4BB5E59523D0938004A0A7D1D2D7A240CEFA73C93F5FDCC5C24F0BE4F2701E6C7BFAD1CBC60532D619F3DA30732C49026AB56E2D67BF350424006BA86B737281FDC49FB3FEDA';
+wwv_flow_imp.g_varchar2_table(122) := '4BFEE94426825C1ECE7BCB380219F38C7D6DC44902F25C8044A0564CB91E0424003D8C923EBE2090093F4BCEF6B35C3BF1A7C24C009908F2DE329E40C63EC7C03591EF13811C734906B2E438BCA60E655F14B0661D0109C03AEE5AAD14C859D7A925137E';
+wwv_flow_imp.g_varchar2_table(123) := '969CED67A9ACEE59B13C109609E0D90A6F8614C831706D1210A81C734906B2E4383C758C665DCA5A08B42A2001687564F46B16813C0096C93F0F84CDD2804ABB1348129063A2BB8E6FA6C302594B4002B096BC761717789CFC3DE9BFB87B0F0D2621CC2F';
+wwv_flow_imp.g_varchar2_table(124) := '046EB91AD0437CFA48E0948004E0948A759B13C8177B9EFEDE5C60029A5420570372AC4C5AA9CA2E0AD8B89E8004603D7B2D2F20F026EEA10F000008184944415478D6FFCA2BBB7CB12FD09C263620906325B70424021B184C215C1490005CE4B1716E81';
+wwv_flow_imp.g_varchar2_table(125) := '4CD073B4917AF3259EB3FE5CDE9DA38D1EEB8CCBB97E9BF03E94C93193442026593EDC32DDBBB9EA9DAE874BD4A48D350524006BEA6BFBE1CCFCA5C91432B96531F19F277DFDA5F3DEAFBFF48DE7771C744B4CB264B2CE322543EA9DB23E7511B8564002';
+wwv_flow_imp.g_varchar2_table(126) := '70AD98F2930AE44CEB9687AF32D1EF97C709FFE1327FCEF6B3A4CE493BB9A1CA6273EC1DC7186E28CCC943C9649D2576B14A3290257659AE6930E553C735FB6CB5ACB8D6159000ACEBAFF5A702FB2FD77CC1D62C99E8F74B26B52C4FABF2522170E81D47';
+wwv_flow_imp.g_varchar2_table(127) := '7E15684F8BC42A7E596297A5E698DD9749F9D4F1B43A2F0456139000AC46AF610204088C2C20F6B50524006B8F80F60910204080C00A02128015D03549800081D105C4BFBE800460FD31D0030204081020B0B880046071720D122040607401F1B7202001';
+wwv_flow_imp.g_varchar2_table(128) := '686114F48100010204082C2C200158185C73040810185D40FC6D084800DA1807BD2040800001028B0A480016E5D6180102044617107F2B0212805646423F0810204080C08202128005B13545800081D105C4DF8E8004A09DB1D0130204081020B0988004';
+wwv_flow_imp.g_varchar2_table(129) := '60316A0D112040607401F1B7242001686934F48500010204082C24200158085A33040810185D40FC6D094800DA1A0FBD2140800001028B0848001661D6080102044617107F6B021280D646447F0810204080C00202128005903541800081D105C4DF9E80';
+wwv_flow_imp.g_varchar2_table(130) := '04A0BD31D123020408102030BB80046076620D102040607401F1B7282001687154F4890001020408CC2C2001981958F5040810185D40FC6D0A4800DA1C17BD224080000102B30A480066E555390102044617107FAB021280564746BF0810204080C08C02';
+wwv_flow_imp.g_varchar2_table(131) := '12801971554D800081D105C4DFAE8004A0DDB1D1330204081020309B800460365A15132040607401F1B72C2001687974F48D0001020408CC242001980956B5040810185D40FC6D0B4800DA1E1FBD234080000102B3084800666155290102044617107FEB';
+wwv_flow_imp.g_varchar2_table(132) := '021280D64748FF0810204080C00C02128019505549800081D105C4DFBE8004A0FD31D243020408102030B9800460725215122040607401F1F7202001E86194F49100010204084C2C200198185475040810185D40FC7D084800FA1827BD24408000010293';
+wwv_flow_imp.g_varchar2_table(133) := '0A480026E554190102044617107F2F0212805E464A3F0910204080C08402128009315545800081D105C4DF8F8004A09FB1D25302040810203099800460324A15112040607401F1F7242001E869B4F49500010204084C24200198085235040810185D40FC';
+wwv_flow_imp.g_varchar2_table(134) := '7D094800FA1A2FBD25408000010293084800266154090102044617107F6F021280DE464C7F0910204080C00402128009105541800081D105C4DF9F8004A0BF31D363020408102070B78004E06E4215102040607401F1F7282001E871D4F4990001020408';
+wwv_flow_imp.g_varchar2_table(135) := 'DC292001B813D0EE040810185D40FC7D0A4800FA1C37BD26408000010277094800EEE2B3330102044617107FAF0212805E474EBF0910204080C01D0212803BF0EC4A800081D105C4DFAF8004A0DFB1D373020408102070B38004E0663A3B122040607401';
+wwv_flow_imp.g_varchar2_table(136) := 'F1F72C2001E879F4F49D0001020408DC282001B811CE6E040810185D40FC7D0B4800FA1E3FBD274080000102370948006E62B3130102044617107FEF021280DE4750FF0910204080C00D0212801BD0EC42800081D105C4DFBF8004A0FF31140101020408';
+wwv_flow_imp.g_varchar2_table(137) := '10B85A40027035991D08102030BA80F8B7202001D8C2288A8100010204085C292001B8124C710204088C2E20FE6D084800B6318EA220408000010257094800AEE25298000102A30B887F2B021280AD8CA4380810204080C0150212802BB014254080C0E8';
+wwv_flow_imp.g_varchar2_table(138) := '02E2DF8E8004603B6329120204081020502D2001A8A65290000102A30B887F4B0212802D8DA658081020408040A58004A0124A310204088C2E20FE6D094800B6359EA2214080000102550212802A268508102030BA80F8B7262001D8DA888A8700010204';
+wwv_flow_imp.g_varchar2_table(139) := '08540848002A9014214080C0E802E2DF9E8004607B632A22020408102050149000148914204080C0E802E2DFA28004608BA32A2602040810205010900014806C264080C0E802E2DFA68004609BE32A2A0204081020705140027091C7460204088C2E20FE';
+wwv_flow_imp.g_varchar2_table(140) := 'AD0A4800B63AB2E22240800001021704240017706C224080C0E802E2DFAE800460BB632B320204081020705640027096C6060204088C2E20FE2D0B4800B63CBA62234080000102670424006760AC264080C0E802E2DFB6800460DBE32B3A020408102070';
+wwv_flow_imp.g_varchar2_table(141) := '5240027092C54A0204088C2E20FEAD0B4800B63EC2E2234080000102270424002750AC224080C0E802E2DFBE800460FB632C420204081020F0828004E005122B08102030BA80F8471090008C30CA622440800001024702128023101F09102030BA80F8C7';
+wwv_flow_imp.g_varchar2_table(142) := '1090008C31CEA2244080000102CF0948009EE3F081000102A30B887F140109C028232D4E02040810207020200138C0F096000102A30B887F1C0109C038632D520204081020F04C4002F08CC21B0204088C2E20FE91042400238DB6580910204080C05301';
+wwv_flow_imp.g_varchar2_table(143) := '09C053082F040810185D40FC63094800C61A6FD1122040800081470109C023837F08102030BA80F8471390008C36E2E22540800001020F0212800704FF112040607401F18F272001186FCC454C8000010204761200070101020486170030A2800460C451';
+wwv_flow_imp.g_varchar2_table(144) := '1733010204080C2F200118FE10004080C0E802E21F53400230E6B88B9A00010204061790000C7E00089F0081D105C43FAA800460D4911737010204080C2D2001187AF8054F80C0E802E21F57400230EED88B9C00010204061690000C3CF8422740607401';
+wwv_flow_imp.g_varchar2_table(145) := 'F18F2C20011879F4C54E80000102C30A4800861D7A81132030BA80F8C716F8FF000000FFFF28C6F79F00000006494441540300673FC000F45ED1370000000049454E44AE426082';
+wwv_flow_imp_shared.create_app_static_file(
+ p_id=>wwv_flow_imp.id(163968834094459389463)
+,p_file_name=>'icons/app-icon-512.png'
+,p_mime_type=>'image/png'
+,p_file_charset=>'utf-8'
+,p_file_content=>wwv_flow_imp.varchar2_to_blob(wwv_flow_imp.g_varchar2_table)
+,p_created_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_updated_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+end;
+/
+prompt --application/shared_components/security/authorizations/administration_rights
+begin
+wwv_flow_imp_shared.create_security_scheme(
+ p_id=>wwv_flow_imp.id(163968835390773389464)
+,p_name=>'Administration Rights'
+,p_static_id=>'administration-rights'
+,p_scheme_type=>'NATIVE_FUNCTION_BODY'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'plsql_function_body', 'return true;')).to_clob
+,p_error_message=>'Insufficient privileges, user is not an Administrator'
+,p_version_scn=>'15763327344360'
+,p_caching=>'BY_USER_BY_PAGE_VIEW'
+,p_created_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_updated_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+end;
+/
+prompt --application/shared_components/security/authorizations/is_admin
+begin
+wwv_flow_imp_shared.create_security_scheme(
+ p_id=>wwv_flow_imp.id(167322953407908128784)
+,p_name=>'IS_ADMIN'
+,p_static_id=>'is-admin'
+,p_scheme_type=>'NATIVE_IS_IN_GROUP'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'name', 'ADMIN',
+  'type', 'A')).to_clob
+,p_error_message=>'You do not have admin access'
+,p_version_scn=>'15767421909890'
+,p_caching=>'BY_USER_BY_SESSION'
+,p_created_on=>wwv_flow_imp.dz('20260509140859Z')
+,p_updated_on=>wwv_flow_imp.dz('20260509140859Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+end;
+/
+prompt --application/shared_components/security/authorizations/is_user
+begin
+wwv_flow_imp_shared.create_security_scheme(
+ p_id=>wwv_flow_imp.id(167323340539144152091)
+,p_name=>'IS_USER'
+,p_static_id=>'is-user'
+,p_scheme_type=>'NATIVE_IS_IN_GROUP'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'name', 'USER',
+  'type', 'A')).to_clob
+,p_error_message=>'You do not have access to this page'
+,p_version_scn=>'15767422341167'
+,p_caching=>'BY_USER_BY_SESSION'
+,p_created_on=>wwv_flow_imp.dz('20260509141252Z')
+,p_updated_on=>wwv_flow_imp.dz('20260509141252Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+end;
+/
+prompt --application/shared_components/security/app_access_control/admin
+begin
+wwv_flow_imp_shared.create_acl_role(
+ p_id=>wwv_flow_imp.id(167323487876111176826)
+,p_static_id=>'ADMIN'
+,p_name=>'ADMIN'
+,p_description=>'Bank managers and senior staff with full system access'
+,p_version_scn=>'15767422627835'
+);
+end;
+/
+prompt --application/shared_components/security/app_access_control/user
+begin
+wwv_flow_imp_shared.create_acl_role(
+ p_id=>wwv_flow_imp.id(167323495157480178552)
+,p_static_id=>'USER'
+,p_name=>'USER'
+,p_description=>'Bank tellers and junior staff with limited access'
+,p_version_scn=>'15767422636472'
+);
+end;
+/
+prompt --application/shared_components/navigation/navigation_bar
+begin
+null;
+end;
+/
+prompt --application/shared_components/logic/application_settings
+begin
+null;
+end;
+/
+prompt --application/shared_components/navigation/tabs/standard
+begin
+null;
+end;
+/
+prompt --application/shared_components/navigation/tabs/parent
+begin
+null;
+end;
+/
+prompt --application/pages/page_groups
+begin
+wwv_flow_imp_page.create_page_group(
+ p_id=>wwv_flow_imp.id(163968835610199389464)
+,p_group_name=>'Administration'
+,p_static_id=>'administration'
+);
+end;
+/
+prompt --application/shared_components/navigation/breadcrumbs/breadcrumb
+begin
+wwv_flow_imp_shared.create_menu(
+ p_id=>wwv_flow_imp.id(163968830053778389454)
+,p_name=>'Breadcrumb'
+,p_static_id=>'breadcrumb'
+,p_created_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_updated_on=>wwv_flow_imp.dz('20260508114940Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_shared.create_menu_option(
+ p_id=>wwv_flow_imp.id(166541810086359270789)
+,p_short_name=>'Accounts'
+,p_static_id=>'accounts'
+,p_link=>'f?p=&APP_ID.:3:&APP_SESSION.::&DEBUG.:::'
+,p_page_id=>3
+,p_created_on=>wwv_flow_imp.dz('20260506180347Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506180347Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_shared.create_menu_option(
+ p_id=>wwv_flow_imp.id(166581153955602502442)
+,p_short_name=>'Card Payments'
+,p_static_id=>'card-payments'
+,p_link=>'f?p=&APP_ID.:8:&APP_SESSION.::&DEBUG.:::'
+,p_page_id=>8
+,p_created_on=>wwv_flow_imp.dz('20260506212903Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506212903Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_shared.create_menu_option(
+ p_id=>wwv_flow_imp.id(165323034799341697978)
+,p_short_name=>'Customers'
+,p_static_id=>'customers'
+,p_link=>'f?p=&APP_ID.:2:&APP_SESSION.::&DEBUG.:::'
+,p_page_id=>2
+,p_created_on=>wwv_flow_imp.dz('20260502172109Z')
+,p_updated_on=>wwv_flow_imp.dz('20260502172109Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_shared.create_menu_option(
+ p_id=>wwv_flow_imp.id(166561735714642229320)
+,p_short_name=>'Deposits'
+,p_static_id=>'deposits'
+,p_link=>'f?p=&APP_ID.:6:&APP_SESSION.::&DEBUG.:::'
+,p_page_id=>6
+,p_created_on=>wwv_flow_imp.dz('20260506194544Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506194544Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_shared.create_menu_option(
+ p_id=>wwv_flow_imp.id(166859617693824155291)
+,p_short_name=>'Employees'
+,p_static_id=>'employees'
+,p_link=>'f?p=&APP_ID.:10:&APP_SESSION.::&DEBUG.:::'
+,p_page_id=>10
+,p_created_on=>wwv_flow_imp.dz('20260507155752Z')
+,p_updated_on=>wwv_flow_imp.dz('20260507155752Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_shared.create_menu_option(
+ p_id=>wwv_flow_imp.id(163968830270038389454)
+,p_short_name=>'Home'
+,p_static_id=>'home'
+,p_link=>'f?p=&APP_ID.:1:&APP_SESSION.::&DEBUG.:::'
+,p_page_id=>1
+,p_created_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_updated_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_shared.create_menu_option(
+ p_id=>wwv_flow_imp.id(166853041484882279821)
+,p_short_name=>'Loans'
+,p_static_id=>'loans'
+,p_link=>'f?p=&APP_ID.:9:&APP_SESSION.::&DEBUG.:::'
+,p_page_id=>9
+,p_created_on=>wwv_flow_imp.dz('20260507152049Z')
+,p_updated_on=>wwv_flow_imp.dz('20260507152049Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_shared.create_menu_option(
+ p_id=>wwv_flow_imp.id(167080411744813306122)
+,p_short_name=>'Profile'
+,p_static_id=>'profile'
+,p_link=>'f?p=&APP_ID.:12:&APP_SESSION.::&DEBUG.:::'
+,p_page_id=>12
+,p_created_on=>wwv_flow_imp.dz('20260508114940Z')
+,p_updated_on=>wwv_flow_imp.dz('20260508114940Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_shared.create_menu_option(
+ p_id=>wwv_flow_imp.id(167078446901139560671)
+,p_short_name=>'Reports'
+,p_static_id=>'reports'
+,p_link=>'f?p=&APP_ID.:11:&APP_SESSION.::&DEBUG.:::'
+,p_page_id=>11
+,p_created_on=>wwv_flow_imp.dz('20260508113418Z')
+,p_updated_on=>wwv_flow_imp.dz('20260508113418Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_shared.create_menu_option(
+ p_id=>wwv_flow_imp.id(166544273419752704932)
+,p_short_name=>'Transactions'
+,p_static_id=>'transactions'
+,p_link=>'f?p=&APP_ID.:4:&APP_SESSION.::&DEBUG.:::'
+,p_page_id=>4
+,p_created_on=>wwv_flow_imp.dz('20260506181820Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506181820Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_shared.create_menu_option(
+ p_id=>wwv_flow_imp.id(166557616864735131104)
+,p_short_name=>'Transfers'
+,p_static_id=>'transfers'
+,p_link=>'f?p=&APP_ID.:5:&APP_SESSION.::&DEBUG.:::'
+,p_page_id=>5
+,p_created_on=>wwv_flow_imp.dz('20260506192922Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506192922Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_shared.create_menu_option(
+ p_id=>wwv_flow_imp.id(166578110369045801559)
+,p_short_name=>'Withdraw'
+,p_static_id=>'withdraw'
+,p_link=>'f?p=&APP_ID.:7:&APP_SESSION.::&DEBUG.:::'
+,p_page_id=>7
+,p_created_on=>wwv_flow_imp.dz('20260506212107Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506212107Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+end;
+/
+prompt --application/shared_components/navigation/breadcrumbentry
+begin
+null;
+end;
+/
+prompt --application/shared_components/user_interface/themes
+begin
+wwv_flow_imp_shared.create_theme(
+ p_id=>wwv_flow_imp.id(163968830947340389456)
+,p_theme_id=>42
+,p_static_id=>'universal-theme'
+,p_theme_name=>'Universal Theme'
+,p_theme_internal_name=>'UNIVERSAL_THEME'
+,p_version_identifier=>'24.2'
+,p_navigation_type=>'L'
+,p_nav_bar_type=>'LIST'
+,p_is_locked=>false
+,p_current_theme_style_id=>2721322117358710262
+,p_default_page_template=>4072355960268175073
+,p_default_dialog_template=>2100407606326202693
+,p_error_template=>2101157952850466385
+,p_printer_friendly_template=>4072355960268175073
+,p_login_template=>2101157952850466385
+,p_default_button_template=>4072362960822175091
+,p_default_region_template=>4072358936313175081
+,p_default_chart_template=>4072358936313175081
+,p_default_form_template=>4072358936313175081
+,p_default_reportr_template=>4072358936313175081
+,p_default_wizard_template=>4072358936313175081
+,p_default_menur_template=>2531463326621247859
+,p_default_listr_template=>4072358936313175081
+,p_default_irr_template=>2100526641005906379
+,p_default_report_template=>2538654340625403440
+,p_default_label_template=>1609121967514267634
+,p_default_menu_template=>4072363345357175094
+,p_default_list_template=>4072361143931175087
+,p_default_top_nav_list_temp=>2526754704087354841
+,p_default_side_nav_list_temp=>2467739217141810545
+,p_default_nav_list_position=>'SIDE'
+,p_default_dialogbtnr_template=>2126429139436695430
+,p_default_dialogr_template=>4501440665235496320
+,p_default_option_label=>1609121967514267634
+,p_default_required_label=>1609122147107268652
+,p_default_navbar_list_template=>2847543055748234966
+,p_file_prefix=>nvl(wwv_flow_application_install.get_static_theme_file_prefix(42),'#APEX_FILES#themes/theme_42/24.2/')
+,p_files_version=>64
+,p_icon_library=>'FONTAPEX'
+,p_javascript_file_urls=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'#APEX_FILES#libraries/apex/#MIN_DIRECTORY#widget.stickyWidget#MIN#.js?v=#APEX_VERSION#',
+'#THEME_FILES#js/theme42#MIN#.js?v=#APEX_VERSION#'))
+,p_css_file_urls=>'#THEME_FILES#css/Core#MIN#.css?v=#APEX_VERSION#'
+,p_reference_id=>wwv_imp_util.get_subscription_id(4072363937200175119,2000,'universal-theme',8842.242)
+,p_version_scn_master=>'UT_REFRESH_REQUIRED'
+,p_created_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_updated_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+end;
+/
+prompt --application/shared_components/user_interface/theme_style
+begin
+null;
+end;
+/
+prompt --application/shared_components/user_interface/theme_files
+begin
+null;
+end;
+/
+prompt --application/shared_components/user_interface/template_opt_groups
+begin
+null;
+end;
+/
+prompt --application/shared_components/user_interface/template_options
+begin
+null;
+end;
+/
+prompt --application/shared_components/globalization/language
+begin
+null;
+end;
+/
+prompt --application/shared_components/globalization/translations
+begin
+null;
+end;
+/
+prompt --application/shared_components/logic/build_options
+begin
+wwv_flow_imp_shared.create_build_option(
+ p_id=>wwv_flow_imp.id(163968829447024389453)
+,p_build_option_name=>'Commented Out'
+,p_static_id=>'commented-out'
+,p_build_option_status=>'EXCLUDE'
+,p_version_scn=>'15763327344096'
+,p_created_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_updated_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+end;
+/
+prompt --application/shared_components/globalization/messages
+begin
+null;
+end;
+/
+prompt --application/shared_components/globalization/dyntranslations
+begin
+null;
+end;
+/
+prompt --application/shared_components/security/authentications/oracle_apex_accounts
+begin
+wwv_flow_imp_shared.create_authentication(
+ p_id=>wwv_flow_imp.id(163968829773220389454)
+,p_name=>'Oracle APEX Accounts'
+,p_static_id=>'oracle-apex-accounts'
+,p_scheme_type=>'NATIVE_APEX_ACCOUNTS'
+,p_use_secure_cookie_yn=>'N'
+,p_ras_mode=>0
+,p_version_scn=>'15763327344103'
+,p_created_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_updated_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+end;
+/
+prompt --application/user_interfaces/combined_files
+begin
+null;
+end;
+/
+prompt --application/pages/page_00000
+begin
+wwv_flow_imp_page.create_page(
+ p_id=>0
+,p_name=>'Global Page'
+,p_step_title=>'Global Page'
+,p_autocomplete_on_off=>'OFF'
+,p_page_template_options=>'#DEFAULT#'
+,p_protection_level=>'D'
+,p_page_component_map=>'14'
+,p_created_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20260510154032Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_last_updated_by=>'230107189@SDU.EDU.KZ'
+);
+end;
+/
+prompt --application/pages/page_00001
+begin
+wwv_flow_imp_page.create_page(
+ p_id=>1
+,p_name=>'Dashboard'
+,p_alias=>'DASHBOARD'
+,p_step_title=>unistr('Apex Bank \2014 Dashboard')
+,p_autocomplete_on_off=>'OFF'
+,p_step_template=>4072355960268175073
+,p_page_template_options=>'#DEFAULT#'
+,p_protection_level=>'C'
+,p_page_component_map=>'13'
+,p_created_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20260510145150Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_last_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(165275891010416359229)
+,p_plug_name=>'Accounts by Status'
+,p_static_id=>'accounts-by-status'
+,p_title=>'Accounts by Status'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_escape_on_http_output=>'Y'
+,p_plug_template=>4072358936313175081
+,p_plug_display_sequence=>70
+,p_plug_new_grid_row=>false
+,p_plug_grid_column_span=>4
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_plug_source_type=>'NATIVE_JET_CHART'
+,p_plug_required_role=>wwv_flow_imp.id(167322953407908128784)
+,p_created_on=>wwv_flow_imp.dz('20260502171458Z')
+,p_updated_on=>wwv_flow_imp.dz('20260510144341Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_jet_chart(
+ p_id=>wwv_flow_imp.id(165275891176715359230)
+,p_region_id=>wwv_flow_imp.id(165275891010416359229)
+,p_chart_type=>'bar'
+,p_height=>'400'
+,p_animation_on_display=>'auto'
+,p_animation_on_data_change=>'auto'
+,p_orientation=>'vertical'
+,p_data_cursor=>'auto'
+,p_data_cursor_behavior=>'auto'
+,p_hover_behavior=>'dim'
+,p_stack=>'off'
+,p_connect_nulls=>'Y'
+,p_sorting=>'label-asc'
+,p_fill_multi_series_gaps=>true
+,p_zoom_and_scroll=>'off'
+,p_tooltip_rendered=>'Y'
+,p_show_series_name=>true
+,p_show_group_name=>true
+,p_show_value=>true
+,p_legend_rendered=>'off'
+,p_created_on=>wwv_flow_imp.dz('20260502171458Z')
+,p_updated_on=>wwv_flow_imp.dz('20260502171458Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_jet_chart_series(
+ p_id=>wwv_flow_imp.id(165275891238867359231)
+,p_chart_id=>wwv_flow_imp.id(165275891176715359230)
+,p_static_id=>'new-accounts-by-status'
+,p_seq=>10
+,p_name=>'New Accounts by Status'
+,p_data_source_type=>'SQL'
+,p_data_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT status AS LABEL,',
+'       COUNT(*) AS VALUE',
+'FROM accounts',
+'GROUP BY status'))
+,p_items_value_column_name=>'VALUE'
+,p_items_label_column_name=>'LABEL'
+,p_assigned_to_y2=>'off'
+,p_items_label_rendered=>false
+,p_created_on=>wwv_flow_imp.dz('20260502171458Z')
+,p_updated_on=>wwv_flow_imp.dz('20260502171458Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_jet_chart_axis(
+ p_id=>wwv_flow_imp.id(165275891394065359232)
+,p_chart_id=>wwv_flow_imp.id(165275891176715359230)
+,p_static_id=>'x'
+,p_axis=>'x'
+,p_is_rendered=>'on'
+,p_format_scaling=>'auto'
+,p_scaling=>'linear'
+,p_baseline_scaling=>'zero'
+,p_major_tick_rendered=>'on'
+,p_minor_tick_rendered=>'off'
+,p_tick_label_rendered=>'on'
+,p_tick_label_rotation=>'auto'
+,p_tick_label_position=>'outside'
+,p_created_on=>wwv_flow_imp.dz('20260502171458Z')
+,p_updated_on=>wwv_flow_imp.dz('20260502171458Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_jet_chart_axis(
+ p_id=>wwv_flow_imp.id(165275891463527359233)
+,p_chart_id=>wwv_flow_imp.id(165275891176715359230)
+,p_static_id=>'y'
+,p_axis=>'y'
+,p_is_rendered=>'on'
+,p_format_type=>'decimal'
+,p_decimal_places=>0
+,p_format_scaling=>'none'
+,p_scaling=>'linear'
+,p_baseline_scaling=>'zero'
+,p_position=>'auto'
+,p_major_tick_rendered=>'on'
+,p_minor_tick_rendered=>'off'
+,p_tick_label_rendered=>'on'
+,p_created_on=>wwv_flow_imp.dz('20260502171458Z')
+,p_updated_on=>wwv_flow_imp.dz('20260502171458Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(167319546364026684829)
+,p_plug_name=>'Deposits by Method Today'
+,p_static_id=>'deposits-by-method-today'
+,p_title=>'Deposits by Method Today'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_escape_on_http_output=>'Y'
+,p_plug_template=>4072358936313175081
+,p_plug_display_sequence=>130
+,p_plug_grid_column_span=>6
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_plug_source_type=>'NATIVE_JET_CHART'
+,p_plug_required_role=>wwv_flow_imp.id(167323340539144152091)
+,p_created_on=>wwv_flow_imp.dz('20260510145150Z')
+,p_updated_on=>wwv_flow_imp.dz('20260510145150Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_jet_chart(
+ p_id=>wwv_flow_imp.id(167319546479731684830)
+,p_region_id=>wwv_flow_imp.id(167319546364026684829)
+,p_chart_type=>'donut'
+,p_height=>'400'
+,p_animation_on_display=>'auto'
+,p_animation_on_data_change=>'auto'
+,p_data_cursor=>'auto'
+,p_data_cursor_behavior=>'auto'
+,p_hover_behavior=>'dim'
+,p_value_format_type=>'decimal'
+,p_value_decimal_places=>0
+,p_value_format_scaling=>'none'
+,p_tooltip_rendered=>'Y'
+,p_show_series_name=>true
+,p_show_value=>true
+,p_legend_rendered=>'off'
+,p_pie_other_threshold=>0
+,p_pie_selection_effect=>'highlight'
+,p_created_on=>wwv_flow_imp.dz('20260510145150Z')
+,p_updated_on=>wwv_flow_imp.dz('20260510145150Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_jet_chart_series(
+ p_id=>wwv_flow_imp.id(167319546564950684831)
+,p_chart_id=>wwv_flow_imp.id(167319546479731684830)
+,p_static_id=>'new'
+,p_seq=>10
+,p_name=>'New'
+,p_data_source_type=>'SQL'
+,p_data_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT',
+'    deposit_method AS label,',
+'    COUNT(*) AS value',
+'FROM deposits',
+'WHERE TRUNC(deposit_date) = TRUNC(SYSDATE)',
+'GROUP BY deposit_method'))
+,p_items_value_column_name=>'VALUE'
+,p_items_label_column_name=>'LABEL'
+,p_items_label_rendered=>true
+,p_items_label_position=>'outsideSlice'
+,p_items_label_display_as=>'LABEL'
+,p_created_on=>wwv_flow_imp.dz('20260510145150Z')
+,p_updated_on=>wwv_flow_imp.dz('20260510145150Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_region(
+ p_id=>wwv_flow_imp.id(167319545198766684817)
+,p_name=>'Deposits Processed Today'
+,p_static_id=>'deposits-processed-today'
+,p_title=>'Deposits Processed Today'
+,p_template=>2674017834225413037
+,p_display_sequence=>90
+,p_region_template_options=>'#DEFAULT#'
+,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_grid_column_span=>3
+,p_source_type=>'NATIVE_SQL_REPORT'
+,p_query_type=>'SQL'
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT',
+'    COUNT(*) AS VALUE,',
+'    ''Deposits Processed Today'' AS LABEL',
+'FROM deposits',
+'WHERE TRUNC(deposit_date) = TRUNC(SYSDATE)'))
+,p_required_role=>wwv_flow_imp.id(167323340539144152091)
+,p_ajax_enabled=>'Y'
+,p_lazy_loading=>false
+,p_query_row_template=>2538654340625403440
+,p_query_num_rows=>15
+,p_query_options=>'DERIVED_REPORT_COLUMNS'
+,p_query_num_rows_type=>'NEXT_PREVIOUS_LINKS'
+,p_pagination_display_position=>'BOTTOM_RIGHT'
+,p_csv_output=>'N'
+,p_prn_output=>'N'
+,p_sort_null=>'L'
+,p_plug_query_strip_html=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260510145150Z')
+,p_updated_on=>wwv_flow_imp.dz('20260510145150Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(167319545334982684819)
+,p_query_column_id=>2
+,p_column_alias=>'LABEL'
+,p_column_display_sequence=>20
+,p_column_heading=>'Label'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260510145150Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(167319545214006684818)
+,p_query_column_id=>1
+,p_column_alias=>'VALUE'
+,p_column_display_sequence=>10
+,p_column_heading=>'Value'
+,p_column_alignment=>'RIGHT'
+,p_heading_alignment=>'RIGHT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260510145150Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(165275891588888359234)
+,p_plug_name=>'Loans by Type'
+,p_static_id=>'loans-by-type'
+,p_title=>'Loans by Type'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_escape_on_http_output=>'Y'
+,p_plug_template=>4072358936313175081
+,p_plug_display_sequence=>80
+,p_plug_new_grid_row=>false
+,p_plug_grid_column_span=>4
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_plug_source_type=>'NATIVE_JET_CHART'
+,p_plug_required_role=>wwv_flow_imp.id(167322953407908128784)
+,p_created_on=>wwv_flow_imp.dz('20260502171458Z')
+,p_updated_on=>wwv_flow_imp.dz('20260510144341Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_jet_chart(
+ p_id=>wwv_flow_imp.id(165275891607516359235)
+,p_region_id=>wwv_flow_imp.id(165275891588888359234)
+,p_chart_type=>'bar'
+,p_height=>'400'
+,p_animation_on_display=>'auto'
+,p_animation_on_data_change=>'auto'
+,p_orientation=>'vertical'
+,p_data_cursor=>'auto'
+,p_data_cursor_behavior=>'auto'
+,p_hover_behavior=>'dim'
+,p_stack=>'off'
+,p_connect_nulls=>'Y'
+,p_sorting=>'label-asc'
+,p_fill_multi_series_gaps=>true
+,p_zoom_and_scroll=>'off'
+,p_tooltip_rendered=>'Y'
+,p_show_series_name=>true
+,p_show_group_name=>true
+,p_show_value=>true
+,p_legend_rendered=>'off'
+,p_created_on=>wwv_flow_imp.dz('20260502171458Z')
+,p_updated_on=>wwv_flow_imp.dz('20260502171458Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_jet_chart_series(
+ p_id=>wwv_flow_imp.id(165275891764768359236)
+,p_chart_id=>wwv_flow_imp.id(165275891607516359235)
+,p_static_id=>'new-loans-by-type'
+,p_seq=>10
+,p_name=>'New Loans by Type'
+,p_data_source_type=>'SQL'
+,p_data_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT loan_type AS LABEL,',
+'       COUNT(*) AS VALUE',
+'FROM loans',
+'GROUP BY loan_type'))
+,p_items_value_column_name=>'VALUE'
+,p_items_label_column_name=>'LABEL'
+,p_assigned_to_y2=>'off'
+,p_items_label_rendered=>false
+,p_created_on=>wwv_flow_imp.dz('20260502171458Z')
+,p_updated_on=>wwv_flow_imp.dz('20260502171458Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_jet_chart_axis(
+ p_id=>wwv_flow_imp.id(165275891873720359237)
+,p_chart_id=>wwv_flow_imp.id(165275891607516359235)
+,p_static_id=>'x'
+,p_axis=>'x'
+,p_is_rendered=>'on'
+,p_format_scaling=>'auto'
+,p_scaling=>'linear'
+,p_baseline_scaling=>'zero'
+,p_major_tick_rendered=>'on'
+,p_minor_tick_rendered=>'off'
+,p_tick_label_rendered=>'on'
+,p_tick_label_rotation=>'auto'
+,p_tick_label_position=>'outside'
+,p_created_on=>wwv_flow_imp.dz('20260502171458Z')
+,p_updated_on=>wwv_flow_imp.dz('20260502171458Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_jet_chart_axis(
+ p_id=>wwv_flow_imp.id(165275891961452359238)
+,p_chart_id=>wwv_flow_imp.id(165275891607516359235)
+,p_static_id=>'y'
+,p_axis=>'y'
+,p_is_rendered=>'on'
+,p_format_type=>'decimal'
+,p_decimal_places=>0
+,p_format_scaling=>'none'
+,p_scaling=>'linear'
+,p_baseline_scaling=>'zero'
+,p_position=>'auto'
+,p_major_tick_rendered=>'on'
+,p_minor_tick_rendered=>'off'
+,p_tick_label_rendered=>'on'
+,p_created_on=>wwv_flow_imp.dz('20260502171458Z')
+,p_updated_on=>wwv_flow_imp.dz('20260502171458Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_region(
+ p_id=>wwv_flow_imp.id(167319546087851684826)
+,p_name=>'Pending Loans'
+,p_static_id=>'pending-loans'
+,p_title=>'Pending Loans'
+,p_template=>2674017834225413037
+,p_display_sequence=>120
+,p_region_template_options=>'#DEFAULT#'
+,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_new_grid_row=>false
+,p_grid_column_span=>3
+,p_source_type=>'NATIVE_SQL_REPORT'
+,p_query_type=>'SQL'
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT',
+'    COUNT(*) AS VALUE,',
+'    ''Pending Loans'' AS LABEL',
+'FROM loans',
+'WHERE status = ''Pending'''))
+,p_required_role=>wwv_flow_imp.id(167323340539144152091)
+,p_ajax_enabled=>'Y'
+,p_lazy_loading=>false
+,p_query_row_template=>2538654340625403440
+,p_query_num_rows=>15
+,p_query_options=>'DERIVED_REPORT_COLUMNS'
+,p_query_num_rows_type=>'NEXT_PREVIOUS_LINKS'
+,p_pagination_display_position=>'BOTTOM_RIGHT'
+,p_csv_output=>'N'
+,p_prn_output=>'N'
+,p_sort_null=>'L'
+,p_plug_query_strip_html=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260510145150Z')
+,p_updated_on=>wwv_flow_imp.dz('20260510145150Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(167319546247242684828)
+,p_query_column_id=>2
+,p_column_alias=>'LABEL'
+,p_column_display_sequence=>20
+,p_column_heading=>'Label'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260510145150Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(167319546111052684827)
+,p_query_column_id=>1
+,p_column_alias=>'VALUE'
+,p_column_display_sequence=>10
+,p_column_heading=>'Value'
+,p_column_alignment=>'RIGHT'
+,p_heading_alignment=>'RIGHT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260510145150Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_region(
+ p_id=>wwv_flow_imp.id(167319546869781684834)
+,p_name=>'Recent Transactions'
+,p_static_id=>'recent-transactions'
+,p_title=>'Recent Transactions'
+,p_template=>4072358936313175081
+,p_display_sequence=>140
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_new_grid_row=>false
+,p_grid_column_span=>6
+,p_source_type=>'NATIVE_SQL_REPORT'
+,p_query_type=>'SQL'
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT',
+'    t.transaction_id,',
+'    a.account_number,',
+'    t.transaction_type,',
+'    TO_CHAR(t.amount, ''FM999,999,999,999.99'') AS amount,',
+'    t.transaction_date,',
+'    t.description',
+'FROM transactions t',
+'JOIN accounts a ON t.account_id = a.account_id',
+'ORDER BY t.transaction_date DESC',
+'FETCH FIRST 10 ROWS ONLY'))
+,p_required_role=>wwv_flow_imp.id(167323340539144152091)
+,p_ajax_enabled=>'Y'
+,p_lazy_loading=>false
+,p_query_row_template=>2538654340625403440
+,p_query_num_rows=>15
+,p_query_options=>'DERIVED_REPORT_COLUMNS'
+,p_query_num_rows_type=>'NEXT_PREVIOUS_LINKS'
+,p_pagination_display_position=>'BOTTOM_RIGHT'
+,p_csv_output=>'N'
+,p_prn_output=>'N'
+,p_sort_null=>'L'
+,p_plug_query_strip_html=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260510145150Z')
+,p_updated_on=>wwv_flow_imp.dz('20260510145150Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(167319547099251684836)
+,p_query_column_id=>2
+,p_column_alias=>'ACCOUNT_NUMBER'
+,p_column_display_sequence=>20
+,p_column_heading=>'Account Number'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260510145150Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(167319547284939684838)
+,p_query_column_id=>4
+,p_column_alias=>'AMOUNT'
+,p_column_display_sequence=>40
+,p_column_heading=>'Amount'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260510145150Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(167319547472642684840)
+,p_query_column_id=>6
+,p_column_alias=>'DESCRIPTION'
+,p_column_display_sequence=>60
+,p_column_heading=>'Description'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260510145150Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(167319547304224684839)
+,p_query_column_id=>5
+,p_column_alias=>'TRANSACTION_DATE'
+,p_column_display_sequence=>50
+,p_column_heading=>'Transaction Date'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260510145150Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(167319546939859684835)
+,p_query_column_id=>1
+,p_column_alias=>'TRANSACTION_ID'
+,p_column_display_sequence=>10
+,p_column_heading=>'Transaction Id'
+,p_column_alignment=>'RIGHT'
+,p_heading_alignment=>'RIGHT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260510145150Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(167319547163120684837)
+,p_query_column_id=>3
+,p_column_alias=>'TRANSACTION_TYPE'
+,p_column_display_sequence=>30
+,p_column_heading=>'Transaction Type'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260510145150Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(165275888790642359206)
+,p_plug_name=>'System Overview'
+,p_static_id=>'system-overview'
+,p_title=>'System Overview'
+,p_region_template_options=>'#DEFAULT#:t-CardsRegion--hideHeader js-addHiddenHeadingRoleDesc'
+,p_plug_template=>2072724515482255512
+,p_plug_display_sequence=>10
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'expand_shortcuts', 'N',
+  'output_as', 'HTML')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20260502135243Z')
+,p_updated_on=>wwv_flow_imp.dz('20260502135243Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_region(
+ p_id=>wwv_flow_imp.id(165275889137546359210)
+,p_name=>'Total Accounts'
+,p_static_id=>'total-accounts'
+,p_title=>'Total Accounts'
+,p_template=>2674017834225413037
+,p_display_sequence=>30
+,p_region_template_options=>'#DEFAULT#'
+,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_new_grid_row=>false
+,p_grid_column_span=>3
+,p_source_type=>'NATIVE_SQL_REPORT'
+,p_query_type=>'SQL'
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT COUNT(*) AS VALUE,',
+'       ''Total Accounts'' AS LABEL',
+'FROM accounts'))
+,p_required_role=>wwv_flow_imp.id(167322953407908128784)
+,p_ajax_enabled=>'Y'
+,p_lazy_loading=>false
+,p_query_row_template=>2538654340625403440
+,p_query_num_rows=>15
+,p_query_options=>'DERIVED_REPORT_COLUMNS'
+,p_query_num_rows_type=>'NEXT_PREVIOUS_LINKS'
+,p_pagination_display_position=>'BOTTOM_RIGHT'
+,p_csv_output=>'N'
+,p_prn_output=>'N'
+,p_sort_null=>'L'
+,p_plug_query_strip_html=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260502135528Z')
+,p_updated_on=>wwv_flow_imp.dz('20260510144340Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(165275889382571359212)
+,p_query_column_id=>2
+,p_column_alias=>'LABEL'
+,p_column_display_sequence=>20
+,p_column_heading=>'Label'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260502135528Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(165275889269943359211)
+,p_query_column_id=>1
+,p_column_alias=>'VALUE'
+,p_column_display_sequence=>10
+,p_column_heading=>'Value'
+,p_column_alignment=>'RIGHT'
+,p_heading_alignment=>'RIGHT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260502135528Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_region(
+ p_id=>wwv_flow_imp.id(167319545774909684823)
+,p_name=>'Total Active Accounts'
+,p_static_id=>'total-active-accounts'
+,p_title=>'Total Active Accounts'
+,p_template=>2674017834225413037
+,p_display_sequence=>110
+,p_region_template_options=>'#DEFAULT#'
+,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_new_grid_row=>false
+,p_grid_column_span=>3
+,p_source_type=>'NATIVE_SQL_REPORT'
+,p_query_type=>'SQL'
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT',
+'    COUNT(*) AS VALUE,',
+'    ''Total Active Accounts'' AS LABEL',
+'FROM accounts',
+'WHERE status = ''ACTIVE'''))
+,p_required_role=>wwv_flow_imp.id(167323340539144152091)
+,p_ajax_enabled=>'Y'
+,p_lazy_loading=>false
+,p_query_row_template=>2538654340625403440
+,p_query_num_rows=>15
+,p_query_options=>'DERIVED_REPORT_COLUMNS'
+,p_query_num_rows_type=>'NEXT_PREVIOUS_LINKS'
+,p_pagination_display_position=>'BOTTOM_RIGHT'
+,p_csv_output=>'N'
+,p_prn_output=>'N'
+,p_sort_null=>'L'
+,p_plug_query_strip_html=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260510145150Z')
+,p_updated_on=>wwv_flow_imp.dz('20260510145150Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(167319545934579684825)
+,p_query_column_id=>2
+,p_column_alias=>'LABEL'
+,p_column_display_sequence=>20
+,p_column_heading=>'Label'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260510145150Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(167319545808532684824)
+,p_query_column_id=>1
+,p_column_alias=>'VALUE'
+,p_column_display_sequence=>10
+,p_column_heading=>'Value'
+,p_column_alignment=>'RIGHT'
+,p_heading_alignment=>'RIGHT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260510145150Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_region(
+ p_id=>wwv_flow_imp.id(165275888803164359207)
+,p_name=>'Total Customers'
+,p_static_id=>'total-customers'
+,p_title=>'Total Customers'
+,p_template=>2674017834225413037
+,p_display_sequence=>20
+,p_region_template_options=>'#DEFAULT#'
+,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_grid_column_span=>3
+,p_source_type=>'NATIVE_SQL_REPORT'
+,p_query_type=>'SQL'
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT COUNT(*) AS VALUE,',
+'       ''Total Customers'' AS LABEL',
+'FROM customers'))
+,p_required_role=>wwv_flow_imp.id(167322953407908128784)
+,p_ajax_enabled=>'Y'
+,p_lazy_loading=>false
+,p_query_row_template=>2538654340625403440
+,p_query_num_rows=>15
+,p_query_options=>'DERIVED_REPORT_COLUMNS'
+,p_query_num_rows_type=>'NEXT_PREVIOUS_LINKS'
+,p_pagination_display_position=>'BOTTOM_RIGHT'
+,p_csv_output=>'N'
+,p_prn_output=>'N'
+,p_sort_null=>'L'
+,p_plug_query_strip_html=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260502135243Z')
+,p_updated_on=>wwv_flow_imp.dz('20260510144341Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(165275889048631359209)
+,p_query_column_id=>2
+,p_column_alias=>'LABEL'
+,p_column_display_sequence=>20
+,p_column_heading=>'Label'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260502135243Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(165275888983266359208)
+,p_query_column_id=>1
+,p_column_alias=>'VALUE'
+,p_column_display_sequence=>10
+,p_column_heading=>'Value'
+,p_column_alignment=>'RIGHT'
+,p_heading_alignment=>'RIGHT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260502135243Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_region(
+ p_id=>wwv_flow_imp.id(165275889775911359216)
+,p_name=>'Total System Balance'
+,p_static_id=>'total-system-balance'
+,p_title=>'Total System Balance'
+,p_template=>2674017834225413037
+,p_display_sequence=>50
+,p_region_template_options=>'#DEFAULT#'
+,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_new_grid_row=>false
+,p_grid_column_span=>3
+,p_source_type=>'NATIVE_SQL_REPORT'
+,p_query_type=>'SQL'
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT TO_CHAR(SUM(balance), ''FM999,999,999,999.99'') AS VALUE,',
+'       ''Total System Balance'' AS LABEL',
+'FROM accounts'))
+,p_required_role=>wwv_flow_imp.id(167322953407908128784)
+,p_ajax_enabled=>'Y'
+,p_lazy_loading=>false
+,p_query_row_template=>2538654340625403440
+,p_query_num_rows=>15
+,p_query_options=>'DERIVED_REPORT_COLUMNS'
+,p_query_num_rows_type=>'NEXT_PREVIOUS_LINKS'
+,p_pagination_display_position=>'BOTTOM_RIGHT'
+,p_csv_output=>'N'
+,p_prn_output=>'N'
+,p_sort_null=>'L'
+,p_plug_query_strip_html=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260502135916Z')
+,p_updated_on=>wwv_flow_imp.dz('20260510144341Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(165275889987291359218)
+,p_query_column_id=>2
+,p_column_alias=>'LABEL'
+,p_column_display_sequence=>20
+,p_column_heading=>'Label'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260502135916Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(165275889874393359217)
+,p_query_column_id=>1
+,p_column_alias=>'VALUE'
+,p_column_display_sequence=>10
+,p_column_heading=>'Value'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260502135916Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_region(
+ p_id=>wwv_flow_imp.id(165275889479637359213)
+,p_name=>'Total Transactions'
+,p_static_id=>'total-transactions'
+,p_title=>'Total Transactions'
+,p_template=>2674017834225413037
+,p_display_sequence=>40
+,p_region_template_options=>'#DEFAULT#:t-HeroRegion--featured'
+,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_new_grid_row=>false
+,p_grid_column_span=>3
+,p_source_type=>'NATIVE_SQL_REPORT'
+,p_query_type=>'SQL'
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT COUNT(*) AS VALUE,',
+'       ''Total Transactions'' AS LABEL',
+'FROM transactions',
+''))
+,p_required_role=>wwv_flow_imp.id(167322953407908128784)
+,p_ajax_enabled=>'Y'
+,p_lazy_loading=>false
+,p_query_row_template=>2538654340625403440
+,p_query_num_rows=>15
+,p_query_options=>'DERIVED_REPORT_COLUMNS'
+,p_query_num_rows_type=>'NEXT_PREVIOUS_LINKS'
+,p_pagination_display_position=>'BOTTOM_RIGHT'
+,p_csv_output=>'N'
+,p_prn_output=>'N'
+,p_sort_null=>'L'
+,p_plug_query_strip_html=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260502135916Z')
+,p_updated_on=>wwv_flow_imp.dz('20260510144341Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(165275889638153359215)
+,p_query_column_id=>2
+,p_column_alias=>'LABEL'
+,p_column_display_sequence=>20
+,p_column_heading=>'Label'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260502135916Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(165275889573019359214)
+,p_query_column_id=>1
+,p_column_alias=>'VALUE'
+,p_column_display_sequence=>10
+,p_column_heading=>'Value'
+,p_column_alignment=>'RIGHT'
+,p_heading_alignment=>'RIGHT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260502135916Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(165275890566270359224)
+,p_plug_name=>'Transactions by Type'
+,p_static_id=>'transactions-by-type'
+,p_title=>'Transactions by Type'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_escape_on_http_output=>'Y'
+,p_plug_template=>4072358936313175081
+,p_plug_display_sequence=>60
+,p_plug_grid_column_span=>4
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_plug_source_type=>'NATIVE_JET_CHART'
+,p_plug_required_role=>wwv_flow_imp.id(167322953407908128784)
+,p_created_on=>wwv_flow_imp.dz('20260502171458Z')
+,p_updated_on=>wwv_flow_imp.dz('20260510144341Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_jet_chart(
+ p_id=>wwv_flow_imp.id(165275890626447359225)
+,p_region_id=>wwv_flow_imp.id(165275890566270359224)
+,p_chart_type=>'pie'
+,p_height=>'400'
+,p_animation_on_display=>'auto'
+,p_animation_on_data_change=>'auto'
+,p_data_cursor=>'auto'
+,p_data_cursor_behavior=>'auto'
+,p_hide_and_show_behavior=>'withRescale'
+,p_hover_behavior=>'dim'
+,p_value_format_type=>'decimal'
+,p_value_decimal_places=>0
+,p_value_format_scaling=>'none'
+,p_tooltip_rendered=>'Y'
+,p_show_series_name=>true
+,p_show_value=>true
+,p_legend_rendered=>'on'
+,p_legend_position=>'auto'
+,p_pie_other_threshold=>0
+,p_pie_selection_effect=>'highlight'
+,p_created_on=>wwv_flow_imp.dz('20260502171458Z')
+,p_updated_on=>wwv_flow_imp.dz('20260502171458Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_jet_chart_series(
+ p_id=>wwv_flow_imp.id(165275890759750359226)
+,p_chart_id=>wwv_flow_imp.id(165275890626447359225)
+,p_static_id=>'new-transactions-by-type'
+,p_seq=>10
+,p_name=>'New Transactions by Type'
+,p_data_source_type=>'SQL'
+,p_data_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT transaction_type AS LABEL,',
+'       COUNT(*) AS VALUE',
+'FROM transactions',
+'GROUP BY transaction_type'))
+,p_items_value_column_name=>'VALUE'
+,p_items_label_column_name=>'LABEL'
+,p_items_label_rendered=>true
+,p_items_label_position=>'auto'
+,p_items_label_display_as=>'LABEL'
+,p_created_on=>wwv_flow_imp.dz('20260502171458Z')
+,p_updated_on=>wwv_flow_imp.dz('20260502171458Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_region(
+ p_id=>wwv_flow_imp.id(167319545479675684820)
+,p_name=>'Transactions Today'
+,p_static_id=>'transactions-today'
+,p_title=>'Transactions Today'
+,p_template=>2674017834225413037
+,p_display_sequence=>100
+,p_region_template_options=>'#DEFAULT#'
+,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_new_grid_row=>false
+,p_grid_column_span=>3
+,p_source_type=>'NATIVE_SQL_REPORT'
+,p_query_type=>'SQL'
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT',
+'    COUNT(*) AS VALUE,',
+'    ''Transactions Today'' AS LABEL',
+'FROM transactions',
+'WHERE TRUNC(transaction_date) = TRUNC(SYSDATE)'))
+,p_required_role=>wwv_flow_imp.id(167323340539144152091)
+,p_ajax_enabled=>'Y'
+,p_lazy_loading=>false
+,p_query_row_template=>2538654340625403440
+,p_query_num_rows=>15
+,p_query_options=>'DERIVED_REPORT_COLUMNS'
+,p_query_num_rows_type=>'NEXT_PREVIOUS_LINKS'
+,p_pagination_display_position=>'BOTTOM_RIGHT'
+,p_csv_output=>'N'
+,p_prn_output=>'N'
+,p_sort_null=>'L'
+,p_plug_query_strip_html=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260510145150Z')
+,p_updated_on=>wwv_flow_imp.dz('20260510145150Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(167319545682104684822)
+,p_query_column_id=>2
+,p_column_alias=>'LABEL'
+,p_column_display_sequence=>20
+,p_column_heading=>'Label'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260510145150Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(167319545536960684821)
+,p_query_column_id=>1
+,p_column_alias=>'VALUE'
+,p_column_display_sequence=>10
+,p_column_heading=>'Value'
+,p_column_alignment=>'RIGHT'
+,p_heading_alignment=>'RIGHT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260510145150Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+end;
+/
+prompt --application/pages/page_00002
+begin
+wwv_flow_imp_page.create_page(
+ p_id=>2
+,p_name=>'Customers'
+,p_alias=>'CUSTOMERS'
+,p_step_title=>unistr('Apex Bank \2014 Customers')
+,p_autocomplete_on_off=>'OFF'
+,p_step_template=>4072355960268175073
+,p_page_template_options=>'#DEFAULT#'
+,p_required_role=>wwv_flow_imp.id(167322953407908128784)
+,p_protection_level=>'C'
+,p_page_component_map=>'18'
+,p_created_on=>wwv_flow_imp.dz('20260502172109Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20260514194712Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_last_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(165275892044122359239)
+,p_plug_name=>'Customer Directory'
+,p_static_id=>'customer-directory'
+,p_title=>'Customer Directory'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4072358936313175081
+,p_plug_display_sequence=>10
+,p_plug_item_display_point=>'ABOVE'
+,p_query_type=>'SQL'
+,p_plug_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT',
+'    customer_id,',
+'    first_name,',
+'    last_name,',
+'    date_of_birth,',
+'    national_id,',
+'    phone,',
+'    email,',
+'    created_at',
+'FROM customers',
+'ORDER BY customer_id'))
+,p_plug_source_type=>'NATIVE_IR'
+,p_prn_content_disposition=>'ATTACHMENT'
+,p_prn_units=>'INCHES'
+,p_prn_paper_size=>'LETTER'
+,p_prn_width=>11
+,p_prn_height=>8.5
+,p_prn_orientation=>'HORIZONTAL'
+,p_prn_page_header=>'Customer Directory'
+,p_prn_page_header_font_color=>'#000000'
+,p_prn_page_header_font_family=>'Helvetica'
+,p_prn_page_header_font_weight=>'normal'
+,p_prn_page_header_font_size=>'12'
+,p_prn_page_footer_font_color=>'#000000'
+,p_prn_page_footer_font_family=>'Helvetica'
+,p_prn_page_footer_font_weight=>'normal'
+,p_prn_page_footer_font_size=>'12'
+,p_prn_header_bg_color=>'#EEEEEE'
+,p_prn_header_font_color=>'#000000'
+,p_prn_header_font_family=>'Helvetica'
+,p_prn_header_font_weight=>'bold'
+,p_prn_header_font_size=>'10'
+,p_prn_body_bg_color=>'#FFFFFF'
+,p_prn_body_font_color=>'#000000'
+,p_prn_body_font_family=>'Helvetica'
+,p_prn_body_font_weight=>'normal'
+,p_prn_body_font_size=>'10'
+,p_prn_border_width=>.5
+,p_prn_page_header_alignment=>'CENTER'
+,p_prn_page_footer_alignment=>'CENTER'
+,p_prn_border_color=>'#666666'
+,p_ai_enabled=>false
+,p_created_on=>wwv_flow_imp.dz('20260502172854Z')
+,p_updated_on=>wwv_flow_imp.dz('20260502175001Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'ADMIN'
+);
+wwv_flow_imp_page.create_worksheet(
+ p_id=>wwv_flow_imp.id(165275892112279359240)
+,p_max_row_count=>'1000000'
+,p_pagination_type=>'ROWS_X_TO_Y'
+,p_pagination_display_pos=>'BOTTOM_RIGHT'
+,p_report_list_mode=>'TABS'
+,p_lazy_loading=>false
+,p_show_detail_link=>'N'
+,p_show_notify=>'Y'
+,p_download_formats=>'CSV:HTML:XLSX:PDF'
+,p_enable_mail_download=>'Y'
+,p_internal_uid=>165275892112279359240
+,p_created_on=>wwv_flow_imp.dz('20260502172854Z')
+,p_updated_on=>wwv_flow_imp.dz('20260502175001Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'ADMIN'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(165275892949790359248)
+,p_db_column_name=>'CREATED_AT'
+,p_display_order=>80
+,p_column_identifier=>'H'
+,p_column_label=>'Created At'
+,p_column_type=>'DATE'
+,p_heading_alignment=>'LEFT'
+,p_tz_dependent=>'N'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260502172854Z')
+,p_updated_on=>wwv_flow_imp.dz('20260502172854Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(165275892255667359241)
+,p_db_column_name=>'CUSTOMER_ID'
+,p_display_order=>10
+,p_column_identifier=>'A'
+,p_column_label=>'Customer Id'
+,p_column_type=>'NUMBER'
+,p_heading_alignment=>'RIGHT'
+,p_column_alignment=>'RIGHT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260502172854Z')
+,p_updated_on=>wwv_flow_imp.dz('20260502172854Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(165275892597269359244)
+,p_db_column_name=>'DATE_OF_BIRTH'
+,p_display_order=>40
+,p_column_identifier=>'D'
+,p_column_label=>'Date Of Birth'
+,p_column_type=>'DATE'
+,p_heading_alignment=>'LEFT'
+,p_tz_dependent=>'N'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260502172854Z')
+,p_updated_on=>wwv_flow_imp.dz('20260502172854Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(165275892834522359247)
+,p_db_column_name=>'EMAIL'
+,p_display_order=>70
+,p_column_identifier=>'G'
+,p_column_label=>'Email'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260502172854Z')
+,p_updated_on=>wwv_flow_imp.dz('20260502172854Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(165275892301458359242)
+,p_db_column_name=>'FIRST_NAME'
+,p_display_order=>20
+,p_column_identifier=>'B'
+,p_column_label=>'First Name'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260502172854Z')
+,p_updated_on=>wwv_flow_imp.dz('20260502172854Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(165275892409740359243)
+,p_db_column_name=>'LAST_NAME'
+,p_display_order=>30
+,p_column_identifier=>'C'
+,p_column_label=>'Last Name'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260502172854Z')
+,p_updated_on=>wwv_flow_imp.dz('20260502172854Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(165275892681502359245)
+,p_db_column_name=>'NATIONAL_ID'
+,p_display_order=>50
+,p_column_identifier=>'E'
+,p_column_label=>'National Id'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260502172854Z')
+,p_updated_on=>wwv_flow_imp.dz('20260502172854Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(165275892700107359246)
+,p_db_column_name=>'PHONE'
+,p_display_order=>60
+,p_column_identifier=>'F'
+,p_column_label=>'Phone'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260502172854Z')
+,p_updated_on=>wwv_flow_imp.dz('20260502172854Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_rpt(
+ p_id=>wwv_flow_imp.id(165327696063695871145)
+,p_application_user=>'APXWS_DEFAULT'
+,p_report_seq=>10
+,p_report_alias=>'1653276961'
+,p_status=>'PUBLIC'
+,p_is_default=>'Y'
+,p_report_columns=>'CUSTOMER_ID:FIRST_NAME:LAST_NAME:DATE_OF_BIRTH:NATIONAL_ID:PHONE:EMAIL:CREATED_AT'
+,p_created_on=>wwv_flow_imp.dz('20260502175001Z')
+,p_updated_on=>wwv_flow_imp.dz('20260502175001Z')
+,p_created_by=>'ADMIN'
+,p_updated_by=>'ADMIN'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(165275893050370359249)
+,p_button_sequence=>10
+,p_button_plug_id=>wwv_flow_imp.id(165275892044122359239)
+,p_button_name=>'CREATE_CUSTOMER'
+,p_static_id=>'create-customer'
+,p_button_action=>'REDIRECT_PAGE'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4072362960822175091
+,p_button_is_hot=>'Y'
+,p_button_image_alt=>'+ New Customer'
+,p_button_position=>'RIGHT_OF_IR_SEARCH_BAR'
+,p_button_redirect_url=>'f?p=&APP_ID.:13:&SESSION.::&DEBUG.:::'
+,p_warn_on_unsaved_changes=>null
+,p_created_on=>wwv_flow_imp.dz('20260502172854Z')
+,p_updated_on=>wwv_flow_imp.dz('20260514194712Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+end;
+/
+prompt --application/pages/page_00003
+begin
+wwv_flow_imp_page.create_page(
+ p_id=>3
+,p_name=>'Accounts'
+,p_alias=>'ACCOUNTS'
+,p_step_title=>'Accounts'
+,p_autocomplete_on_off=>'OFF'
+,p_step_template=>4072355960268175073
+,p_page_template_options=>'#DEFAULT#'
+,p_protection_level=>'C'
+,p_page_component_map=>'18'
+,p_created_on=>wwv_flow_imp.dz('20260506180347Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20260510153708Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_last_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(166541915394307620916)
+,p_plug_name=>'Account Overview'
+,p_static_id=>'account-overview'
+,p_title=>'Account Overview'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4072358936313175081
+,p_plug_display_sequence=>10
+,p_plug_grid_column_span=>8
+,p_plug_item_display_point=>'ABOVE'
+,p_query_type=>'SQL'
+,p_plug_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT',
+'    a.account_id,',
+'    a.account_number,',
+'    c.first_name || '' '' || c.last_name AS customer_name,',
+'    a.account_type,',
+'    a.currency,',
+'    TO_CHAR(a.balance, ''FM999,999,999,999.99'') AS balance,',
+'    a.status,',
+'    a.date_opened',
+'FROM accounts a',
+'JOIN customers c ON a.customer_id = c.customer_id',
+'ORDER BY a.account_id'))
+,p_plug_source_type=>'NATIVE_IR'
+,p_prn_content_disposition=>'ATTACHMENT'
+,p_prn_units=>'INCHES'
+,p_prn_paper_size=>'LETTER'
+,p_prn_width=>11
+,p_prn_height=>8.5
+,p_prn_orientation=>'HORIZONTAL'
+,p_prn_page_header=>'Account Overview'
+,p_prn_page_header_font_color=>'#000000'
+,p_prn_page_header_font_family=>'Helvetica'
+,p_prn_page_header_font_weight=>'normal'
+,p_prn_page_header_font_size=>'12'
+,p_prn_page_footer_font_color=>'#000000'
+,p_prn_page_footer_font_family=>'Helvetica'
+,p_prn_page_footer_font_weight=>'normal'
+,p_prn_page_footer_font_size=>'12'
+,p_prn_header_bg_color=>'#EEEEEE'
+,p_prn_header_font_color=>'#000000'
+,p_prn_header_font_family=>'Helvetica'
+,p_prn_header_font_weight=>'bold'
+,p_prn_header_font_size=>'10'
+,p_prn_body_bg_color=>'#FFFFFF'
+,p_prn_body_font_color=>'#000000'
+,p_prn_body_font_family=>'Helvetica'
+,p_prn_body_font_weight=>'normal'
+,p_prn_body_font_size=>'10'
+,p_prn_border_width=>.5
+,p_prn_page_header_alignment=>'CENTER'
+,p_prn_page_footer_alignment=>'CENTER'
+,p_prn_border_color=>'#666666'
+,p_ai_enabled=>false
+,p_created_on=>wwv_flow_imp.dz('20260506181353Z')
+,p_updated_on=>wwv_flow_imp.dz('20260510153708Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet(
+ p_id=>wwv_flow_imp.id(166541915431744620917)
+,p_max_row_count=>'1000000'
+,p_pagination_type=>'ROWS_X_TO_Y'
+,p_pagination_display_pos=>'BOTTOM_RIGHT'
+,p_report_list_mode=>'TABS'
+,p_lazy_loading=>false
+,p_show_detail_link=>'N'
+,p_show_notify=>'Y'
+,p_download_formats=>'CSV:HTML:XLSX:PDF'
+,p_enable_mail_download=>'Y'
+,p_internal_uid=>166541915431744620917
+,p_created_on=>wwv_flow_imp.dz('20260506181353Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506181357Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'ADMIN'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166541915551302620918)
+,p_db_column_name=>'ACCOUNT_ID'
+,p_display_order=>10
+,p_column_identifier=>'A'
+,p_column_label=>'Account Id'
+,p_column_type=>'NUMBER'
+,p_heading_alignment=>'RIGHT'
+,p_column_alignment=>'RIGHT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260506181353Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506181353Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166541915624217620919)
+,p_db_column_name=>'ACCOUNT_NUMBER'
+,p_display_order=>20
+,p_column_identifier=>'B'
+,p_column_label=>'Account Number'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260506181353Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506181353Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166541915880957620921)
+,p_db_column_name=>'ACCOUNT_TYPE'
+,p_display_order=>40
+,p_column_identifier=>'D'
+,p_column_label=>'Account Type'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260506181353Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506181353Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166541916028789620923)
+,p_db_column_name=>'BALANCE'
+,p_display_order=>60
+,p_column_identifier=>'F'
+,p_column_label=>'Balance'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260506181353Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506181353Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166541915933991620922)
+,p_db_column_name=>'CURRENCY'
+,p_display_order=>50
+,p_column_identifier=>'E'
+,p_column_label=>'Currency'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260506181353Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506181353Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166541915766564620920)
+,p_db_column_name=>'CUSTOMER_NAME'
+,p_display_order=>30
+,p_column_identifier=>'C'
+,p_column_label=>'Customer Name'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260506181353Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506181353Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166541916228464620925)
+,p_db_column_name=>'DATE_OPENED'
+,p_display_order=>80
+,p_column_identifier=>'H'
+,p_column_label=>'Date Opened'
+,p_column_type=>'DATE'
+,p_heading_alignment=>'LEFT'
+,p_tz_dependent=>'N'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260506181353Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506181353Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166541916145650620924)
+,p_db_column_name=>'STATUS'
+,p_display_order=>70
+,p_column_identifier=>'G'
+,p_column_label=>'Status'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260506181353Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506181353Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_rpt(
+ p_id=>wwv_flow_imp.id(166543488826851678578)
+,p_application_user=>'APXWS_DEFAULT'
+,p_report_seq=>10
+,p_report_alias=>'1665434889'
+,p_status=>'PUBLIC'
+,p_is_default=>'Y'
+,p_report_columns=>'ACCOUNT_ID:ACCOUNT_NUMBER:CUSTOMER_NAME:ACCOUNT_TYPE:CURRENCY:BALANCE:STATUS:DATE_OPENED'
+,p_created_on=>wwv_flow_imp.dz('20260506181357Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506181357Z')
+,p_created_by=>'ADMIN'
+,p_updated_by=>'ADMIN'
+);
+wwv_flow_imp_page.create_report_region(
+ p_id=>wwv_flow_imp.id(166541916347266620926)
+,p_name=>'Account Summary'
+,p_static_id=>'account-summary'
+,p_title=>'Account Summary'
+,p_template=>4072358936313175081
+,p_display_sequence=>20
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_new_grid_row=>false
+,p_grid_column_span=>4
+,p_source_type=>'NATIVE_SQL_REPORT'
+,p_query_type=>'SQL'
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT',
+'    COUNT(*) AS total_accounts,',
+'    TO_CHAR(SUM(balance), ''FM999,999,999,999.99'') AS total_balance,',
+'    COUNT(CASE WHEN status = ''ACTIVE'' THEN 1 END) AS active_accounts,',
+'    COUNT(CASE WHEN status = ''FROZEN'' THEN 1 END) AS frozen_accounts,',
+'    COUNT(CASE WHEN status = ''CLOSED'' THEN 1 END) AS closed_accounts',
+'FROM accounts'))
+,p_ajax_enabled=>'Y'
+,p_lazy_loading=>false
+,p_query_row_template=>2538654340625403440
+,p_query_num_rows=>15
+,p_query_options=>'DERIVED_REPORT_COLUMNS'
+,p_query_num_rows_type=>'NEXT_PREVIOUS_LINKS'
+,p_pagination_display_position=>'BOTTOM_RIGHT'
+,p_csv_output=>'N'
+,p_prn_output=>'N'
+,p_sort_null=>'L'
+,p_plug_query_strip_html=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260506181353Z')
+,p_updated_on=>wwv_flow_imp.dz('20260510153708Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(166541916641187620929)
+,p_query_column_id=>3
+,p_column_alias=>'ACTIVE_ACCOUNTS'
+,p_column_display_sequence=>30
+,p_column_heading=>'Active Accounts'
+,p_column_alignment=>'RIGHT'
+,p_heading_alignment=>'RIGHT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260506181353Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(166541916840044620931)
+,p_query_column_id=>5
+,p_column_alias=>'CLOSED_ACCOUNTS'
+,p_column_display_sequence=>50
+,p_column_heading=>'Closed Accounts'
+,p_column_alignment=>'RIGHT'
+,p_heading_alignment=>'RIGHT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260506181354Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(166541916736405620930)
+,p_query_column_id=>4
+,p_column_alias=>'FROZEN_ACCOUNTS'
+,p_column_display_sequence=>40
+,p_column_heading=>'Frozen Accounts'
+,p_column_alignment=>'RIGHT'
+,p_heading_alignment=>'RIGHT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260506181353Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(166541916461791620927)
+,p_query_column_id=>1
+,p_column_alias=>'TOTAL_ACCOUNTS'
+,p_column_display_sequence=>10
+,p_column_heading=>'Total Accounts'
+,p_column_alignment=>'RIGHT'
+,p_heading_alignment=>'RIGHT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260506181353Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(166541916539906620928)
+,p_query_column_id=>2
+,p_column_alias=>'TOTAL_BALANCE'
+,p_column_display_sequence=>20
+,p_column_heading=>'Total Balance'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260506181353Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+end;
+/
+prompt --application/pages/page_00004
+begin
+wwv_flow_imp_page.create_page(
+ p_id=>4
+,p_name=>'Transactions'
+,p_alias=>'TRANSACTIONS'
+,p_step_title=>'Transactions'
+,p_autocomplete_on_off=>'OFF'
+,p_step_template=>4072355960268175073
+,p_page_template_options=>'#DEFAULT#'
+,p_protection_level=>'C'
+,p_page_component_map=>'18'
+,p_created_on=>wwv_flow_imp.dz('20260506181820Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20260506192520Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_last_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(166541917835911620941)
+,p_plug_name=>'Breakdown by Type'
+,p_static_id=>'breakdown-by-type'
+,p_title=>'Breakdown by Type'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_escape_on_http_output=>'Y'
+,p_plug_template=>4072358936313175081
+,p_plug_display_sequence=>30
+,p_plug_new_grid_row=>false
+,p_plug_grid_column_span=>4
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_plug_source_type=>'NATIVE_JET_CHART'
+,p_created_on=>wwv_flow_imp.dz('20260506182850Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506192520Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_jet_chart(
+ p_id=>wwv_flow_imp.id(166541917973774620942)
+,p_region_id=>wwv_flow_imp.id(166541917835911620941)
+,p_chart_type=>'donut'
+,p_height=>'400'
+,p_animation_on_display=>'auto'
+,p_animation_on_data_change=>'auto'
+,p_data_cursor=>'auto'
+,p_data_cursor_behavior=>'auto'
+,p_hover_behavior=>'dim'
+,p_value_format_type=>'decimal'
+,p_value_decimal_places=>0
+,p_value_format_scaling=>'none'
+,p_tooltip_rendered=>'Y'
+,p_show_series_name=>true
+,p_show_value=>true
+,p_legend_rendered=>'off'
+,p_pie_other_threshold=>0
+,p_pie_selection_effect=>'highlight'
+,p_created_on=>wwv_flow_imp.dz('20260506182850Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506192520Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_jet_chart_series(
+ p_id=>wwv_flow_imp.id(166541918034878620943)
+,p_chart_id=>wwv_flow_imp.id(166541917973774620942)
+,p_static_id=>'new'
+,p_seq=>10
+,p_name=>'New'
+,p_data_source_type=>'SQL'
+,p_data_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT',
+'    transaction_type AS label,',
+'    COUNT(*) AS value',
+'FROM transactions',
+'GROUP BY transaction_type',
+'ORDER BY COUNT(*) DESC'))
+,p_series_name_column_name=>'LABEL'
+,p_items_value_column_name=>'VALUE'
+,p_items_label_column_name=>'LABEL'
+,p_items_short_desc_column_name=>'VALUE'
+,p_items_label_rendered=>true
+,p_items_label_position=>'outsideSlice'
+,p_items_label_display_as=>'LABEL'
+,p_created_on=>wwv_flow_imp.dz('20260506182850Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506192520Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(166541918340134620946)
+,p_plug_name=>'Filter'
+,p_static_id=>'filter'
+,p_title=>'Filter'
+,p_region_template_options=>'#DEFAULT#'
+,p_plug_template=>4501440665235496320
+,p_plug_display_sequence=>10
+,p_plug_grid_column_span=>12
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'expand_shortcuts', 'N',
+  'output_as', 'HTML')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20260506182850Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506185910Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(166541916999389620932)
+,p_plug_name=>'Transaction History'
+,p_static_id=>'transaction-history'
+,p_title=>'Transaction History'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4072358936313175081
+,p_plug_display_sequence=>20
+,p_plug_item_display_point=>'ABOVE'
+,p_query_type=>'SQL'
+,p_plug_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT',
+'    t.transaction_id,',
+'    t.account_id,',
+'    c.first_name || '' '' || c.last_name AS customer_name,',
+'    t.transaction_type,',
+'    TO_CHAR(t.amount, ''FM999,999,999,999.99'') AS amount,',
+'    t.transaction_date,',
+'    t.description',
+'FROM transactions t',
+'JOIN accounts a ON t.account_id = a.account_id',
+'JOIN customers c ON a.customer_id = c.customer_id',
+'WHERE t.transaction_type LIKE :P4_TRANSACTION_TYPE',
+'ORDER BY t.transaction_date DESC'))
+,p_plug_source_type=>'NATIVE_IR'
+,p_ajax_items_to_submit=>'P4_TRANSACTION_TYPE'
+,p_prn_content_disposition=>'ATTACHMENT'
+,p_prn_units=>'INCHES'
+,p_prn_paper_size=>'LETTER'
+,p_prn_width=>11
+,p_prn_height=>8.5
+,p_prn_orientation=>'HORIZONTAL'
+,p_prn_page_header=>'Transaction History'
+,p_prn_page_header_font_color=>'#000000'
+,p_prn_page_header_font_family=>'Helvetica'
+,p_prn_page_header_font_weight=>'normal'
+,p_prn_page_header_font_size=>'12'
+,p_prn_page_footer_font_color=>'#000000'
+,p_prn_page_footer_font_family=>'Helvetica'
+,p_prn_page_footer_font_weight=>'normal'
+,p_prn_page_footer_font_size=>'12'
+,p_prn_header_bg_color=>'#EEEEEE'
+,p_prn_header_font_color=>'#000000'
+,p_prn_header_font_family=>'Helvetica'
+,p_prn_header_font_weight=>'bold'
+,p_prn_header_font_size=>'10'
+,p_prn_body_bg_color=>'#FFFFFF'
+,p_prn_body_font_color=>'#000000'
+,p_prn_body_font_family=>'Helvetica'
+,p_prn_body_font_weight=>'normal'
+,p_prn_body_font_size=>'10'
+,p_prn_border_width=>.5
+,p_prn_page_header_alignment=>'CENTER'
+,p_prn_page_footer_alignment=>'CENTER'
+,p_prn_border_color=>'#666666'
+,p_ai_enabled=>false
+,p_created_on=>wwv_flow_imp.dz('20260506182850Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506185910Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet(
+ p_id=>wwv_flow_imp.id(166541917018696620933)
+,p_max_row_count=>'1000000'
+,p_no_data_found_message=>'No transactions found'
+,p_pagination_type=>'ROWS_X_TO_Y'
+,p_pagination_display_pos=>'BOTTOM_RIGHT'
+,p_report_list_mode=>'TABS'
+,p_lazy_loading=>false
+,p_show_detail_link=>'N'
+,p_show_notify=>'Y'
+,p_download_formats=>'CSV:HTML:XLSX:PDF'
+,p_enable_mail_download=>'Y'
+,p_internal_uid=>166541917018696620933
+,p_created_on=>wwv_flow_imp.dz('20260506182850Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506184619Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166541917275189620935)
+,p_db_column_name=>'ACCOUNT_ID'
+,p_display_order=>20
+,p_column_identifier=>'B'
+,p_column_label=>'Account Id'
+,p_column_type=>'NUMBER'
+,p_heading_alignment=>'RIGHT'
+,p_column_alignment=>'RIGHT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260506182850Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506182850Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166541917543870620938)
+,p_db_column_name=>'AMOUNT'
+,p_display_order=>50
+,p_column_identifier=>'E'
+,p_column_label=>'Amount'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260506182850Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506182850Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166541917373700620936)
+,p_db_column_name=>'CUSTOMER_NAME'
+,p_display_order=>30
+,p_column_identifier=>'C'
+,p_column_label=>'Customer Name'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260506182850Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506182850Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166541917774775620940)
+,p_db_column_name=>'DESCRIPTION'
+,p_display_order=>70
+,p_column_identifier=>'G'
+,p_column_label=>'Description'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260506182850Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506182850Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166541917678980620939)
+,p_db_column_name=>'TRANSACTION_DATE'
+,p_display_order=>60
+,p_column_identifier=>'F'
+,p_column_label=>'Transaction Date'
+,p_column_type=>'DATE'
+,p_heading_alignment=>'LEFT'
+,p_tz_dependent=>'N'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260506182850Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506182850Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166541917167518620934)
+,p_db_column_name=>'TRANSACTION_ID'
+,p_display_order=>10
+,p_column_identifier=>'A'
+,p_column_label=>'Transaction Id'
+,p_column_type=>'NUMBER'
+,p_heading_alignment=>'RIGHT'
+,p_column_alignment=>'RIGHT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260506182850Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506182850Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166541917487550620937)
+,p_db_column_name=>'TRANSACTION_TYPE'
+,p_display_order=>40
+,p_column_identifier=>'D'
+,p_column_label=>'Transaction Type'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260506182850Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506182850Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_rpt(
+ p_id=>wwv_flow_imp.id(166548327195318446475)
+,p_application_user=>'APXWS_DEFAULT'
+,p_report_seq=>10
+,p_report_alias=>'1665483273'
+,p_status=>'PUBLIC'
+,p_is_default=>'Y'
+,p_report_columns=>'TRANSACTION_ID:ACCOUNT_ID:CUSTOMER_NAME:TRANSACTION_TYPE:AMOUNT:TRANSACTION_DATE:DESCRIPTION'
+,p_created_on=>wwv_flow_imp.dz('20260506183303Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506183303Z')
+,p_created_by=>'ADMIN'
+,p_updated_by=>'ADMIN'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(166541918487688620947)
+,p_name=>'P4_TRANSACTION_TYPE'
+,p_item_sequence=>10
+,p_item_plug_id=>wwv_flow_imp.id(166541918340134620946)
+,p_item_default=>'%'
+,p_prompt=>'Filter by Type'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_SELECT_LIST'
+,p_lov=>'STATIC:All;%,Deposit;DEPOSIT,Withdrawal;WITHDRAWAL,Transfer In;TRANSFER_IN,Transfer Out;TRANSFER_OUT,Card Payment;CARD_PAYMENT'
+,p_lov_display_null=>'YES'
+,p_lov_null_text=>'All'
+,p_lov_null_value=>'%'
+,p_cHeight=>1
+,p_field_template=>1609121967514267634
+,p_item_template_options=>'#DEFAULT#'
+,p_lov_display_extra=>'YES'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'execute_validations', 'Y',
+  'page_action_on_selection', 'SUBMIT')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20260506182850Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506191450Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_da_event(
+ p_id=>wwv_flow_imp.id(166541918578163620948)
+,p_name=>'Filter Transactions'
+,p_static_id=>'filter-transactions'
+,p_event_sequence=>10
+,p_triggering_element_type=>'ITEM'
+,p_triggering_element=>'P4_TRANSACTION_TYPE'
+,p_bind_type=>'bind'
+,p_execution_type=>'IMMEDIATE'
+,p_bind_event_type=>'change'
+,p_created_on=>wwv_flow_imp.dz('20260506191450Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506191450Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_da_action(
+ p_id=>wwv_flow_imp.id(166541918692703620949)
+,p_event_id=>wwv_flow_imp.id(166541918578163620948)
+,p_event_result=>'TRUE'
+,p_action_sequence=>10
+,p_execute_on_page_init=>'N'
+,p_static_id=>'native-submit-page'
+,p_action=>'NATIVE_SUBMIT_PAGE'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'show_processing', 'Y')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20260506191450Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506191450Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+end;
+/
+prompt --application/pages/page_00005
+begin
+wwv_flow_imp_page.create_page(
+ p_id=>5
+,p_name=>'Transfers'
+,p_alias=>'TRANSFERS'
+,p_step_title=>'Transfers'
+,p_autocomplete_on_off=>'OFF'
+,p_step_template=>4072355960268175073
+,p_page_template_options=>'#DEFAULT#'
+,p_protection_level=>'C'
+,p_page_component_map=>'18'
+,p_created_on=>wwv_flow_imp.dz('20260506192922Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20260517071608Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_last_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(166541918754343620950)
+,p_plug_name=>'New Transfer'
+,p_static_id=>'new-transfer'
+,p_title=>'New Transfer'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4072358936313175081
+,p_plug_display_sequence=>10
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'expand_shortcuts', 'N',
+  'output_as', 'HTML')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20260506193124Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506193124Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(166557723574184136407)
+,p_plug_name=>'Recent Transfers'
+,p_static_id=>'recent-transfers'
+,p_title=>'Recent Transfers'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4072358936313175081
+,p_plug_display_sequence=>20
+,p_plug_item_display_point=>'ABOVE'
+,p_query_type=>'SQL'
+,p_plug_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT',
+'    t.transfer_id,',
+'    src.account_number AS source_account,',
+'    dst.account_number AS destination_account,',
+'    TO_CHAR(t.amount, ''FM999,999,999,999.99'') AS amount,',
+'    t.transfer_date',
+'FROM transfers t',
+'JOIN accounts src ON t.source_account_id = src.account_id',
+'JOIN accounts dst ON t.destination_account_id = dst.account_id',
+'ORDER BY t.transfer_date DESC'))
+,p_plug_source_type=>'NATIVE_IR'
+,p_prn_content_disposition=>'ATTACHMENT'
+,p_prn_units=>'INCHES'
+,p_prn_paper_size=>'LETTER'
+,p_prn_width=>11
+,p_prn_height=>8.5
+,p_prn_orientation=>'HORIZONTAL'
+,p_prn_page_header=>'Recent Transfers'
+,p_prn_page_header_font_color=>'#000000'
+,p_prn_page_header_font_family=>'Helvetica'
+,p_prn_page_header_font_weight=>'normal'
+,p_prn_page_header_font_size=>'12'
+,p_prn_page_footer_font_color=>'#000000'
+,p_prn_page_footer_font_family=>'Helvetica'
+,p_prn_page_footer_font_weight=>'normal'
+,p_prn_page_footer_font_size=>'12'
+,p_prn_header_bg_color=>'#EEEEEE'
+,p_prn_header_font_color=>'#000000'
+,p_prn_header_font_family=>'Helvetica'
+,p_prn_header_font_weight=>'bold'
+,p_prn_header_font_size=>'10'
+,p_prn_body_bg_color=>'#FFFFFF'
+,p_prn_body_font_color=>'#000000'
+,p_prn_body_font_family=>'Helvetica'
+,p_prn_body_font_weight=>'normal'
+,p_prn_body_font_size=>'10'
+,p_prn_border_width=>.5
+,p_prn_page_header_alignment=>'CENTER'
+,p_prn_page_footer_alignment=>'CENTER'
+,p_prn_border_color=>'#666666'
+,p_ai_enabled=>false
+,p_created_on=>wwv_flow_imp.dz('20260506194035Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506194041Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'ADMIN'
+);
+wwv_flow_imp_page.create_worksheet(
+ p_id=>wwv_flow_imp.id(166557723609970136408)
+,p_max_row_count=>'1000000'
+,p_pagination_type=>'ROWS_X_TO_Y'
+,p_pagination_display_pos=>'BOTTOM_RIGHT'
+,p_report_list_mode=>'TABS'
+,p_lazy_loading=>false
+,p_show_detail_link=>'N'
+,p_show_notify=>'Y'
+,p_download_formats=>'CSV:HTML:XLSX:PDF'
+,p_enable_mail_download=>'Y'
+,p_internal_uid=>166557723609970136408
+,p_created_on=>wwv_flow_imp.dz('20260506194035Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506194041Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'ADMIN'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166557724050573136412)
+,p_db_column_name=>'AMOUNT'
+,p_display_order=>40
+,p_column_identifier=>'D'
+,p_column_label=>'Amount'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260506194035Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506194035Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166557723938752136411)
+,p_db_column_name=>'DESTINATION_ACCOUNT'
+,p_display_order=>30
+,p_column_identifier=>'C'
+,p_column_label=>'Destination Account'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260506194035Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506194035Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166557723833075136410)
+,p_db_column_name=>'SOURCE_ACCOUNT'
+,p_display_order=>20
+,p_column_identifier=>'B'
+,p_column_label=>'Source Account'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260506194035Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506194035Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166557724143452136413)
+,p_db_column_name=>'TRANSFER_DATE'
+,p_display_order=>50
+,p_column_identifier=>'E'
+,p_column_label=>'Transfer Date'
+,p_column_type=>'DATE'
+,p_heading_alignment=>'LEFT'
+,p_tz_dependent=>'N'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260506194035Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506194035Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166557723723985136409)
+,p_db_column_name=>'TRANSFER_ID'
+,p_display_order=>10
+,p_column_identifier=>'A'
+,p_column_label=>'Transfer Id'
+,p_column_type=>'NUMBER'
+,p_heading_alignment=>'RIGHT'
+,p_column_alignment=>'RIGHT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260506194035Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506194035Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_rpt(
+ p_id=>wwv_flow_imp.id(166561278350433199018)
+,p_application_user=>'APXWS_DEFAULT'
+,p_report_seq=>10
+,p_report_alias=>'1665612784'
+,p_status=>'PUBLIC'
+,p_is_default=>'Y'
+,p_report_columns=>'TRANSFER_ID:SOURCE_ACCOUNT:DESTINATION_ACCOUNT:AMOUNT:TRANSFER_DATE'
+,p_created_on=>wwv_flow_imp.dz('20260506194041Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506194041Z')
+,p_created_by=>'ADMIN'
+,p_updated_by=>'ADMIN'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(166557723429545136406)
+,p_button_sequence=>50
+,p_button_plug_id=>wwv_flow_imp.id(166541918754343620950)
+,p_button_name=>'CANCEL_TRANSFER'
+,p_static_id=>'cancel-transfer'
+,p_button_action=>'REDIRECT_PAGE'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4072362960822175091
+,p_button_image_alt=>'Cancel'
+,p_button_position=>'CLOSE'
+,p_button_redirect_url=>'f?p=&APP_ID.:1:&SESSION.::&DEBUG.:::'
+,p_created_on=>wwv_flow_imp.dz('20260506193849Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506193849Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(166557723314381136405)
+,p_button_sequence=>50
+,p_button_plug_id=>wwv_flow_imp.id(166541918754343620950)
+,p_button_name=>'SUBMIT_TRANSFER'
+,p_static_id=>'submit-transfer'
+,p_button_action=>'SUBMIT'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4072362960822175091
+,p_button_is_hot=>'Y'
+,p_button_image_alt=>'Submit Transfer'
+,p_button_position=>'CREATE'
+,p_created_on=>wwv_flow_imp.dz('20260506193849Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506193849Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_branch(
+ p_id=>wwv_flow_imp.id(168095971770275642705)
+,p_branch_name=>'Return to Dashboard'
+,p_branch_action=>'f?p=&APP_ID.:1:&SESSION.::&DEBUG.:::&success_msg=#SUCCESS_MSG#'
+,p_branch_point=>'AFTER_PROCESSING'
+,p_branch_type=>'REDIRECT_URL'
+,p_branch_when_button_id=>wwv_flow_imp.id(166557723314381136405)
+,p_branch_sequence=>10
+,p_created_on=>wwv_flow_imp.dz('20260512135345Z')
+,p_updated_on=>wwv_flow_imp.dz('20260512135345Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(166557723171568136403)
+,p_name=>'P5_AMOUNT'
+,p_item_sequence=>30
+,p_item_plug_id=>wwv_flow_imp.id(166541918754343620950)
+,p_prompt=>'Transfer Amount'
+,p_placeholder=>'Enter amount'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_NUMBER_FIELD'
+,p_cSize=>30
+,p_field_template=>1609121967514267634
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'min_value', '0',
+  'number_alignment', 'left',
+  'virtual_keyboard', 'decimal')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20260506193400Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506193400Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(166557723048705136402)
+,p_name=>'P5_DESTINATION_ACCOUNT'
+,p_item_sequence=>20
+,p_item_plug_id=>wwv_flow_imp.id(166541918754343620950)
+,p_prompt=>'Destination Account'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_SELECT_LIST'
+,p_lov=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT a.account_number || '' ('' || a.account_type || '')'' AS display,',
+'       a.account_id AS return',
+'FROM accounts a',
+'WHERE a.status = ''ACTIVE''',
+'ORDER BY a.account_number'))
+,p_lov_display_null=>'YES'
+,p_lov_null_text=>unistr('\2014 Select Destination Account \2014')
+,p_cHeight=>1
+,p_field_template=>1609121967514267634
+,p_item_template_options=>'#DEFAULT#'
+,p_lov_display_extra=>'YES'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'page_action_on_selection', 'NONE')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20260506193255Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506193255Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(166557722940350136401)
+,p_name=>'P5_SOURCE_ACCOUNT'
+,p_item_sequence=>10
+,p_item_plug_id=>wwv_flow_imp.id(166541918754343620950)
+,p_prompt=>'Source Account'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_SELECT_LIST'
+,p_lov=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT a.account_number || '' ('' || a.account_type || '')'' AS display,',
+'       a.account_id AS return',
+'FROM accounts a',
+'WHERE a.status = ''ACTIVE''',
+'ORDER BY a.account_number'))
+,p_lov_display_null=>'YES'
+,p_lov_null_text=>unistr('\2014 Select Source Account \2014')
+,p_cHeight=>1
+,p_field_template=>1609121967514267634
+,p_item_template_options=>'#DEFAULT#'
+,p_lov_display_extra=>'YES'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'page_action_on_selection', 'NONE')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20260506193124Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506193124Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(166557723258037136404)
+,p_name=>'P5_TRANSFER_DATE'
+,p_item_sequence=>40
+,p_item_plug_id=>wwv_flow_imp.id(166541918754343620950)
+,p_item_default=>'SYSDATE'
+,p_item_default_type=>'EXPRESSION'
+,p_item_default_language=>'PLSQL'
+,p_prompt=>'Transfer Date'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_DATE_PICKER_APEX'
+,p_cSize=>30
+,p_field_template=>1609121967514267634
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'display_as', 'POPUP',
+  'max_date', 'NONE',
+  'min_date', 'NONE',
+  'multiple_months', 'N',
+  'show_time', 'N',
+  'use_defaults', 'Y')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20260506193521Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506193521Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(168095975133868642739)
+,p_name=>'P5_TRANSFER_FEE'
+,p_item_sequence=>50
+,p_item_plug_id=>wwv_flow_imp.id(166541918754343620950)
+,p_prompt=>'Transfer Fee'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_DISPLAY_ONLY'
+,p_field_template=>1609121967514267634
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'based_on', 'VALUE',
+  'format', 'PLAIN',
+  'send_on_page_submit', 'Y',
+  'show_line_breaks', 'Y')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20260517071608Z')
+,p_updated_on=>wwv_flow_imp.dz('20260517071608Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_validation(
+ p_id=>wwv_flow_imp.id(168095971850372642706)
+,p_validation_name=>'Amount Must Be Positive'
+,p_static_id=>'amount-must-be-positive'
+,p_validation_sequence=>10
+,p_validation=>':P5_AMOUNT > 0'
+,p_validation2=>'PLSQL'
+,p_validation_type=>'EXPRESSION'
+,p_error_message=>'Transfer amount must be greater than zero'
+,p_associated_item=>wwv_flow_imp.id(166557723171568136403)
+,p_error_display_location=>'INLINE_WITH_FIELD_AND_NOTIFICATION'
+,p_created_on=>wwv_flow_imp.dz('20260512135345Z')
+,p_updated_on=>wwv_flow_imp.dz('20260512135345Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_validation(
+ p_id=>wwv_flow_imp.id(168095972080393642708)
+,p_validation_name=>'Destination Account Required'
+,p_static_id=>'destination-account-required'
+,p_validation_sequence=>30
+,p_validation=>'P5_DESTINATION_ACCOUNT'
+,p_validation_type=>'ITEM_NOT_NULL'
+,p_error_message=>'Please select a destination account'
+,p_error_display_location=>'INLINE_WITH_FIELD_AND_NOTIFICATION'
+,p_created_on=>wwv_flow_imp.dz('20260512135345Z')
+,p_updated_on=>wwv_flow_imp.dz('20260512135345Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_validation(
+ p_id=>wwv_flow_imp.id(168095972121154642709)
+,p_validation_name=>'Different Accounts Required'
+,p_static_id=>'different-accounts-required'
+,p_validation_sequence=>40
+,p_validation=>':P5_SOURCE_ACCOUNT != :P5_DESTINATION_ACCOUNT'
+,p_validation2=>'PLSQL'
+,p_validation_type=>'EXPRESSION'
+,p_error_message=>'Source and destination accounts must be different'
+,p_associated_item=>wwv_flow_imp.id(166557722940350136401)
+,p_error_display_location=>'INLINE_WITH_FIELD_AND_NOTIFICATION'
+,p_created_on=>wwv_flow_imp.dz('20260512135345Z')
+,p_updated_on=>wwv_flow_imp.dz('20260512135345Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_validation(
+ p_id=>wwv_flow_imp.id(168095971988497642707)
+,p_validation_name=>'Source Account Required'
+,p_static_id=>'source-account-required'
+,p_validation_sequence=>20
+,p_validation=>'P5_SOURCE_ACCOUNT'
+,p_validation_type=>'ITEM_NOT_NULL'
+,p_error_message=>'Please select a source account'
+,p_error_display_location=>'INLINE_WITH_FIELD_AND_NOTIFICATION'
+,p_created_on=>wwv_flow_imp.dz('20260512135345Z')
+,p_updated_on=>wwv_flow_imp.dz('20260512135345Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_validation(
+ p_id=>wwv_flow_imp.id(168095972244800642710)
+,p_validation_name=>'Sufficient Funds Check'
+,p_static_id=>'sufficient-funds-check'
+,p_validation_sequence=>50
+,p_validation=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'DECLARE',
+'    v_balance NUMBER;',
+'BEGIN',
+'    SELECT balance',
+'    INTO v_balance',
+'    FROM accounts',
+'    WHERE account_id = :P5_SOURCE_ACCOUNT;',
+'',
+'    IF v_balance >= :P5_AMOUNT THEN',
+'        RETURN TRUE;',
+'    ELSE',
+'        RETURN FALSE;',
+'    END IF;',
+'',
+'EXCEPTION',
+'    WHEN NO_DATA_FOUND THEN',
+'        RETURN FALSE;',
+'END;'))
+,p_validation2=>'PLSQL'
+,p_validation_type=>'FUNC_BODY_RETURNING_BOOLEAN'
+,p_error_message=>'Insufficient funds in source account'
+,p_associated_item=>wwv_flow_imp.id(166557723171568136403)
+,p_error_display_location=>'INLINE_WITH_FIELD_AND_NOTIFICATION'
+,p_created_on=>wwv_flow_imp.dz('20260512135345Z')
+,p_updated_on=>wwv_flow_imp.dz('20260512135345Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_da_event(
+ p_id=>wwv_flow_imp.id(168095975280996642740)
+,p_name=>'Calculate Transfer Fee'
+,p_static_id=>'calculate-transfer-fee'
+,p_event_sequence=>10
+,p_triggering_element_type=>'ITEM'
+,p_triggering_element=>'P5_AMOUNT'
+,p_bind_type=>'bind'
+,p_execution_type=>'IMMEDIATE'
+,p_bind_event_type=>'change'
+,p_created_on=>wwv_flow_imp.dz('20260517071608Z')
+,p_updated_on=>wwv_flow_imp.dz('20260517071608Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_da_action(
+ p_id=>wwv_flow_imp.id(168095975388631642741)
+,p_event_id=>wwv_flow_imp.id(168095975280996642740)
+,p_event_result=>'TRUE'
+,p_action_sequence=>10
+,p_execute_on_page_init=>'Y'
+,p_static_id=>'native-set-value'
+,p_action=>'NATIVE_SET_VALUE'
+,p_affected_elements_type=>'ITEM'
+,p_affected_elements=>'P5_TRANSFER_FEE'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'escape_special_characters', 'Y',
+  'items_to_submit', 'P5_AMOUNT',
+  'sql_query', wwv_flow_string.join(wwv_flow_t_varchar2(
+    'SELECT BANK_OPS_PKG.calc_transfer_fee(:P5_AMOUNT)',
+    'FROM dual')),
+  'suppress_change_event', 'N',
+  'type', 'SQL_STATEMENT')).to_clob
+,p_wait_for_result=>'Y'
+,p_created_on=>wwv_flow_imp.dz('20260517071608Z')
+,p_updated_on=>wwv_flow_imp.dz('20260517071608Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_process(
+ p_id=>wwv_flow_imp.id(168095971640365642704)
+,p_process_sequence=>10
+,p_process_point=>'AFTER_SUBMIT'
+,p_process_type=>'NATIVE_PLSQL'
+,p_process_name=>'Process Transfer'
+,p_static_id=>'process-transfer'
+,p_process_sql_clob=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'BANK_OPS_PKG.process_transfer(',
+'    p_src_acc  => :P5_SOURCE_ACCOUNT,',
+'    p_dest_acc => :P5_DESTINATION_ACCOUNT,',
+'    p_amount   => :P5_AMOUNT',
+');'))
+,p_process_clob_language=>'PLSQL'
+,p_process_error_message=>'&APEX$ERROR_MESSAGE.'
+,p_error_display_location=>'INLINE_IN_NOTIFICATION'
+,p_process_when_button_id=>wwv_flow_imp.id(166557723314381136405)
+,p_process_success_message=>'Transfer completed successfully'
+,p_internal_uid=>168095971640365642704
+,p_created_on=>wwv_flow_imp.dz('20260512135345Z')
+,p_updated_on=>wwv_flow_imp.dz('20260512135345Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+end;
+/
+prompt --application/pages/page_00006
+begin
+wwv_flow_imp_page.create_page(
+ p_id=>6
+,p_name=>'Deposits'
+,p_alias=>'DEPOSITS'
+,p_step_title=>'Deposits'
+,p_autocomplete_on_off=>'OFF'
+,p_step_template=>4072355960268175073
+,p_page_template_options=>'#DEFAULT#'
+,p_protection_level=>'C'
+,p_page_component_map=>'18'
+,p_created_on=>wwv_flow_imp.dz('20260506194544Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20260511220118Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_last_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(166557724233066136414)
+,p_plug_name=>'New Deposit'
+,p_static_id=>'new-deposit'
+,p_title=>'New Deposit'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4072358936313175081
+,p_plug_display_sequence=>10
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'expand_shortcuts', 'N',
+  'output_as', 'HTML')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20260506195533Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506195533Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(166557725086228136422)
+,p_plug_name=>'Recent Deposits'
+,p_static_id=>'recent-deposits'
+,p_title=>'Recent Deposits'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4072358936313175081
+,p_plug_display_sequence=>20
+,p_plug_item_display_point=>'ABOVE'
+,p_query_type=>'SQL'
+,p_plug_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT',
+'    d.deposit_id,',
+'    a.account_number,',
+'    c.first_name || '' '' || c.last_name AS customer_name,',
+'    TO_CHAR(d.amount, ''FM999,999,999,999.99'') AS amount,',
+'    d.deposit_method,',
+'    d.deposit_date,',
+'    e.first_name || '' '' || e.last_name AS processed_by',
+'FROM deposits d',
+'JOIN accounts a ON d.account_id = a.account_id',
+'JOIN customers c ON a.customer_id = c.customer_id',
+'JOIN employees e ON d.processed_by = e.employee_id',
+'ORDER BY d.deposit_date DESC'))
+,p_plug_source_type=>'NATIVE_IR'
+,p_prn_content_disposition=>'ATTACHMENT'
+,p_prn_units=>'INCHES'
+,p_prn_paper_size=>'LETTER'
+,p_prn_width=>11
+,p_prn_height=>8.5
+,p_prn_orientation=>'HORIZONTAL'
+,p_prn_page_header=>'Recent Deposits'
+,p_prn_page_header_font_color=>'#000000'
+,p_prn_page_header_font_family=>'Helvetica'
+,p_prn_page_header_font_weight=>'normal'
+,p_prn_page_header_font_size=>'12'
+,p_prn_page_footer_font_color=>'#000000'
+,p_prn_page_footer_font_family=>'Helvetica'
+,p_prn_page_footer_font_weight=>'normal'
+,p_prn_page_footer_font_size=>'12'
+,p_prn_header_bg_color=>'#EEEEEE'
+,p_prn_header_font_color=>'#000000'
+,p_prn_header_font_family=>'Helvetica'
+,p_prn_header_font_weight=>'bold'
+,p_prn_header_font_size=>'10'
+,p_prn_body_bg_color=>'#FFFFFF'
+,p_prn_body_font_color=>'#000000'
+,p_prn_body_font_family=>'Helvetica'
+,p_prn_body_font_weight=>'normal'
+,p_prn_body_font_size=>'10'
+,p_prn_border_width=>.5
+,p_prn_page_header_alignment=>'CENTER'
+,p_prn_page_footer_alignment=>'CENTER'
+,p_prn_border_color=>'#666666'
+,p_ai_enabled=>false
+,p_created_on=>wwv_flow_imp.dz('20260506203149Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506203154Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'ADMIN'
+);
+wwv_flow_imp_page.create_worksheet(
+ p_id=>wwv_flow_imp.id(166557725176704136423)
+,p_max_row_count=>'1000000'
+,p_pagination_type=>'ROWS_X_TO_Y'
+,p_pagination_display_pos=>'BOTTOM_RIGHT'
+,p_report_list_mode=>'TABS'
+,p_lazy_loading=>false
+,p_show_detail_link=>'N'
+,p_show_notify=>'Y'
+,p_download_formats=>'CSV:HTML:XLSX:PDF'
+,p_enable_mail_download=>'Y'
+,p_internal_uid=>166557725176704136423
+,p_created_on=>wwv_flow_imp.dz('20260506203149Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506203154Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'ADMIN'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166557725385815136425)
+,p_db_column_name=>'ACCOUNT_NUMBER'
+,p_display_order=>20
+,p_column_identifier=>'B'
+,p_column_label=>'Account Number'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260506203149Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506203149Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166557725507453136427)
+,p_db_column_name=>'AMOUNT'
+,p_display_order=>40
+,p_column_identifier=>'D'
+,p_column_label=>'Amount'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260506203149Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506203149Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166557725415985136426)
+,p_db_column_name=>'CUSTOMER_NAME'
+,p_display_order=>30
+,p_column_identifier=>'C'
+,p_column_label=>'Customer Name'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260506203149Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506203149Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166557725797105136429)
+,p_db_column_name=>'DEPOSIT_DATE'
+,p_display_order=>60
+,p_column_identifier=>'F'
+,p_column_label=>'Deposit Date'
+,p_column_type=>'DATE'
+,p_heading_alignment=>'LEFT'
+,p_tz_dependent=>'N'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260506203149Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506203149Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166557725242142136424)
+,p_db_column_name=>'DEPOSIT_ID'
+,p_display_order=>10
+,p_column_identifier=>'A'
+,p_column_label=>'Deposit Id'
+,p_column_type=>'NUMBER'
+,p_heading_alignment=>'RIGHT'
+,p_column_alignment=>'RIGHT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260506203149Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506203149Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166557725646090136428)
+,p_db_column_name=>'DEPOSIT_METHOD'
+,p_display_order=>50
+,p_column_identifier=>'E'
+,p_column_label=>'Deposit Method'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260506203149Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506203149Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166557725804284136430)
+,p_db_column_name=>'PROCESSED_BY'
+,p_display_order=>70
+,p_column_identifier=>'G'
+,p_column_label=>'Processed By'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260506203149Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506203149Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_rpt(
+ p_id=>wwv_flow_imp.id(166570093115058506278)
+,p_application_user=>'APXWS_DEFAULT'
+,p_report_seq=>10
+,p_report_alias=>'1665700932'
+,p_status=>'PUBLIC'
+,p_is_default=>'Y'
+,p_report_columns=>'DEPOSIT_ID:ACCOUNT_NUMBER:CUSTOMER_NAME:AMOUNT:DEPOSIT_METHOD:DEPOSIT_DATE:PROCESSED_BY'
+,p_created_on=>wwv_flow_imp.dz('20260506203154Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506203154Z')
+,p_created_by=>'ADMIN'
+,p_updated_by=>'ADMIN'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(166557724903810136421)
+,p_button_sequence=>60
+,p_button_plug_id=>wwv_flow_imp.id(166557724233066136414)
+,p_button_name=>'CANCEL_DEPOSIT'
+,p_static_id=>'cancel-deposit'
+,p_button_action=>'REDIRECT_PAGE'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4072362960822175091
+,p_button_image_alt=>'Cancel'
+,p_button_position=>'CLOSE'
+,p_button_redirect_url=>'f?p=&APP_ID.:1:&SESSION.::&DEBUG.:::'
+,p_created_on=>wwv_flow_imp.dz('20260506203149Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506203149Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(166557724829041136420)
+,p_button_sequence=>60
+,p_button_plug_id=>wwv_flow_imp.id(166557724233066136414)
+,p_button_name=>'SUBMIT_DEPOSIT'
+,p_static_id=>'submit-deposit'
+,p_button_action=>'SUBMIT'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4072362960822175091
+,p_button_is_hot=>'Y'
+,p_button_image_alt=>'Submit Deposit'
+,p_button_position=>'CREATE'
+,p_created_on=>wwv_flow_imp.dz('20260506203149Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506203149Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_branch(
+ p_id=>wwv_flow_imp.id(167319547912006684845)
+,p_branch_name=>'Return to Dashboard'
+,p_branch_action=>'f?p=&APP_ID.:1:&SESSION.::&DEBUG.:::&success_msg=#SUCCESS_MSG#'
+,p_branch_point=>'AFTER_PROCESSING'
+,p_branch_type=>'REDIRECT_URL'
+,p_branch_when_button_id=>wwv_flow_imp.id(166557724829041136420)
+,p_branch_sequence=>10
+,p_created_on=>wwv_flow_imp.dz('20260511213849Z')
+,p_updated_on=>wwv_flow_imp.dz('20260511213849Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(166557724381426136415)
+,p_name=>'P6_ACCOUNT_ID'
+,p_item_sequence=>10
+,p_item_plug_id=>wwv_flow_imp.id(166557724233066136414)
+,p_prompt=>'Account'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_SELECT_LIST'
+,p_lov=>wwv_flow_string.join(wwv_flow_t_varchar2(
+unistr('SELECT a.account_number || '' \2014 '' || '),
+'       c.first_name || '' '' || c.last_name || ',
+'       '' ('' || a.account_type || '')'' AS display,',
+'       a.account_id AS return',
+'FROM accounts a',
+'JOIN customers c ON a.customer_id = c.customer_id',
+'WHERE a.status = ''ACTIVE''',
+'ORDER BY a.account_number'))
+,p_lov_display_null=>'YES'
+,p_lov_null_text=>unistr('\2014 Select Account \2014')
+,p_cHeight=>1
+,p_field_template=>1609121967514267634
+,p_item_template_options=>'#DEFAULT#'
+,p_lov_display_extra=>'YES'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'page_action_on_selection', 'NONE')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20260506195533Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506195533Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(166557724428709136416)
+,p_name=>'P6_AMOUNT'
+,p_item_sequence=>20
+,p_item_plug_id=>wwv_flow_imp.id(166557724233066136414)
+,p_prompt=>'Amount'
+,p_placeholder=>'Enter amount'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_NUMBER_FIELD'
+,p_cSize=>30
+,p_field_template=>1609121967514267634
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'number_alignment', 'left',
+  'virtual_keyboard', 'decimal')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20260506195654Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506195654Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(166557724656195136418)
+,p_name=>'P6_DEPOSIT_DATE'
+,p_item_sequence=>40
+,p_item_plug_id=>wwv_flow_imp.id(166557724233066136414)
+,p_item_default=>'SYSDATE'
+,p_item_default_type=>'EXPRESSION'
+,p_item_default_language=>'PLSQL'
+,p_prompt=>'New'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_DATE_PICKER_APEX'
+,p_cSize=>30
+,p_field_template=>1609121967514267634
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'display_as', 'POPUP',
+  'max_date', 'NONE',
+  'min_date', 'NONE',
+  'multiple_months', 'N',
+  'show_time', 'N',
+  'use_defaults', 'Y')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20260506202051Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506203149Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(166557724562301136417)
+,p_name=>'P6_DEPOSIT_METHOD'
+,p_item_sequence=>30
+,p_item_plug_id=>wwv_flow_imp.id(166557724233066136414)
+,p_prompt=>'Deposit Method'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_SELECT_LIST'
+,p_lov=>'STATIC:Cash;Cash,Check;Check,Wire Transfer;Wire Transfer'
+,p_lov_display_null=>'YES'
+,p_lov_null_text=>unistr('\2014 Select Method \2014')
+,p_cHeight=>1
+,p_field_template=>1609121967514267634
+,p_item_template_options=>'#DEFAULT#'
+,p_lov_display_extra=>'YES'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'page_action_on_selection', 'NONE')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20260506202051Z')
+,p_updated_on=>wwv_flow_imp.dz('20260511220118Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(166557724795782136419)
+,p_name=>'P6_PROCESSED_BY'
+,p_item_sequence=>50
+,p_item_plug_id=>wwv_flow_imp.id(166557724233066136414)
+,p_prompt=>'Processed By'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_SELECT_LIST'
+,p_lov=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT e.first_name || '' '' || e.last_name || ',
+unistr('       '' \2014 '' || e.position AS display,'),
+'       e.employee_id AS return',
+'FROM employees e',
+'ORDER BY e.last_name'))
+,p_lov_display_null=>'YES'
+,p_lov_null_text=>unistr('\2014 Select Employee \2014')
+,p_cHeight=>1
+,p_field_template=>1609121967514267634
+,p_item_template_options=>'#DEFAULT#'
+,p_lov_display_extra=>'YES'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'page_action_on_selection', 'NONE')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20260506203149Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506203149Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_validation(
+ p_id=>wwv_flow_imp.id(167319548143637684847)
+,p_validation_name=>'Account Required'
+,p_static_id=>'account-required'
+,p_validation_sequence=>20
+,p_validation=>'P6_ACCOUNT_ID'
+,p_validation_type=>'ITEM_NOT_NULL'
+,p_error_message=>'Please select an account'
+,p_associated_item=>wwv_flow_imp.id(166557724381426136415)
+,p_error_display_location=>'INLINE_WITH_FIELD_AND_NOTIFICATION'
+,p_created_on=>wwv_flow_imp.dz('20260511213849Z')
+,p_updated_on=>wwv_flow_imp.dz('20260511213849Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_validation(
+ p_id=>wwv_flow_imp.id(167319548034023684846)
+,p_validation_name=>'Amount Must Be Positive'
+,p_static_id=>'amount-must-be-positive'
+,p_validation_sequence=>10
+,p_validation=>':P6_AMOUNT > 0'
+,p_validation2=>'PLSQL'
+,p_validation_type=>'EXPRESSION'
+,p_error_message=>'Deposit amount must be greater than zero'
+,p_associated_item=>wwv_flow_imp.id(166557724428709136416)
+,p_error_display_location=>'INLINE_WITH_FIELD_AND_NOTIFICATION'
+,p_created_on=>wwv_flow_imp.dz('20260511213849Z')
+,p_updated_on=>wwv_flow_imp.dz('20260511213849Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_validation(
+ p_id=>wwv_flow_imp.id(167319548270060684848)
+,p_validation_name=>'Method Required'
+,p_static_id=>'method-required'
+,p_validation_sequence=>30
+,p_validation=>'P6_DEPOSIT_METHOD'
+,p_validation_type=>'ITEM_NOT_NULL'
+,p_error_message=>'Please select a deposit method'
+,p_associated_item=>wwv_flow_imp.id(166557724562301136417)
+,p_error_display_location=>'INLINE_WITH_FIELD_AND_NOTIFICATION'
+,p_created_on=>wwv_flow_imp.dz('20260511213849Z')
+,p_updated_on=>wwv_flow_imp.dz('20260511213849Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_process(
+ p_id=>wwv_flow_imp.id(167319547803095684844)
+,p_process_sequence=>10
+,p_process_point=>'AFTER_SUBMIT'
+,p_process_type=>'NATIVE_PLSQL'
+,p_process_name=>'Process Deposit'
+,p_static_id=>'process-deposit'
+,p_process_sql_clob=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'BANK_OPS_PKG.process_deposit(',
+'    p_account_id  => :P6_ACCOUNT_ID,',
+'    p_amount      => :P6_AMOUNT,',
+'    p_employee_id => :P6_PROCESSED_BY,',
+'    p_method      => :P6_DEPOSIT_METHOD',
+');'))
+,p_process_clob_language=>'PLSQL'
+,p_process_error_message=>'&APEX$ERROR_MESSAGE.'
+,p_error_display_location=>'INLINE_IN_NOTIFICATION'
+,p_process_when_button_id=>wwv_flow_imp.id(166557724829041136420)
+,p_process_success_message=>'Deposit processed successfully'
+,p_internal_uid=>167319547803095684844
+,p_created_on=>wwv_flow_imp.dz('20260511213849Z')
+,p_updated_on=>wwv_flow_imp.dz('20260511215619Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+end;
+/
+prompt --application/pages/page_00007
+begin
+wwv_flow_imp_page.create_page(
+ p_id=>7
+,p_name=>'Withdraw'
+,p_alias=>'WITHDRAW'
+,p_step_title=>'Withdraw'
+,p_autocomplete_on_off=>'OFF'
+,p_step_template=>4072355960268175073
+,p_page_template_options=>'#DEFAULT#'
+,p_protection_level=>'C'
+,p_page_component_map=>'18'
+,p_created_on=>wwv_flow_imp.dz('20260506212107Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20260512055313Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_last_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(166557725993697136431)
+,p_plug_name=>'New Withdrawal'
+,p_static_id=>'new-withdrawal'
+,p_title=>'New Withdrawal'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4072358936313175081
+,p_plug_display_sequence=>10
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'expand_shortcuts', 'N',
+  'output_as', 'HTML')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20260506212600Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506212600Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(166557726768237136439)
+,p_plug_name=>'Recent Withdrawals'
+,p_static_id=>'recent-withdrawals'
+,p_title=>'Recent Withdrawals'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4072358936313175081
+,p_plug_display_sequence=>20
+,p_plug_item_display_point=>'ABOVE'
+,p_query_type=>'SQL'
+,p_plug_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT',
+'    t.transaction_id,',
+'    a.account_number,',
+'    c.first_name || '' '' || c.last_name AS customer_name,',
+'    TO_CHAR(t.amount, ''FM999,999,999,999.99'') AS amount,',
+'    t.transaction_date,',
+'    t.description',
+'FROM transactions t',
+'JOIN accounts a ON t.account_id = a.account_id',
+'JOIN customers c ON a.customer_id = c.customer_id',
+'WHERE t.transaction_type = ''WITHDRAWAL''',
+'ORDER BY t.transaction_date DESC'))
+,p_plug_source_type=>'NATIVE_IR'
+,p_prn_content_disposition=>'ATTACHMENT'
+,p_prn_units=>'INCHES'
+,p_prn_paper_size=>'LETTER'
+,p_prn_width=>11
+,p_prn_height=>8.5
+,p_prn_orientation=>'HORIZONTAL'
+,p_prn_page_header=>'Recent Withdrawals'
+,p_prn_page_header_font_color=>'#000000'
+,p_prn_page_header_font_family=>'Helvetica'
+,p_prn_page_header_font_weight=>'normal'
+,p_prn_page_header_font_size=>'12'
+,p_prn_page_footer_font_color=>'#000000'
+,p_prn_page_footer_font_family=>'Helvetica'
+,p_prn_page_footer_font_weight=>'normal'
+,p_prn_page_footer_font_size=>'12'
+,p_prn_header_bg_color=>'#EEEEEE'
+,p_prn_header_font_color=>'#000000'
+,p_prn_header_font_family=>'Helvetica'
+,p_prn_header_font_weight=>'bold'
+,p_prn_header_font_size=>'10'
+,p_prn_body_bg_color=>'#FFFFFF'
+,p_prn_body_font_color=>'#000000'
+,p_prn_body_font_family=>'Helvetica'
+,p_prn_body_font_weight=>'normal'
+,p_prn_body_font_size=>'10'
+,p_prn_border_width=>.5
+,p_prn_page_header_alignment=>'CENTER'
+,p_prn_page_footer_alignment=>'CENTER'
+,p_prn_border_color=>'#666666'
+,p_ai_enabled=>false
+,p_created_on=>wwv_flow_imp.dz('20260506212646Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506212714Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'ADMIN'
+);
+wwv_flow_imp_page.create_worksheet(
+ p_id=>wwv_flow_imp.id(166557726814899136440)
+,p_max_row_count=>'1000000'
+,p_pagination_type=>'ROWS_X_TO_Y'
+,p_pagination_display_pos=>'BOTTOM_RIGHT'
+,p_report_list_mode=>'TABS'
+,p_lazy_loading=>false
+,p_show_detail_link=>'N'
+,p_show_notify=>'Y'
+,p_download_formats=>'CSV:HTML:XLSX:PDF'
+,p_enable_mail_download=>'Y'
+,p_internal_uid=>166557726814899136440
+,p_created_on=>wwv_flow_imp.dz('20260506212646Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506212714Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'ADMIN'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166557727022177136442)
+,p_db_column_name=>'ACCOUNT_NUMBER'
+,p_display_order=>20
+,p_column_identifier=>'B'
+,p_column_label=>'Account Number'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260506212646Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506212646Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166557727208524136444)
+,p_db_column_name=>'AMOUNT'
+,p_display_order=>40
+,p_column_identifier=>'D'
+,p_column_label=>'Amount'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260506212646Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506212646Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166557727124075136443)
+,p_db_column_name=>'CUSTOMER_NAME'
+,p_display_order=>30
+,p_column_identifier=>'C'
+,p_column_label=>'Customer Name'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260506212646Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506212646Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166557727475992136446)
+,p_db_column_name=>'DESCRIPTION'
+,p_display_order=>60
+,p_column_identifier=>'F'
+,p_column_label=>'Description'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260506212646Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506212646Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166557727322813136445)
+,p_db_column_name=>'TRANSACTION_DATE'
+,p_display_order=>50
+,p_column_identifier=>'E'
+,p_column_label=>'Transaction Date'
+,p_column_type=>'DATE'
+,p_heading_alignment=>'LEFT'
+,p_tz_dependent=>'N'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260506212646Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506212646Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166557726941361136441)
+,p_db_column_name=>'TRANSACTION_ID'
+,p_display_order=>10
+,p_column_identifier=>'A'
+,p_column_label=>'Transaction Id'
+,p_column_type=>'NUMBER'
+,p_heading_alignment=>'RIGHT'
+,p_column_alignment=>'RIGHT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260506212646Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506212646Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_rpt(
+ p_id=>wwv_flow_imp.id(166578419605791838246)
+,p_application_user=>'APXWS_DEFAULT'
+,p_report_seq=>10
+,p_report_alias=>'1665784197'
+,p_status=>'PUBLIC'
+,p_is_default=>'Y'
+,p_report_columns=>'TRANSACTION_ID:ACCOUNT_NUMBER:CUSTOMER_NAME:AMOUNT:TRANSACTION_DATE:DESCRIPTION'
+,p_created_on=>wwv_flow_imp.dz('20260506212714Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506212714Z')
+,p_created_by=>'ADMIN'
+,p_updated_by=>'ADMIN'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(166557726690354136438)
+,p_button_sequence=>50
+,p_button_plug_id=>wwv_flow_imp.id(166557725993697136431)
+,p_button_name=>'CANCEL_WITHDRAWAL'
+,p_static_id=>'cancel-withdrawal'
+,p_button_action=>'REDIRECT_PAGE'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4072362960822175091
+,p_button_image_alt=>'Cancel'
+,p_button_position=>'CLOSE'
+,p_button_redirect_url=>'f?p=&APP_ID.:1:&SESSION.::&DEBUG.:::'
+,p_created_on=>wwv_flow_imp.dz('20260506212600Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506212600Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(166557726457665136436)
+,p_button_sequence=>50
+,p_button_plug_id=>wwv_flow_imp.id(166557725993697136431)
+,p_button_name=>'SUBMIT_WITHDRAWAL'
+,p_static_id=>'submit-withdrawal'
+,p_button_action=>'SUBMIT'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4072362960822175091
+,p_button_is_hot=>'Y'
+,p_button_image_alt=>'Submit Withdrawal'
+,p_button_position=>'CREATE'
+,p_created_on=>wwv_flow_imp.dz('20260506212600Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506212600Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_branch(
+ p_id=>wwv_flow_imp.id(167319548480165684850)
+,p_branch_name=>'Return to Dashboard'
+,p_branch_action=>'f?p=&APP_ID.:1:&SESSION.::&DEBUG.:::&success_msg=#SUCCESS_MSG#'
+,p_branch_point=>'AFTER_PROCESSING'
+,p_branch_type=>'REDIRECT_URL'
+,p_branch_when_button_id=>wwv_flow_imp.id(166557726457665136436)
+,p_branch_sequence=>10
+,p_created_on=>wwv_flow_imp.dz('20260512054111Z')
+,p_updated_on=>wwv_flow_imp.dz('20260512054111Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(166557726049836136432)
+,p_name=>'P7_ACCOUNT_ID'
+,p_item_sequence=>10
+,p_item_plug_id=>wwv_flow_imp.id(166557725993697136431)
+,p_prompt=>'Account'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_SELECT_LIST'
+,p_lov=>wwv_flow_string.join(wwv_flow_t_varchar2(
+unistr('SELECT a.account_number || '' \2014 '' ||'),
+'       c.first_name || '' '' || c.last_name ||',
+'       '' (Balance: '' || TO_CHAR(a.balance, ''FM999,999,999,999.99'') || '')'' AS display,',
+'       a.account_id AS return',
+'FROM accounts a',
+'JOIN customers c ON a.customer_id = c.customer_id',
+'WHERE a.status = ''ACTIVE''',
+'ORDER BY a.account_number'))
+,p_lov_display_null=>'YES'
+,p_lov_null_text=>unistr('\2014 Select Account \2014')
+,p_cHeight=>1
+,p_field_template=>1609121967514267634
+,p_item_template_options=>'#DEFAULT#'
+,p_lov_display_extra=>'YES'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'page_action_on_selection', 'NONE')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20260506212600Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506212600Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(166557726189023136433)
+,p_name=>'P7_AMOUNT'
+,p_item_sequence=>20
+,p_item_plug_id=>wwv_flow_imp.id(166557725993697136431)
+,p_prompt=>'Amount'
+,p_placeholder=>'Enter amount'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_NUMBER_FIELD'
+,p_cSize=>30
+,p_field_template=>1609121967514267634
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'number_alignment', 'left',
+  'virtual_keyboard', 'decimal')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20260506212600Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506212600Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(166557726245493136434)
+,p_name=>'P7_DESCRIPTION'
+,p_item_sequence=>30
+,p_item_plug_id=>wwv_flow_imp.id(166557725993697136431)
+,p_prompt=>'Description'
+,p_placeholder=>'e.g. ATM withdrawal, Emergency funds'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_TEXT_FIELD'
+,p_cSize=>30
+,p_field_template=>1609121967514267634
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'disabled', 'N',
+  'submit_when_enter_pressed', 'N',
+  'subtype', 'TEXT',
+  'trim_spaces', 'BOTH')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20260506212600Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506212600Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(166557726395729136435)
+,p_name=>'P7_WITHDRAWAL_DATE'
+,p_item_sequence=>40
+,p_item_plug_id=>wwv_flow_imp.id(166557725993697136431)
+,p_item_default=>'SYSDATE'
+,p_item_default_type=>'EXPRESSION'
+,p_item_default_language=>'PLSQL'
+,p_prompt=>'Withdrawal Date'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_DATE_PICKER_APEX'
+,p_cSize=>30
+,p_field_template=>1609121967514267634
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'display_as', 'POPUP',
+  'max_date', 'NONE',
+  'min_date', 'NONE',
+  'multiple_months', 'N',
+  'show_time', 'N',
+  'use_defaults', 'Y')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20260506212600Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506212600Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_validation(
+ p_id=>wwv_flow_imp.id(168095971485659642702)
+,p_validation_name=>'Account Required'
+,p_static_id=>'account-required'
+,p_validation_sequence=>20
+,p_validation=>'P7_ACCOUNT_ID'
+,p_validation_type=>'ITEM_NOT_NULL'
+,p_error_message=>'Please select an account'
+,p_error_display_location=>'INLINE_WITH_FIELD_AND_NOTIFICATION'
+,p_created_on=>wwv_flow_imp.dz('20260512054111Z')
+,p_updated_on=>wwv_flow_imp.dz('20260512054111Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_validation(
+ p_id=>wwv_flow_imp.id(168095971347067642701)
+,p_validation_name=>'Amount Must Be Positive'
+,p_static_id=>'amount-must-be-positive'
+,p_validation_sequence=>10
+,p_validation=>':P7_AMOUNT > 0'
+,p_validation2=>'PLSQL'
+,p_validation_type=>'EXPRESSION'
+,p_error_message=>'Withdrawal amount must be greater than zero'
+,p_associated_item=>wwv_flow_imp.id(166557726189023136433)
+,p_error_display_location=>'INLINE_WITH_FIELD_AND_NOTIFICATION'
+,p_created_on=>wwv_flow_imp.dz('20260512054111Z')
+,p_updated_on=>wwv_flow_imp.dz('20260512054111Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_validation(
+ p_id=>wwv_flow_imp.id(168095971520722642703)
+,p_validation_name=>'Sufficient Funds Check'
+,p_static_id=>'sufficient-funds-check'
+,p_validation_sequence=>30
+,p_validation=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'DECLARE',
+'    v_balance NUMBER;',
+'BEGIN',
+'    SELECT balance',
+'    INTO v_balance',
+'    FROM accounts',
+'    WHERE account_id = :P7_ACCOUNT_ID;',
+'',
+'    IF v_balance >= :P7_AMOUNT THEN',
+'        RETURN TRUE;',
+'    ELSE',
+'        RETURN FALSE;',
+'    END IF;',
+'',
+'EXCEPTION',
+'    WHEN NO_DATA_FOUND THEN',
+'        RETURN FALSE;',
+'END;'))
+,p_validation2=>'PLSQL'
+,p_validation_type=>'FUNC_BODY_RETURNING_BOOLEAN'
+,p_error_message=>'Insufficient funds in selected account'
+,p_associated_item=>wwv_flow_imp.id(166557726189023136433)
+,p_error_display_location=>'INLINE_WITH_FIELD_AND_NOTIFICATION'
+,p_created_on=>wwv_flow_imp.dz('20260512054111Z')
+,p_updated_on=>wwv_flow_imp.dz('20260512055313Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_process(
+ p_id=>wwv_flow_imp.id(167319548362585684849)
+,p_process_sequence=>10
+,p_process_point=>'AFTER_SUBMIT'
+,p_process_type=>'NATIVE_PLSQL'
+,p_process_name=>'Process Withdrawal'
+,p_static_id=>'process-withdrawal'
+,p_process_sql_clob=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'BANK_OPS_PKG.secure_withdraw(',
+'    p_account_id => :P7_ACCOUNT_ID,',
+'    p_amount     => :P7_AMOUNT',
+');'))
+,p_process_clob_language=>'PLSQL'
+,p_process_error_message=>'&APEX$ERROR_MESSAGE.'
+,p_error_display_location=>'INLINE_IN_NOTIFICATION'
+,p_process_when_button_id=>wwv_flow_imp.id(166557726457665136436)
+,p_process_success_message=>'Withdrawal processed successfully'
+,p_internal_uid=>167319548362585684849
+,p_created_on=>wwv_flow_imp.dz('20260512054111Z')
+,p_updated_on=>wwv_flow_imp.dz('20260512054111Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+end;
+/
+prompt --application/pages/page_00008
+begin
+wwv_flow_imp_page.create_page(
+ p_id=>8
+,p_name=>'Card Payments'
+,p_alias=>'CARD-PAYMENTS'
+,p_step_title=>'Card Payments'
+,p_autocomplete_on_off=>'OFF'
+,p_step_template=>4072355960268175073
+,p_page_template_options=>'#DEFAULT#'
+,p_protection_level=>'C'
+,p_page_component_map=>'18'
+,p_created_on=>wwv_flow_imp.dz('20260506212903Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20260514195806Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_last_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_region(
+ p_id=>wwv_flow_imp.id(166581353581534518518)
+,p_name=>'Linked Account Balance'
+,p_static_id=>'linked-account-balance'
+,p_title=>'Linked Account Balance'
+,p_parent_plug_id=>wwv_flow_imp.id(166557727596818136447)
+,p_template=>4072358936313175081
+,p_display_sequence=>10
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_display_point=>'SUB_REGIONS'
+,p_source_type=>'NATIVE_SQL_REPORT'
+,p_query_type=>'SQL'
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT',
+'    a.account_number,',
+'    a.account_type,',
+'    a.currency,',
+'    TO_CHAR(a.balance, ''FM999,999,999,999.99'') AS balance',
+'FROM cards c',
+'JOIN accounts a ON c.account_id = a.account_id',
+'WHERE c.card_id = :P8_CARD_ID'))
+,p_ajax_enabled=>'Y'
+,p_ajax_items_to_submit=>'P8_CARD_ID'
+,p_lazy_loading=>false
+,p_query_row_template=>2538654340625403440
+,p_query_num_rows=>15
+,p_query_options=>'DERIVED_REPORT_COLUMNS'
+,p_query_num_rows_type=>'NEXT_PREVIOUS_LINKS'
+,p_pagination_display_position=>'BOTTOM_RIGHT'
+,p_csv_output=>'N'
+,p_prn_output=>'N'
+,p_sort_null=>'L'
+,p_plug_query_strip_html=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260506220252Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506220252Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(166581353647551518519)
+,p_query_column_id=>1
+,p_column_alias=>'ACCOUNT_NUMBER'
+,p_column_display_sequence=>10
+,p_column_heading=>'Account Number'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260506220252Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(166581353776797518520)
+,p_query_column_id=>2
+,p_column_alias=>'ACCOUNT_TYPE'
+,p_column_display_sequence=>20
+,p_column_heading=>'Account Type'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260506220252Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(166581353931931518522)
+,p_query_column_id=>4
+,p_column_alias=>'BALANCE'
+,p_column_display_sequence=>40
+,p_column_heading=>'Balance'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260506220252Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(166581353861136518521)
+,p_query_column_id=>3
+,p_column_alias=>'CURRENCY'
+,p_column_display_sequence=>30
+,p_column_heading=>'Currency'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260506220252Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(166557727596818136447)
+,p_plug_name=>'New Card Payment'
+,p_static_id=>'new-card-payment'
+,p_title=>'New Card Payment'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4072358936313175081
+,p_plug_display_sequence=>10
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'expand_shortcuts', 'N',
+  'output_as', 'HTML')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20260506213649Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506213649Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(166581352473068518507)
+,p_plug_name=>'Recent Card Payments'
+,p_static_id=>'recent-card-payments'
+,p_title=>'Recent Card Payments'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4072358936313175081
+,p_plug_display_sequence=>20
+,p_plug_item_display_point=>'ABOVE'
+,p_query_type=>'SQL'
+,p_plug_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT',
+'    t.transaction_id,',
+'    c.card_number,',
+'    c.card_type,',
+'    a.account_number,',
+'    cust.first_name || '' '' || cust.last_name AS customer_name,',
+'    TO_CHAR(t.amount, ''FM999,999,999,999.99'') AS amount,',
+'    t.transaction_date,',
+'    t.description',
+'FROM transactions t',
+'JOIN accounts a ON t.account_id = a.account_id',
+'JOIN customers cust ON a.customer_id = cust.customer_id',
+'JOIN cards c ON c.account_id = a.account_id',
+'WHERE t.transaction_type = ''CARD_PAYMENT''',
+'ORDER BY t.transaction_date DESC'))
+,p_plug_source_type=>'NATIVE_IR'
+,p_prn_content_disposition=>'ATTACHMENT'
+,p_prn_units=>'INCHES'
+,p_prn_paper_size=>'LETTER'
+,p_prn_width=>11
+,p_prn_height=>8.5
+,p_prn_orientation=>'HORIZONTAL'
+,p_prn_page_header=>'Recent Card Payments'
+,p_prn_page_header_font_color=>'#000000'
+,p_prn_page_header_font_family=>'Helvetica'
+,p_prn_page_header_font_weight=>'normal'
+,p_prn_page_header_font_size=>'12'
+,p_prn_page_footer_font_color=>'#000000'
+,p_prn_page_footer_font_family=>'Helvetica'
+,p_prn_page_footer_font_weight=>'normal'
+,p_prn_page_footer_font_size=>'12'
+,p_prn_header_bg_color=>'#EEEEEE'
+,p_prn_header_font_color=>'#000000'
+,p_prn_header_font_family=>'Helvetica'
+,p_prn_header_font_weight=>'bold'
+,p_prn_header_font_size=>'10'
+,p_prn_body_bg_color=>'#FFFFFF'
+,p_prn_body_font_color=>'#000000'
+,p_prn_body_font_family=>'Helvetica'
+,p_prn_body_font_weight=>'normal'
+,p_prn_body_font_size=>'10'
+,p_prn_border_width=>.5
+,p_prn_page_header_alignment=>'CENTER'
+,p_prn_page_footer_alignment=>'CENTER'
+,p_prn_border_color=>'#666666'
+,p_ai_enabled=>false
+,p_created_on=>wwv_flow_imp.dz('20260506213912Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506213957Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'ADMIN'
+);
+wwv_flow_imp_page.create_worksheet(
+ p_id=>wwv_flow_imp.id(166581352572560518508)
+,p_max_row_count=>'1000000'
+,p_pagination_type=>'ROWS_X_TO_Y'
+,p_pagination_display_pos=>'BOTTOM_RIGHT'
+,p_report_list_mode=>'TABS'
+,p_lazy_loading=>false
+,p_show_detail_link=>'N'
+,p_show_notify=>'Y'
+,p_download_formats=>'CSV:HTML:XLSX:PDF'
+,p_enable_mail_download=>'Y'
+,p_internal_uid=>166581352572560518508
+,p_created_on=>wwv_flow_imp.dz('20260506213912Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506213957Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'ADMIN'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166581352995259518512)
+,p_db_column_name=>'ACCOUNT_NUMBER'
+,p_display_order=>40
+,p_column_identifier=>'D'
+,p_column_label=>'Account Number'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260506213912Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506213912Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166581353147346518514)
+,p_db_column_name=>'AMOUNT'
+,p_display_order=>60
+,p_column_identifier=>'F'
+,p_column_label=>'Amount'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260506213912Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506213912Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166581352765322518510)
+,p_db_column_name=>'CARD_NUMBER'
+,p_display_order=>20
+,p_column_identifier=>'B'
+,p_column_label=>'Card Number'
+,p_column_type=>'NUMBER'
+,p_heading_alignment=>'RIGHT'
+,p_column_alignment=>'RIGHT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260506213912Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506213912Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166581352803399518511)
+,p_db_column_name=>'CARD_TYPE'
+,p_display_order=>30
+,p_column_identifier=>'C'
+,p_column_label=>'Card Type'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260506213912Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506213912Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166581353057775518513)
+,p_db_column_name=>'CUSTOMER_NAME'
+,p_display_order=>50
+,p_column_identifier=>'E'
+,p_column_label=>'Customer Name'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260506213912Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506213912Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166581353363869518516)
+,p_db_column_name=>'DESCRIPTION'
+,p_display_order=>80
+,p_column_identifier=>'H'
+,p_column_label=>'Description'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260506213912Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506213912Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166581353260309518515)
+,p_db_column_name=>'TRANSACTION_DATE'
+,p_display_order=>70
+,p_column_identifier=>'G'
+,p_column_label=>'Transaction Date'
+,p_column_type=>'DATE'
+,p_heading_alignment=>'LEFT'
+,p_tz_dependent=>'N'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260506213912Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506213912Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166581352659545518509)
+,p_db_column_name=>'TRANSACTION_ID'
+,p_display_order=>10
+,p_column_identifier=>'A'
+,p_column_label=>'Transaction Id'
+,p_column_type=>'NUMBER'
+,p_heading_alignment=>'RIGHT'
+,p_column_alignment=>'RIGHT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260506213912Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506213912Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_rpt(
+ p_id=>wwv_flow_imp.id(166580208015875914584)
+,p_application_user=>'APXWS_DEFAULT'
+,p_report_seq=>10
+,p_report_alias=>'1665802081'
+,p_status=>'PUBLIC'
+,p_is_default=>'Y'
+,p_report_columns=>'TRANSACTION_ID:CARD_NUMBER:CARD_TYPE:ACCOUNT_NUMBER:CUSTOMER_NAME:AMOUNT:TRANSACTION_DATE:DESCRIPTION'
+,p_created_on=>wwv_flow_imp.dz('20260506213957Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506213957Z')
+,p_created_by=>'ADMIN'
+,p_updated_by=>'ADMIN'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(166581352372328518506)
+,p_button_sequence=>60
+,p_button_plug_id=>wwv_flow_imp.id(166557727596818136447)
+,p_button_name=>'CANCEL_PAYMENT'
+,p_static_id=>'cancel-payment'
+,p_button_action=>'REDIRECT_PAGE'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4072362960822175091
+,p_button_image_alt=>'Cancel '
+,p_button_position=>'CLOSE'
+,p_button_redirect_url=>'f?p=&APP_ID.:1:&SESSION.::&DEBUG.:::'
+,p_created_on=>wwv_flow_imp.dz('20260506213912Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506213912Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(166581352201295518505)
+,p_button_sequence=>60
+,p_button_plug_id=>wwv_flow_imp.id(166557727596818136447)
+,p_button_name=>'SUBMIT_PAYMENT'
+,p_static_id=>'submit-payment'
+,p_button_action=>'SUBMIT'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4072362960822175091
+,p_button_is_hot=>'Y'
+,p_button_image_alt=>'Submit Payment'
+,p_button_position=>'CREATE'
+,p_created_on=>wwv_flow_imp.dz('20260506213912Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506213912Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_branch(
+ p_id=>wwv_flow_imp.id(168095972482136642712)
+,p_branch_name=>'Return to Dashboard'
+,p_branch_action=>'f?p=&APP_ID.:1:&SESSION.::&DEBUG.:::&success_msg=#SUCCESS_MSG#'
+,p_branch_point=>'AFTER_PROCESSING'
+,p_branch_type=>'REDIRECT_URL'
+,p_branch_when_button_id=>wwv_flow_imp.id(166581352201295518505)
+,p_branch_sequence=>10
+,p_created_on=>wwv_flow_imp.dz('20260512135923Z')
+,p_updated_on=>wwv_flow_imp.dz('20260512135923Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(166557727780249136449)
+,p_name=>'P8_AMOUNT'
+,p_item_sequence=>20
+,p_item_plug_id=>wwv_flow_imp.id(166557727596818136447)
+,p_prompt=>'Amount'
+,p_placeholder=>'Enter amount'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_NUMBER_FIELD'
+,p_cSize=>30
+,p_field_template=>1609121967514267634
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'number_alignment', 'left',
+  'virtual_keyboard', 'decimal')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20260506213649Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506213649Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(166557727609347136448)
+,p_name=>'P8_CARD_ID'
+,p_item_sequence=>10
+,p_item_plug_id=>wwv_flow_imp.id(166557727596818136447)
+,p_prompt=>'Select Card'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_SELECT_LIST'
+,p_lov=>wwv_flow_string.join(wwv_flow_t_varchar2(
+unistr('SELECT c.card_number || '' \2014 '' ||'),
+'       c.card_type ||',
+'       '' (Expires: '' || c.expiry_date || '')'' AS display,',
+'       c.card_id AS return',
+'FROM cards c',
+'JOIN accounts a ON c.account_id = a.account_id',
+'WHERE c.status = ''Active''',
+'AND a.status = ''ACTIVE''',
+'ORDER BY c.card_number'))
+,p_lov_display_null=>'YES'
+,p_lov_null_text=>unistr('\2014 Select Card \2014')
+,p_cHeight=>1
+,p_field_template=>1609121967514267634
+,p_item_template_options=>'#DEFAULT#'
+,p_lov_display_extra=>'YES'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'page_action_on_selection', 'NONE')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20260506213649Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506213649Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(166557727829580136450)
+,p_name=>'P8_DESCRIPTION'
+,p_item_sequence=>30
+,p_item_plug_id=>wwv_flow_imp.id(166557727596818136447)
+,p_prompt=>'Payment Description'
+,p_placeholder=>'e.g. Supermarket, Restaurant, Online shopping'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_TEXT_FIELD'
+,p_cSize=>30
+,p_field_template=>1609121967514267634
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'disabled', 'N',
+  'submit_when_enter_pressed', 'N',
+  'subtype', 'TEXT',
+  'trim_spaces', 'BOTH')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20260506213649Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506213649Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(166581351800608518501)
+,p_name=>'P8_PAYMENT_DATE'
+,p_item_sequence=>40
+,p_item_plug_id=>wwv_flow_imp.id(166557727596818136447)
+,p_item_default=>'SYSDATE'
+,p_item_default_type=>'EXPRESSION'
+,p_item_default_language=>'PLSQL'
+,p_prompt=>'Payment Date'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_DATE_PICKER_APEX'
+,p_cSize=>30
+,p_field_template=>1609121967514267634
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'display_as', 'POPUP',
+  'max_date', 'NONE',
+  'min_date', 'NONE',
+  'multiple_months', 'N',
+  'show_time', 'N',
+  'use_defaults', 'Y')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20260506213649Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506213649Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_validation(
+ p_id=>wwv_flow_imp.id(168095972624335642714)
+,p_validation_name=>'Amount Must Be Positive'
+,p_static_id=>'amount-must-be-positive'
+,p_validation_sequence=>20
+,p_validation=>':P8_AMOUNT > 0'
+,p_validation2=>'PLSQL'
+,p_validation_type=>'EXPRESSION'
+,p_error_message=>'Payment amount must be greater than zero'
+,p_associated_item=>wwv_flow_imp.id(166557727780249136449)
+,p_error_display_location=>'INLINE_WITH_FIELD_AND_NOTIFICATION'
+,p_created_on=>wwv_flow_imp.dz('20260512135923Z')
+,p_updated_on=>wwv_flow_imp.dz('20260512135923Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_validation(
+ p_id=>wwv_flow_imp.id(168095972926612642717)
+,p_validation_name=>'Card Must Be Active'
+,p_static_id=>'card-must-be-active'
+,p_validation_sequence=>50
+,p_validation=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'DECLARE',
+'    v_status VARCHAR2(20);',
+'BEGIN',
+'    SELECT status',
+'    INTO v_status',
+'    FROM cards',
+'    WHERE card_id = :P8_CARD_ID;',
+'',
+'    IF v_status = ''Active'' THEN',
+'        RETURN TRUE;',
+'    ELSE',
+'        RETURN FALSE;',
+'    END IF;',
+'',
+'EXCEPTION',
+'    WHEN NO_DATA_FOUND THEN',
+'        RETURN FALSE;',
+'END;'))
+,p_validation2=>'PLSQL'
+,p_validation_type=>'FUNC_BODY_RETURNING_BOOLEAN'
+,p_error_message=>'Selected card is not active'
+,p_associated_item=>wwv_flow_imp.id(166557727609347136448)
+,p_error_display_location=>'INLINE_WITH_FIELD_AND_NOTIFICATION'
+,p_created_on=>wwv_flow_imp.dz('20260512135923Z')
+,p_updated_on=>wwv_flow_imp.dz('20260512135923Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_validation(
+ p_id=>wwv_flow_imp.id(168095972535047642713)
+,p_validation_name=>'Card Required'
+,p_static_id=>'card-required'
+,p_validation_sequence=>10
+,p_validation=>'P8_CARD_ID'
+,p_validation_type=>'ITEM_NOT_NULL'
+,p_error_message=>'Please select a card'
+,p_error_display_location=>'INLINE_WITH_FIELD_AND_NOTIFICATION'
+,p_created_on=>wwv_flow_imp.dz('20260512135923Z')
+,p_updated_on=>wwv_flow_imp.dz('20260512135923Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_validation(
+ p_id=>wwv_flow_imp.id(168095972792464642715)
+,p_validation_name=>'Description Required'
+,p_static_id=>'description-required'
+,p_validation_sequence=>30
+,p_validation=>'P8_DESCRIPTION'
+,p_validation_type=>'ITEM_NOT_NULL'
+,p_error_message=>'Please enter a payment description'
+,p_error_display_location=>'INLINE_WITH_FIELD_AND_NOTIFICATION'
+,p_created_on=>wwv_flow_imp.dz('20260512135923Z')
+,p_updated_on=>wwv_flow_imp.dz('20260512135923Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_validation(
+ p_id=>wwv_flow_imp.id(168095972886585642716)
+,p_validation_name=>'Sufficient Funds Check'
+,p_static_id=>'sufficient-funds-check'
+,p_validation_sequence=>40
+,p_validation=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'DECLARE',
+'    v_balance NUMBER;',
+'    v_account_id NUMBER;',
+'BEGIN',
+'    SELECT a.balance, a.account_id',
+'    INTO v_balance, v_account_id',
+'    FROM cards c',
+'    JOIN accounts a ON c.account_id = a.account_id',
+'    WHERE c.card_id = :P8_CARD_ID;',
+'',
+'    IF v_balance >= :P8_AMOUNT THEN',
+'        RETURN TRUE;',
+'    ELSE',
+'        RETURN FALSE;',
+'    END IF;',
+'',
+'EXCEPTION',
+'    WHEN NO_DATA_FOUND THEN',
+'        RETURN FALSE;',
+'END;'))
+,p_validation2=>'PLSQL'
+,p_validation_type=>'FUNC_BODY_RETURNING_BOOLEAN'
+,p_error_message=>'Insufficient funds in linked account'
+,p_associated_item=>wwv_flow_imp.id(166557727780249136449)
+,p_error_display_location=>'INLINE_WITH_FIELD_AND_NOTIFICATION'
+,p_created_on=>wwv_flow_imp.dz('20260512135923Z')
+,p_updated_on=>wwv_flow_imp.dz('20260512135923Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_da_event(
+ p_id=>wwv_flow_imp.id(166581352010938518503)
+,p_name=>'Refresh Card Balance'
+,p_static_id=>'refresh-card-balance'
+,p_event_sequence=>10
+,p_triggering_element_type=>'ITEM'
+,p_triggering_element=>'P8_CARD_ID'
+,p_bind_type=>'bind'
+,p_execution_type=>'IMMEDIATE'
+,p_bind_event_type=>'change'
+,p_created_on=>wwv_flow_imp.dz('20260506213649Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506214814Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_da_action(
+ p_id=>wwv_flow_imp.id(166581353475073518517)
+,p_event_id=>wwv_flow_imp.id(166581352010938518503)
+,p_event_result=>'TRUE'
+,p_action_sequence=>20
+,p_execute_on_page_init=>'Y'
+,p_static_id=>'native-disable'
+,p_action=>'NATIVE_DISABLE'
+,p_affected_elements_type=>'ITEM'
+,p_affected_elements=>'P8_CARD_DETAILS'
+,p_created_on=>wwv_flow_imp.dz('20260506214814Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506214814Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_da_action(
+ p_id=>wwv_flow_imp.id(166581352100407518504)
+,p_event_id=>wwv_flow_imp.id(166581352010938518503)
+,p_event_result=>'TRUE'
+,p_action_sequence=>10
+,p_execute_on_page_init=>'Y'
+,p_static_id=>'native-set-value'
+,p_action=>'NATIVE_SET_VALUE'
+,p_affected_elements_type=>'ITEM'
+,p_affected_elements=>'P8_CARD_DETAILS'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'escape_special_characters', 'Y',
+  'items_to_submit', 'P8_CARD_ID',
+  'sql_query', wwv_flow_string.join(wwv_flow_t_varchar2(
+    'SELECT TO_CHAR(a.balance, ''FM999,999,999,999.99'')',
+    'FROM cards c',
+    'JOIN accounts a ON c.account_id = a.account_id',
+    'WHERE c.card_id = :P8_CARD_ID')),
+  'suppress_change_event', 'N',
+  'type', 'SQL_STATEMENT')).to_clob
+,p_wait_for_result=>'Y'
+,p_created_on=>wwv_flow_imp.dz('20260506213649Z')
+,p_updated_on=>wwv_flow_imp.dz('20260506214814Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_process(
+ p_id=>wwv_flow_imp.id(168095972359710642711)
+,p_process_sequence=>10
+,p_process_point=>'AFTER_SUBMIT'
+,p_process_type=>'NATIVE_PLSQL'
+,p_process_name=>'Process Card Payment'
+,p_static_id=>'process-card-payment'
+,p_process_sql_clob=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'DECLARE',
+'    v_account_id NUMBER;',
+'    v_balance    NUMBER;',
+'    v_status     VARCHAR2(20);',
+'BEGIN',
+'    -- Get account linked to card',
+'    SELECT a.account_id, a.balance, a.status',
+'    INTO v_account_id, v_balance, v_status',
+'    FROM cards c',
+'    JOIN accounts a ON c.account_id = a.account_id',
+'    WHERE c.card_id = :P8_CARD_ID;',
+'',
+'    -- Validate account is active',
+'    IF v_status != ''ACTIVE'' THEN',
+'        RAISE_APPLICATION_ERROR(-20003, ''Linked account is not active'');',
+'    END IF;',
+'',
+'    -- Validate sufficient funds',
+'    IF v_balance < :P8_AMOUNT THEN',
+'        RAISE_APPLICATION_ERROR(-20001, ''Insufficient funds'');',
+'    END IF;',
+'',
+'    -- Deduct balance',
+'    UPDATE accounts',
+'    SET balance = balance - :P8_AMOUNT',
+'    WHERE account_id = v_account_id;',
+'',
+'    -- Log CARD_PAYMENT transaction only',
+'    INSERT INTO transactions (',
+'        account_id,',
+'        transaction_type,',
+'        amount,',
+'        transaction_date,',
+'        description',
+'    )',
+'    VALUES (',
+'        v_account_id,',
+'        ''CARD_PAYMENT'',',
+'        :P8_AMOUNT,',
+'        SYSDATE,',
+'        :P8_DESCRIPTION',
+'    );',
+'',
+'    COMMIT;',
+'END;'))
+,p_process_clob_language=>'PLSQL'
+,p_process_error_message=>'&APEX$ERROR_MESSAGE.'
+,p_error_display_location=>'INLINE_IN_NOTIFICATION'
+,p_process_when_button_id=>wwv_flow_imp.id(166581352201295518505)
+,p_process_success_message=>'Card payment processed successfully'
+,p_internal_uid=>168095972359710642711
+,p_created_on=>wwv_flow_imp.dz('20260512135923Z')
+,p_updated_on=>wwv_flow_imp.dz('20260514195806Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+end;
+/
+prompt --application/pages/page_00009
+begin
+wwv_flow_imp_page.create_page(
+ p_id=>9
+,p_name=>'Loans'
+,p_alias=>'LOANS'
+,p_step_title=>'Loans'
+,p_autocomplete_on_off=>'OFF'
+,p_step_template=>4072355960268175073
+,p_page_template_options=>'#DEFAULT#'
+,p_protection_level=>'C'
+,p_page_component_map=>'18'
+,p_created_on=>wwv_flow_imp.dz('20260507152049Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20260507155609Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_last_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_region(
+ p_id=>wwv_flow_imp.id(166581355199103518534)
+,p_name=>'Active Loans'
+,p_static_id=>'active-loans'
+,p_title=>'Active Loans'
+,p_template=>2674017834225413037
+,p_display_sequence=>20
+,p_region_template_options=>'#DEFAULT#'
+,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_source_type=>'NATIVE_SQL_REPORT'
+,p_query_type=>'SQL'
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT',
+'    COUNT(*) AS VALUE,',
+'    ''Active Loans'' AS LABEL',
+'FROM loans',
+'WHERE status = ''Active'''))
+,p_ajax_enabled=>'Y'
+,p_lazy_loading=>false
+,p_query_row_template=>2538654340625403440
+,p_query_num_rows=>15
+,p_query_options=>'DERIVED_REPORT_COLUMNS'
+,p_query_num_rows_type=>'NEXT_PREVIOUS_LINKS'
+,p_pagination_display_position=>'BOTTOM_RIGHT'
+,p_csv_output=>'N'
+,p_prn_output=>'N'
+,p_sort_null=>'L'
+,p_plug_query_strip_html=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260507154422Z')
+,p_updated_on=>wwv_flow_imp.dz('20260507154423Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(166581355370617518536)
+,p_query_column_id=>2
+,p_column_alias=>'LABEL'
+,p_column_display_sequence=>20
+,p_column_heading=>'Label'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260507154423Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(166581355244053518535)
+,p_query_column_id=>1
+,p_column_alias=>'VALUE'
+,p_column_display_sequence=>10
+,p_column_heading=>'Value'
+,p_column_alignment=>'RIGHT'
+,p_heading_alignment=>'RIGHT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260507154423Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(166581356361858518546)
+,p_plug_name=>'Loan Distribution by Type'
+,p_static_id=>'loan-distribution-by-type'
+,p_title=>'Loan Distribution by Type'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_escape_on_http_output=>'Y'
+,p_plug_template=>4072358936313175081
+,p_plug_display_sequence=>60
+,p_plug_grid_column_span=>6
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_plug_source_type=>'NATIVE_JET_CHART'
+,p_created_on=>wwv_flow_imp.dz('20260507154422Z')
+,p_updated_on=>wwv_flow_imp.dz('20260507155457Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_jet_chart(
+ p_id=>wwv_flow_imp.id(166581356452766518547)
+,p_region_id=>wwv_flow_imp.id(166581356361858518546)
+,p_chart_type=>'bar'
+,p_height=>'400'
+,p_animation_on_display=>'auto'
+,p_animation_on_data_change=>'auto'
+,p_orientation=>'vertical'
+,p_data_cursor=>'auto'
+,p_data_cursor_behavior=>'auto'
+,p_hover_behavior=>'dim'
+,p_stack=>'off'
+,p_connect_nulls=>'Y'
+,p_sorting=>'label-asc'
+,p_fill_multi_series_gaps=>true
+,p_zoom_and_scroll=>'off'
+,p_tooltip_rendered=>'Y'
+,p_show_series_name=>true
+,p_show_group_name=>true
+,p_show_value=>true
+,p_legend_rendered=>'off'
+,p_created_on=>wwv_flow_imp.dz('20260507154423Z')
+,p_updated_on=>wwv_flow_imp.dz('20260507155457Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_jet_chart_series(
+ p_id=>wwv_flow_imp.id(166581356556366518548)
+,p_chart_id=>wwv_flow_imp.id(166581356452766518547)
+,p_static_id=>'new'
+,p_seq=>10
+,p_name=>'New'
+,p_data_source_type=>'SQL'
+,p_data_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT',
+'    loan_type AS label,',
+'    COUNT(*) AS value',
+'FROM loans',
+'GROUP BY loan_type',
+'ORDER BY COUNT(*) DESC'))
+,p_items_value_column_name=>'VALUE'
+,p_items_label_column_name=>'LABEL'
+,p_assigned_to_y2=>'off'
+,p_items_label_rendered=>true
+,p_items_label_position=>'outsideSlice'
+,p_created_on=>wwv_flow_imp.dz('20260507154423Z')
+,p_updated_on=>wwv_flow_imp.dz('20260507155457Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_jet_chart_axis(
+ p_id=>wwv_flow_imp.id(166581356668800518549)
+,p_chart_id=>wwv_flow_imp.id(166581356452766518547)
+,p_static_id=>'x'
+,p_axis=>'x'
+,p_is_rendered=>'on'
+,p_format_scaling=>'auto'
+,p_scaling=>'linear'
+,p_baseline_scaling=>'zero'
+,p_major_tick_rendered=>'on'
+,p_minor_tick_rendered=>'off'
+,p_tick_label_rendered=>'on'
+,p_tick_label_rotation=>'auto'
+,p_tick_label_position=>'outside'
+,p_created_on=>wwv_flow_imp.dz('20260507154423Z')
+,p_updated_on=>wwv_flow_imp.dz('20260507154423Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_jet_chart_axis(
+ p_id=>wwv_flow_imp.id(166581356722303518550)
+,p_chart_id=>wwv_flow_imp.id(166581356452766518547)
+,p_static_id=>'y'
+,p_axis=>'y'
+,p_is_rendered=>'on'
+,p_format_type=>'decimal'
+,p_decimal_places=>0
+,p_format_scaling=>'none'
+,p_scaling=>'linear'
+,p_baseline_scaling=>'zero'
+,p_position=>'auto'
+,p_major_tick_rendered=>'on'
+,p_minor_tick_rendered=>'off'
+,p_tick_label_rendered=>'on'
+,p_created_on=>wwv_flow_imp.dz('20260507154423Z')
+,p_updated_on=>wwv_flow_imp.dz('20260507154423Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(166857117250527410701)
+,p_plug_name=>'Loan Status Breakdown'
+,p_static_id=>'loan-status-breakdown'
+,p_title=>'Loan Status Breakdown'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_escape_on_http_output=>'Y'
+,p_plug_template=>4072358936313175081
+,p_plug_display_sequence=>70
+,p_plug_new_grid_row=>false
+,p_plug_grid_column_span=>6
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_plug_source_type=>'NATIVE_JET_CHART'
+,p_created_on=>wwv_flow_imp.dz('20260507154422Z')
+,p_updated_on=>wwv_flow_imp.dz('20260507155609Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_jet_chart(
+ p_id=>wwv_flow_imp.id(166857117315247410702)
+,p_region_id=>wwv_flow_imp.id(166857117250527410701)
+,p_chart_type=>'donut'
+,p_height=>'400'
+,p_animation_on_display=>'auto'
+,p_animation_on_data_change=>'auto'
+,p_data_cursor=>'auto'
+,p_data_cursor_behavior=>'auto'
+,p_hover_behavior=>'dim'
+,p_value_format_type=>'decimal'
+,p_value_decimal_places=>0
+,p_value_format_scaling=>'none'
+,p_tooltip_rendered=>'Y'
+,p_show_series_name=>true
+,p_show_value=>true
+,p_legend_rendered=>'off'
+,p_pie_other_threshold=>0
+,p_pie_selection_effect=>'highlight'
+,p_created_on=>wwv_flow_imp.dz('20260507154423Z')
+,p_updated_on=>wwv_flow_imp.dz('20260507155609Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_jet_chart_series(
+ p_id=>wwv_flow_imp.id(166857117444655410703)
+,p_chart_id=>wwv_flow_imp.id(166857117315247410702)
+,p_static_id=>'new'
+,p_seq=>10
+,p_name=>'New'
+,p_data_source_type=>'SQL'
+,p_data_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT',
+'    status AS label,',
+'    COUNT(*) AS value',
+'FROM loans',
+'GROUP BY status',
+'ORDER BY COUNT(*) DESC'))
+,p_items_value_column_name=>'VALUE'
+,p_items_label_column_name=>'LABEL'
+,p_items_label_rendered=>true
+,p_items_label_position=>'outsideSlice'
+,p_items_label_display_as=>'LABEL'
+,p_created_on=>wwv_flow_imp.dz('20260507154423Z')
+,p_updated_on=>wwv_flow_imp.dz('20260507155609Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(166581354025127518523)
+,p_plug_name=>'Loans Overview'
+,p_static_id=>'loans-overview'
+,p_title=>'Loans Overview'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4072358936313175081
+,p_plug_display_sequence=>10
+,p_plug_item_display_point=>'ABOVE'
+,p_query_type=>'SQL'
+,p_plug_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT',
+'    l.loan_id,',
+'    a.account_number,',
+'    c.first_name || '' '' || c.last_name AS customer_name,',
+'    l.loan_type,',
+'    TO_CHAR(l.principal_amount, ''FM999,999,999,999.99'') AS principal_amount,',
+'    l.interest_rate || ''%'' AS interest_rate,',
+'    l.start_date,',
+'    l.end_date,',
+'    l.status',
+'FROM loans l',
+'JOIN accounts a ON l.account_id = a.account_id',
+'JOIN customers c ON a.customer_id = c.customer_id',
+'ORDER BY l.loan_id'))
+,p_plug_source_type=>'NATIVE_IR'
+,p_prn_content_disposition=>'ATTACHMENT'
+,p_prn_units=>'INCHES'
+,p_prn_paper_size=>'LETTER'
+,p_prn_width=>11
+,p_prn_height=>8.5
+,p_prn_orientation=>'HORIZONTAL'
+,p_prn_page_header=>'Loans Overview'
+,p_prn_page_header_font_color=>'#000000'
+,p_prn_page_header_font_family=>'Helvetica'
+,p_prn_page_header_font_weight=>'normal'
+,p_prn_page_header_font_size=>'12'
+,p_prn_page_footer_font_color=>'#000000'
+,p_prn_page_footer_font_family=>'Helvetica'
+,p_prn_page_footer_font_weight=>'normal'
+,p_prn_page_footer_font_size=>'12'
+,p_prn_header_bg_color=>'#EEEEEE'
+,p_prn_header_font_color=>'#000000'
+,p_prn_header_font_family=>'Helvetica'
+,p_prn_header_font_weight=>'bold'
+,p_prn_header_font_size=>'10'
+,p_prn_body_bg_color=>'#FFFFFF'
+,p_prn_body_font_color=>'#000000'
+,p_prn_body_font_family=>'Helvetica'
+,p_prn_body_font_weight=>'normal'
+,p_prn_body_font_size=>'10'
+,p_prn_border_width=>.5
+,p_prn_page_header_alignment=>'CENTER'
+,p_prn_page_footer_alignment=>'CENTER'
+,p_prn_border_color=>'#666666'
+,p_ai_enabled=>false
+,p_created_on=>wwv_flow_imp.dz('20260507154422Z')
+,p_updated_on=>wwv_flow_imp.dz('20260507154627Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'ADMIN'
+);
+wwv_flow_imp_page.create_worksheet(
+ p_id=>wwv_flow_imp.id(166581354190299518524)
+,p_max_row_count=>'1000000'
+,p_pagination_type=>'ROWS_X_TO_Y'
+,p_pagination_display_pos=>'BOTTOM_RIGHT'
+,p_report_list_mode=>'TABS'
+,p_lazy_loading=>false
+,p_show_detail_link=>'N'
+,p_show_notify=>'Y'
+,p_download_formats=>'CSV:HTML:XLSX:PDF'
+,p_enable_mail_download=>'Y'
+,p_internal_uid=>166581354190299518524
+,p_created_on=>wwv_flow_imp.dz('20260507154422Z')
+,p_updated_on=>wwv_flow_imp.dz('20260507154627Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'ADMIN'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166581354331834518526)
+,p_db_column_name=>'ACCOUNT_NUMBER'
+,p_display_order=>20
+,p_column_identifier=>'B'
+,p_column_label=>'Account Number'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260507154423Z')
+,p_updated_on=>wwv_flow_imp.dz('20260507154423Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166581354454526518527)
+,p_db_column_name=>'CUSTOMER_NAME'
+,p_display_order=>30
+,p_column_identifier=>'C'
+,p_column_label=>'Customer Name'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260507154423Z')
+,p_updated_on=>wwv_flow_imp.dz('20260507154423Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166581354967701518532)
+,p_db_column_name=>'END_DATE'
+,p_display_order=>80
+,p_column_identifier=>'H'
+,p_column_label=>'End Date'
+,p_column_type=>'DATE'
+,p_heading_alignment=>'LEFT'
+,p_tz_dependent=>'N'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260507154423Z')
+,p_updated_on=>wwv_flow_imp.dz('20260507154423Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166581354767939518530)
+,p_db_column_name=>'INTEREST_RATE'
+,p_display_order=>60
+,p_column_identifier=>'F'
+,p_column_label=>'Interest Rate'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260507154423Z')
+,p_updated_on=>wwv_flow_imp.dz('20260507154423Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166581354225478518525)
+,p_db_column_name=>'LOAN_ID'
+,p_display_order=>10
+,p_column_identifier=>'A'
+,p_column_label=>'Loan Id'
+,p_column_type=>'NUMBER'
+,p_heading_alignment=>'RIGHT'
+,p_column_alignment=>'RIGHT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260507154422Z')
+,p_updated_on=>wwv_flow_imp.dz('20260507154422Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166581354555217518528)
+,p_db_column_name=>'LOAN_TYPE'
+,p_display_order=>40
+,p_column_identifier=>'D'
+,p_column_label=>'Loan Type'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260507154423Z')
+,p_updated_on=>wwv_flow_imp.dz('20260507154423Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166581354658806518529)
+,p_db_column_name=>'PRINCIPAL_AMOUNT'
+,p_display_order=>50
+,p_column_identifier=>'E'
+,p_column_label=>'Principal Amount'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260507154423Z')
+,p_updated_on=>wwv_flow_imp.dz('20260507154423Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166581354885918518531)
+,p_db_column_name=>'START_DATE'
+,p_display_order=>70
+,p_column_identifier=>'G'
+,p_column_label=>'Start Date'
+,p_column_type=>'DATE'
+,p_heading_alignment=>'LEFT'
+,p_tz_dependent=>'N'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260507154423Z')
+,p_updated_on=>wwv_flow_imp.dz('20260507154423Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166581355054255518533)
+,p_db_column_name=>'STATUS'
+,p_display_order=>90
+,p_column_identifier=>'I'
+,p_column_label=>'Status'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260507154423Z')
+,p_updated_on=>wwv_flow_imp.dz('20260507154423Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_rpt(
+ p_id=>wwv_flow_imp.id(166857706589967433570)
+,p_application_user=>'APXWS_DEFAULT'
+,p_report_seq=>10
+,p_report_alias=>'1668577066'
+,p_status=>'PUBLIC'
+,p_is_default=>'Y'
+,p_report_columns=>'LOAN_ID:ACCOUNT_NUMBER:CUSTOMER_NAME:LOAN_TYPE:PRINCIPAL_AMOUNT:INTEREST_RATE:START_DATE:END_DATE:STATUS'
+,p_created_on=>wwv_flow_imp.dz('20260507154627Z')
+,p_updated_on=>wwv_flow_imp.dz('20260507154627Z')
+,p_created_by=>'ADMIN'
+,p_updated_by=>'ADMIN'
+);
+wwv_flow_imp_page.create_report_region(
+ p_id=>wwv_flow_imp.id(166581355452572518537)
+,p_name=>'Overdue Loans'
+,p_static_id=>'overdue-loans'
+,p_title=>'Overdue Loans'
+,p_template=>2674017834225413037
+,p_display_sequence=>30
+,p_region_template_options=>'#DEFAULT#'
+,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_new_grid_row=>false
+,p_grid_column_span=>3
+,p_source_type=>'NATIVE_SQL_REPORT'
+,p_query_type=>'SQL'
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT',
+'    COUNT(*) AS VALUE,',
+'    ''Overdue Loans'' AS LABEL',
+'FROM loans',
+'WHERE status = ''Overdue'''))
+,p_ajax_enabled=>'Y'
+,p_lazy_loading=>false
+,p_query_row_template=>2538654340625403440
+,p_query_num_rows=>15
+,p_query_options=>'DERIVED_REPORT_COLUMNS'
+,p_query_num_rows_type=>'NEXT_PREVIOUS_LINKS'
+,p_pagination_display_position=>'BOTTOM_RIGHT'
+,p_csv_output=>'N'
+,p_prn_output=>'N'
+,p_sort_null=>'L'
+,p_plug_query_strip_html=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260507154422Z')
+,p_updated_on=>wwv_flow_imp.dz('20260507154423Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(166581355643820518539)
+,p_query_column_id=>2
+,p_column_alias=>'LABEL'
+,p_column_display_sequence=>20
+,p_column_heading=>'Label'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260507154423Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(166581355527196518538)
+,p_query_column_id=>1
+,p_column_alias=>'VALUE'
+,p_column_display_sequence=>10
+,p_column_heading=>'Value'
+,p_column_alignment=>'RIGHT'
+,p_heading_alignment=>'RIGHT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260507154423Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_region(
+ p_id=>wwv_flow_imp.id(166581355736799518540)
+,p_name=>'Pending Loans'
+,p_static_id=>'pending-loans'
+,p_title=>'Pending Loans'
+,p_template=>2674017834225413037
+,p_display_sequence=>40
+,p_region_template_options=>'#DEFAULT#'
+,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_new_grid_row=>false
+,p_grid_column_span=>3
+,p_source_type=>'NATIVE_SQL_REPORT'
+,p_query_type=>'SQL'
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT',
+'    COUNT(*) AS VALUE,',
+'    ''Pending Loans'' AS LABEL',
+'FROM loans',
+'WHERE status = ''Pending'''))
+,p_ajax_enabled=>'Y'
+,p_lazy_loading=>false
+,p_query_row_template=>2538654340625403440
+,p_query_num_rows=>15
+,p_query_options=>'DERIVED_REPORT_COLUMNS'
+,p_query_num_rows_type=>'NEXT_PREVIOUS_LINKS'
+,p_pagination_display_position=>'BOTTOM_RIGHT'
+,p_csv_output=>'N'
+,p_prn_output=>'N'
+,p_sort_null=>'L'
+,p_plug_query_strip_html=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260507154422Z')
+,p_updated_on=>wwv_flow_imp.dz('20260507154423Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(166581355902140518542)
+,p_query_column_id=>2
+,p_column_alias=>'LABEL'
+,p_column_display_sequence=>20
+,p_column_heading=>'Label'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260507154423Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(166581355806562518541)
+,p_query_column_id=>1
+,p_column_alias=>'VALUE'
+,p_column_display_sequence=>10
+,p_column_heading=>'Value'
+,p_column_alignment=>'RIGHT'
+,p_heading_alignment=>'RIGHT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260507154423Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_region(
+ p_id=>wwv_flow_imp.id(166581356079932518543)
+,p_name=>'Total Loan Value'
+,p_static_id=>'total-loan-value'
+,p_title=>'Total Loan Value'
+,p_template=>2674017834225413037
+,p_display_sequence=>50
+,p_region_template_options=>'#DEFAULT#'
+,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_new_grid_row=>false
+,p_grid_column_span=>3
+,p_source_type=>'NATIVE_SQL_REPORT'
+,p_query_type=>'SQL'
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT',
+'    TO_CHAR(SUM(principal_amount), ''FM999,999,999,999.99'') AS VALUE,',
+'    ''Total Loan Value'' AS LABEL',
+'FROM loans',
+'WHERE status IN (''Active'', ''Approved'', ''Partially Paid'')'))
+,p_ajax_enabled=>'Y'
+,p_lazy_loading=>false
+,p_query_row_template=>2538654340625403440
+,p_query_num_rows=>15
+,p_query_options=>'DERIVED_REPORT_COLUMNS'
+,p_query_num_rows_type=>'NEXT_PREVIOUS_LINKS'
+,p_pagination_display_position=>'BOTTOM_RIGHT'
+,p_csv_output=>'N'
+,p_prn_output=>'N'
+,p_sort_null=>'L'
+,p_plug_query_strip_html=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260507154422Z')
+,p_updated_on=>wwv_flow_imp.dz('20260507154423Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(166581356295688518545)
+,p_query_column_id=>2
+,p_column_alias=>'LABEL'
+,p_column_display_sequence=>20
+,p_column_heading=>'Label'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260507154423Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(166581356160654518544)
+,p_query_column_id=>1
+,p_column_alias=>'VALUE'
+,p_column_display_sequence=>10
+,p_column_heading=>'Value'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260507154423Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+end;
+/
+prompt --application/pages/page_00010
+begin
+wwv_flow_imp_page.create_page(
+ p_id=>10
+,p_name=>'Employees'
+,p_alias=>'EMPLOYEES'
+,p_step_title=>'Employees'
+,p_autocomplete_on_off=>'OFF'
+,p_step_template=>4072355960268175073
+,p_page_template_options=>'#DEFAULT#'
+,p_required_role=>wwv_flow_imp.id(167322953407908128784)
+,p_protection_level=>'C'
+,p_page_component_map=>'18'
+,p_created_on=>wwv_flow_imp.dz('20260507155752Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20260510142031Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_last_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_region(
+ p_id=>wwv_flow_imp.id(166857120532217410734)
+,p_name=>'Average Salary'
+,p_static_id=>'average-salary'
+,p_title=>'Average Salary'
+,p_template=>2674017834225413037
+,p_display_sequence=>40
+,p_region_template_options=>'#DEFAULT#'
+,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_new_grid_row=>false
+,p_grid_column_span=>3
+,p_source_type=>'NATIVE_SQL_REPORT'
+,p_query_type=>'SQL'
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT',
+'    TO_CHAR(ROUND(AVG(salary), 2), ''FM999,999,999,999.99'') AS VALUE,',
+'    ''Average Salary'' AS LABEL',
+'FROM employees'))
+,p_ajax_enabled=>'Y'
+,p_lazy_loading=>false
+,p_query_row_template=>2538654340625403440
+,p_query_num_rows=>15
+,p_query_options=>'DERIVED_REPORT_COLUMNS'
+,p_query_num_rows_type=>'NEXT_PREVIOUS_LINKS'
+,p_pagination_display_position=>'BOTTOM_RIGHT'
+,p_csv_output=>'N'
+,p_prn_output=>'N'
+,p_sort_null=>'L'
+,p_plug_query_strip_html=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260508113118Z')
+,p_updated_on=>wwv_flow_imp.dz('20260508113119Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(166857120754240410736)
+,p_query_column_id=>2
+,p_column_alias=>'LABEL'
+,p_column_display_sequence=>20
+,p_column_heading=>'Label'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260508113119Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(166857120671188410735)
+,p_query_column_id=>1
+,p_column_alias=>'VALUE'
+,p_column_display_sequence=>10
+,p_column_heading=>'Value'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260508113118Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(166857119073404410719)
+,p_plug_name=>'Employee Directory'
+,p_static_id=>'employee-directory'
+,p_title=>'Employee Directory'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4072358936313175081
+,p_plug_display_sequence=>10
+,p_plug_item_display_point=>'ABOVE'
+,p_query_type=>'SQL'
+,p_plug_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT',
+'    e.employee_id,',
+'    e.first_name || '' '' || e.last_name AS full_name,',
+'    e.position,',
+'    TO_CHAR(e.salary, ''FM999,999,999,999.99'') AS salary,',
+'    b.branch_name,',
+'    b.city,',
+'    e.hire_date',
+'FROM employees e',
+'JOIN branches b ON e.branch_id = b.branch_id',
+'ORDER BY e.employee_id'))
+,p_plug_source_type=>'NATIVE_IR'
+,p_prn_content_disposition=>'ATTACHMENT'
+,p_prn_units=>'INCHES'
+,p_prn_paper_size=>'LETTER'
+,p_prn_width=>11
+,p_prn_height=>8.5
+,p_prn_orientation=>'HORIZONTAL'
+,p_prn_page_header=>'Employee Directory'
+,p_prn_page_header_font_color=>'#000000'
+,p_prn_page_header_font_family=>'Helvetica'
+,p_prn_page_header_font_weight=>'normal'
+,p_prn_page_header_font_size=>'12'
+,p_prn_page_footer_font_color=>'#000000'
+,p_prn_page_footer_font_family=>'Helvetica'
+,p_prn_page_footer_font_weight=>'normal'
+,p_prn_page_footer_font_size=>'12'
+,p_prn_header_bg_color=>'#EEEEEE'
+,p_prn_header_font_color=>'#000000'
+,p_prn_header_font_family=>'Helvetica'
+,p_prn_header_font_weight=>'bold'
+,p_prn_header_font_size=>'10'
+,p_prn_body_bg_color=>'#FFFFFF'
+,p_prn_body_font_color=>'#000000'
+,p_prn_body_font_family=>'Helvetica'
+,p_prn_body_font_weight=>'normal'
+,p_prn_body_font_size=>'10'
+,p_prn_border_width=>.5
+,p_prn_page_header_alignment=>'CENTER'
+,p_prn_page_footer_alignment=>'CENTER'
+,p_prn_border_color=>'#666666'
+,p_ai_enabled=>false
+,p_created_on=>wwv_flow_imp.dz('20260508110245Z')
+,p_updated_on=>wwv_flow_imp.dz('20260508113247Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'ADMIN'
+);
+wwv_flow_imp_page.create_worksheet(
+ p_id=>wwv_flow_imp.id(166857119126283410720)
+,p_max_row_count=>'1000000'
+,p_pagination_type=>'ROWS_X_TO_Y'
+,p_pagination_display_pos=>'BOTTOM_RIGHT'
+,p_report_list_mode=>'TABS'
+,p_lazy_loading=>false
+,p_show_detail_link=>'N'
+,p_show_notify=>'Y'
+,p_download_formats=>'CSV:HTML:XLSX:PDF'
+,p_enable_mail_download=>'Y'
+,p_internal_uid=>166857119126283410720
+,p_created_on=>wwv_flow_imp.dz('20260508110245Z')
+,p_updated_on=>wwv_flow_imp.dz('20260508113247Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'ADMIN'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166857119652087410725)
+,p_db_column_name=>'BRANCH_NAME'
+,p_display_order=>50
+,p_column_identifier=>'E'
+,p_column_label=>'Branch Name'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260508110245Z')
+,p_updated_on=>wwv_flow_imp.dz('20260508110245Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166857119732133410726)
+,p_db_column_name=>'CITY'
+,p_display_order=>60
+,p_column_identifier=>'F'
+,p_column_label=>'City'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260508110245Z')
+,p_updated_on=>wwv_flow_imp.dz('20260508110245Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166857119201253410721)
+,p_db_column_name=>'EMPLOYEE_ID'
+,p_display_order=>10
+,p_column_identifier=>'A'
+,p_column_label=>'Employee Id'
+,p_column_type=>'NUMBER'
+,p_heading_alignment=>'RIGHT'
+,p_column_alignment=>'RIGHT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260508110245Z')
+,p_updated_on=>wwv_flow_imp.dz('20260508110245Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166857119330243410722)
+,p_db_column_name=>'FULL_NAME'
+,p_display_order=>20
+,p_column_identifier=>'B'
+,p_column_label=>'Full Name'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260508110245Z')
+,p_updated_on=>wwv_flow_imp.dz('20260508110245Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166857119839782410727)
+,p_db_column_name=>'HIRE_DATE'
+,p_display_order=>70
+,p_column_identifier=>'G'
+,p_column_label=>'Hire Date'
+,p_column_type=>'DATE'
+,p_heading_alignment=>'LEFT'
+,p_tz_dependent=>'N'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260508110245Z')
+,p_updated_on=>wwv_flow_imp.dz('20260508110245Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166857119479808410723)
+,p_db_column_name=>'POSITION'
+,p_display_order=>30
+,p_column_identifier=>'C'
+,p_column_label=>'Position'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260508110245Z')
+,p_updated_on=>wwv_flow_imp.dz('20260508110245Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(166857119579807410724)
+,p_db_column_name=>'SALARY'
+,p_display_order=>40
+,p_column_identifier=>'D'
+,p_column_label=>'Salary'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260508110245Z')
+,p_updated_on=>wwv_flow_imp.dz('20260508110245Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_rpt(
+ p_id=>wwv_flow_imp.id(167078121720800551614)
+,p_application_user=>'APXWS_DEFAULT'
+,p_report_seq=>10
+,p_report_alias=>'1670781218'
+,p_status=>'PUBLIC'
+,p_is_default=>'Y'
+,p_report_columns=>'EMPLOYEE_ID:FULL_NAME:POSITION:SALARY:BRANCH_NAME:CITY:HIRE_DATE'
+,p_created_on=>wwv_flow_imp.dz('20260508113247Z')
+,p_updated_on=>wwv_flow_imp.dz('20260508113247Z')
+,p_created_by=>'ADMIN'
+,p_updated_by=>'ADMIN'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(166857121181231410740)
+,p_plug_name=>'Employees per Branch'
+,p_static_id=>'employees-per-branch'
+,p_title=>'Employees per Branch'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_escape_on_http_output=>'Y'
+,p_plug_template=>4072358936313175081
+,p_plug_display_sequence=>60
+,p_plug_grid_column_span=>6
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_plug_source_type=>'NATIVE_JET_CHART'
+,p_created_on=>wwv_flow_imp.dz('20260508113118Z')
+,p_updated_on=>wwv_flow_imp.dz('20260508113119Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_jet_chart(
+ p_id=>wwv_flow_imp.id(166857121228320410741)
+,p_region_id=>wwv_flow_imp.id(166857121181231410740)
+,p_chart_type=>'bar'
+,p_height=>'400'
+,p_animation_on_display=>'auto'
+,p_animation_on_data_change=>'auto'
+,p_orientation=>'vertical'
+,p_data_cursor=>'auto'
+,p_data_cursor_behavior=>'auto'
+,p_hover_behavior=>'dim'
+,p_stack=>'off'
+,p_connect_nulls=>'Y'
+,p_sorting=>'label-asc'
+,p_fill_multi_series_gaps=>true
+,p_zoom_and_scroll=>'off'
+,p_tooltip_rendered=>'Y'
+,p_show_series_name=>true
+,p_show_group_name=>true
+,p_show_value=>true
+,p_legend_rendered=>'off'
+,p_created_on=>wwv_flow_imp.dz('20260508113119Z')
+,p_updated_on=>wwv_flow_imp.dz('20260508113119Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_jet_chart_series(
+ p_id=>wwv_flow_imp.id(166857121340905410742)
+,p_chart_id=>wwv_flow_imp.id(166857121228320410741)
+,p_static_id=>'new'
+,p_seq=>10
+,p_name=>'New'
+,p_data_source_type=>'SQL'
+,p_data_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT',
+'    b.branch_name AS label,',
+'    COUNT(e.employee_id) AS value',
+'FROM branches b',
+'LEFT JOIN employees e ON b.branch_id = e.branch_id',
+'GROUP BY b.branch_name',
+'ORDER BY COUNT(e.employee_id) DESC'))
+,p_items_value_column_name=>'VALUE'
+,p_items_label_column_name=>'LABEL'
+,p_assigned_to_y2=>'off'
+,p_items_label_rendered=>true
+,p_items_label_position=>'auto'
+,p_created_on=>wwv_flow_imp.dz('20260508113119Z')
+,p_updated_on=>wwv_flow_imp.dz('20260508113119Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_jet_chart_axis(
+ p_id=>wwv_flow_imp.id(166857121431321410743)
+,p_chart_id=>wwv_flow_imp.id(166857121228320410741)
+,p_static_id=>'x'
+,p_axis=>'x'
+,p_is_rendered=>'on'
+,p_format_scaling=>'auto'
+,p_scaling=>'linear'
+,p_baseline_scaling=>'zero'
+,p_major_tick_rendered=>'on'
+,p_minor_tick_rendered=>'off'
+,p_tick_label_rendered=>'on'
+,p_tick_label_rotation=>'auto'
+,p_tick_label_position=>'outside'
+,p_created_on=>wwv_flow_imp.dz('20260508113119Z')
+,p_updated_on=>wwv_flow_imp.dz('20260508113119Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_jet_chart_axis(
+ p_id=>wwv_flow_imp.id(166857121517748410744)
+,p_chart_id=>wwv_flow_imp.id(166857121228320410741)
+,p_static_id=>'y'
+,p_axis=>'y'
+,p_is_rendered=>'on'
+,p_format_type=>'decimal'
+,p_decimal_places=>0
+,p_format_scaling=>'none'
+,p_scaling=>'linear'
+,p_baseline_scaling=>'zero'
+,p_position=>'auto'
+,p_major_tick_rendered=>'on'
+,p_minor_tick_rendered=>'off'
+,p_tick_label_rendered=>'on'
+,p_created_on=>wwv_flow_imp.dz('20260508113119Z')
+,p_updated_on=>wwv_flow_imp.dz('20260508113119Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_region(
+ p_id=>wwv_flow_imp.id(166857120886316410737)
+,p_name=>'Highest Salary'
+,p_static_id=>'highest-salary'
+,p_title=>'Highest Salary'
+,p_template=>2674017834225413037
+,p_display_sequence=>50
+,p_region_template_options=>'#DEFAULT#'
+,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_new_grid_row=>false
+,p_grid_column_span=>3
+,p_source_type=>'NATIVE_SQL_REPORT'
+,p_query_type=>'SQL'
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT',
+'    TO_CHAR(MAX(salary), ''FM999,999,999,999.99'') AS VALUE,',
+'    ''Highest Salary'' AS LABEL',
+'FROM employees'))
+,p_ajax_enabled=>'Y'
+,p_lazy_loading=>false
+,p_query_row_template=>2538654340625403440
+,p_query_num_rows=>15
+,p_query_options=>'DERIVED_REPORT_COLUMNS'
+,p_query_num_rows_type=>'NEXT_PREVIOUS_LINKS'
+,p_pagination_display_position=>'BOTTOM_RIGHT'
+,p_csv_output=>'N'
+,p_prn_output=>'N'
+,p_sort_null=>'L'
+,p_plug_query_strip_html=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260508113118Z')
+,p_updated_on=>wwv_flow_imp.dz('20260508113119Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(166857121023880410739)
+,p_query_column_id=>2
+,p_column_alias=>'LABEL'
+,p_column_display_sequence=>20
+,p_column_heading=>'Label'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260508113119Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(166857120907001410738)
+,p_query_column_id=>1
+,p_column_alias=>'VALUE'
+,p_column_display_sequence=>10
+,p_column_heading=>'Value'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260508113119Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(166857121648851410745)
+,p_plug_name=>'Salary Distribution by Position'
+,p_static_id=>'salary-distribution-by-position'
+,p_title=>'Salary Distribution by Position'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_escape_on_http_output=>'Y'
+,p_plug_template=>4072358936313175081
+,p_plug_display_sequence=>70
+,p_plug_new_grid_row=>false
+,p_plug_grid_column_span=>6
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_plug_source_type=>'NATIVE_JET_CHART'
+,p_created_on=>wwv_flow_imp.dz('20260508113118Z')
+,p_updated_on=>wwv_flow_imp.dz('20260508113119Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_jet_chart(
+ p_id=>wwv_flow_imp.id(166857121764705410746)
+,p_region_id=>wwv_flow_imp.id(166857121648851410745)
+,p_chart_type=>'bar'
+,p_height=>'400'
+,p_animation_on_display=>'auto'
+,p_animation_on_data_change=>'auto'
+,p_orientation=>'horizontal'
+,p_data_cursor=>'auto'
+,p_data_cursor_behavior=>'auto'
+,p_hover_behavior=>'dim'
+,p_stack=>'off'
+,p_connect_nulls=>'Y'
+,p_sorting=>'label-asc'
+,p_fill_multi_series_gaps=>true
+,p_zoom_and_scroll=>'off'
+,p_tooltip_rendered=>'Y'
+,p_show_series_name=>true
+,p_show_group_name=>true
+,p_show_value=>true
+,p_legend_rendered=>'off'
+,p_created_on=>wwv_flow_imp.dz('20260508113119Z')
+,p_updated_on=>wwv_flow_imp.dz('20260508113119Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_jet_chart_series(
+ p_id=>wwv_flow_imp.id(166857121844016410747)
+,p_chart_id=>wwv_flow_imp.id(166857121764705410746)
+,p_static_id=>'new'
+,p_seq=>10
+,p_name=>'New'
+,p_data_source_type=>'SQL'
+,p_data_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT',
+'    position AS label,',
+'    ROUND(AVG(salary), 2) AS value',
+'FROM employees',
+'GROUP BY position',
+'ORDER BY AVG(salary) DESC'))
+,p_items_value_column_name=>'VALUE'
+,p_items_label_column_name=>'LABEL'
+,p_assigned_to_y2=>'off'
+,p_items_label_rendered=>false
+,p_created_on=>wwv_flow_imp.dz('20260508113119Z')
+,p_updated_on=>wwv_flow_imp.dz('20260508113119Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_jet_chart_axis(
+ p_id=>wwv_flow_imp.id(166857121922285410748)
+,p_chart_id=>wwv_flow_imp.id(166857121764705410746)
+,p_static_id=>'x'
+,p_axis=>'x'
+,p_is_rendered=>'on'
+,p_format_scaling=>'auto'
+,p_scaling=>'linear'
+,p_baseline_scaling=>'zero'
+,p_major_tick_rendered=>'on'
+,p_minor_tick_rendered=>'off'
+,p_tick_label_rendered=>'on'
+,p_tick_label_rotation=>'auto'
+,p_tick_label_position=>'outside'
+,p_created_on=>wwv_flow_imp.dz('20260508113119Z')
+,p_updated_on=>wwv_flow_imp.dz('20260508113119Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_jet_chart_axis(
+ p_id=>wwv_flow_imp.id(166857122061511410749)
+,p_chart_id=>wwv_flow_imp.id(166857121764705410746)
+,p_static_id=>'y'
+,p_axis=>'y'
+,p_is_rendered=>'on'
+,p_format_type=>'decimal'
+,p_decimal_places=>0
+,p_format_scaling=>'none'
+,p_scaling=>'linear'
+,p_baseline_scaling=>'zero'
+,p_position=>'auto'
+,p_major_tick_rendered=>'on'
+,p_minor_tick_rendered=>'off'
+,p_tick_label_rendered=>'on'
+,p_created_on=>wwv_flow_imp.dz('20260508113119Z')
+,p_updated_on=>wwv_flow_imp.dz('20260508113119Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_region(
+ p_id=>wwv_flow_imp.id(166857120258475410731)
+,p_name=>'Total Branches'
+,p_static_id=>'total-branches'
+,p_title=>'Total Branches'
+,p_template=>2674017834225413037
+,p_display_sequence=>30
+,p_region_template_options=>'#DEFAULT#'
+,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_new_grid_row=>false
+,p_grid_column_span=>3
+,p_source_type=>'NATIVE_SQL_REPORT'
+,p_query_type=>'SQL'
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT',
+'    COUNT(*) AS VALUE,',
+'    ''Total Branches'' AS LABEL',
+'FROM branches'))
+,p_ajax_enabled=>'Y'
+,p_lazy_loading=>false
+,p_query_row_template=>2538654340625403440
+,p_query_num_rows=>15
+,p_query_options=>'DERIVED_REPORT_COLUMNS'
+,p_query_num_rows_type=>'NEXT_PREVIOUS_LINKS'
+,p_pagination_display_position=>'BOTTOM_RIGHT'
+,p_csv_output=>'N'
+,p_prn_output=>'N'
+,p_sort_null=>'L'
+,p_plug_query_strip_html=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260508113118Z')
+,p_updated_on=>wwv_flow_imp.dz('20260508113118Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(166857120445702410733)
+,p_query_column_id=>2
+,p_column_alias=>'LABEL'
+,p_column_display_sequence=>20
+,p_column_heading=>'Label'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260508113118Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(166857120384514410732)
+,p_query_column_id=>1
+,p_column_alias=>'VALUE'
+,p_column_display_sequence=>10
+,p_column_heading=>'Value'
+,p_column_alignment=>'RIGHT'
+,p_heading_alignment=>'RIGHT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260508113118Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_region(
+ p_id=>wwv_flow_imp.id(166857119902936410728)
+,p_name=>'Total Employees'
+,p_static_id=>'total-employees'
+,p_title=>'Total Employees'
+,p_template=>2674017834225413037
+,p_display_sequence=>20
+,p_region_template_options=>'#DEFAULT#'
+,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_grid_column_span=>3
+,p_source_type=>'NATIVE_SQL_REPORT'
+,p_query_type=>'SQL'
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT',
+'    COUNT(*) AS VALUE,',
+'    ''Total Employees'' AS LABEL',
+'FROM employees'))
+,p_ajax_enabled=>'Y'
+,p_lazy_loading=>false
+,p_query_row_template=>2538654340625403440
+,p_query_num_rows=>15
+,p_query_options=>'DERIVED_REPORT_COLUMNS'
+,p_query_num_rows_type=>'NEXT_PREVIOUS_LINKS'
+,p_pagination_display_position=>'BOTTOM_RIGHT'
+,p_csv_output=>'N'
+,p_prn_output=>'N'
+,p_sort_null=>'L'
+,p_plug_query_strip_html=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260508110245Z')
+,p_updated_on=>wwv_flow_imp.dz('20260508110245Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(166857120114489410730)
+,p_query_column_id=>2
+,p_column_alias=>'LABEL'
+,p_column_display_sequence=>20
+,p_column_heading=>'Label'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260508110245Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(166857120034492410729)
+,p_query_column_id=>1
+,p_column_alias=>'VALUE'
+,p_column_display_sequence=>10
+,p_column_heading=>'Value'
+,p_column_alignment=>'RIGHT'
+,p_heading_alignment=>'RIGHT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260508110245Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+end;
+/
+prompt --application/pages/page_00011
+begin
+wwv_flow_imp_page.create_page(
+ p_id=>11
+,p_name=>'Reports'
+,p_alias=>'REPORTS'
+,p_step_title=>'Reports'
+,p_autocomplete_on_off=>'OFF'
+,p_step_template=>4072355960268175073
+,p_page_template_options=>'#DEFAULT#'
+,p_required_role=>wwv_flow_imp.id(167322953407908128784)
+,p_protection_level=>'C'
+,p_page_component_map=>'03'
+,p_created_on=>wwv_flow_imp.dz('20260508113418Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20260510142055Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_last_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(167078766792227566834)
+,p_plug_name=>'Account Type Distribution'
+,p_static_id=>'account-type-distribution'
+,p_title=>'Account Type Distribution'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_escape_on_http_output=>'Y'
+,p_plug_template=>4072358936313175081
+,p_plug_display_sequence=>70
+,p_plug_grid_column_span=>6
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_plug_source_type=>'NATIVE_JET_CHART'
+,p_created_on=>wwv_flow_imp.dz('20260508114501Z')
+,p_updated_on=>wwv_flow_imp.dz('20260508114502Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_jet_chart(
+ p_id=>wwv_flow_imp.id(167078766865195566835)
+,p_region_id=>wwv_flow_imp.id(167078766792227566834)
+,p_chart_type=>'pie'
+,p_height=>'400'
+,p_animation_on_display=>'auto'
+,p_animation_on_data_change=>'auto'
+,p_data_cursor=>'auto'
+,p_data_cursor_behavior=>'auto'
+,p_hide_and_show_behavior=>'withRescale'
+,p_hover_behavior=>'dim'
+,p_value_format_type=>'decimal'
+,p_value_decimal_places=>0
+,p_value_format_scaling=>'none'
+,p_tooltip_rendered=>'Y'
+,p_show_series_name=>true
+,p_show_value=>true
+,p_legend_rendered=>'on'
+,p_legend_position=>'auto'
+,p_pie_other_threshold=>0
+,p_pie_selection_effect=>'highlight'
+,p_created_on=>wwv_flow_imp.dz('20260508114502Z')
+,p_updated_on=>wwv_flow_imp.dz('20260508114502Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_jet_chart_series(
+ p_id=>wwv_flow_imp.id(167078766991590566836)
+,p_chart_id=>wwv_flow_imp.id(167078766865195566835)
+,p_static_id=>'new'
+,p_seq=>10
+,p_name=>'New'
+,p_data_source_type=>'SQL'
+,p_data_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT',
+'    account_type AS label,',
+'    COUNT(*) AS value',
+'FROM accounts',
+'GROUP BY account_type',
+'ORDER BY COUNT(*) DESC'))
+,p_items_value_column_name=>'VALUE'
+,p_items_label_column_name=>'LABEL'
+,p_items_label_rendered=>true
+,p_items_label_position=>'auto'
+,p_items_label_display_as=>'LABEL'
+,p_created_on=>wwv_flow_imp.dz('20260508114502Z')
+,p_updated_on=>wwv_flow_imp.dz('20260508114502Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_region(
+ p_id=>wwv_flow_imp.id(167078765446728566821)
+,p_name=>'Branch Performance'
+,p_static_id=>'branch-performance'
+,p_title=>'Branch Performance'
+,p_template=>4072358936313175081
+,p_display_sequence=>50
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_grid_column_span=>6
+,p_source_type=>'NATIVE_SQL_REPORT'
+,p_query_type=>'SQL'
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT',
+'    b.branch_name,',
+'    b.city,',
+'    COUNT(DISTINCT e.employee_id) AS total_employees,',
+'    COUNT(DISTINCT d.deposit_id) AS total_deposits,',
+'    TO_CHAR(SUM(d.amount), ''FM999,999,999,999.99'') AS total_deposit_amount',
+'FROM branches b',
+'LEFT JOIN employees e ON b.branch_id = e.branch_id',
+'LEFT JOIN deposits d ON e.employee_id = d.processed_by',
+'GROUP BY b.branch_name, b.city',
+'ORDER BY SUM(d.amount) DESC NULLS LAST'))
+,p_ajax_enabled=>'Y'
+,p_lazy_loading=>false
+,p_query_row_template=>2538654340625403440
+,p_query_num_rows=>15
+,p_query_options=>'DERIVED_REPORT_COLUMNS'
+,p_query_num_rows_type=>'NEXT_PREVIOUS_LINKS'
+,p_pagination_display_position=>'BOTTOM_RIGHT'
+,p_csv_output=>'N'
+,p_prn_output=>'N'
+,p_sort_null=>'L'
+,p_plug_query_strip_html=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260508114501Z')
+,p_updated_on=>wwv_flow_imp.dz('20260508114502Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(167078765585205566822)
+,p_query_column_id=>1
+,p_column_alias=>'BRANCH_NAME'
+,p_column_display_sequence=>10
+,p_column_heading=>'Branch Name'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260508114502Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(167078765656856566823)
+,p_query_column_id=>2
+,p_column_alias=>'CITY'
+,p_column_display_sequence=>20
+,p_column_heading=>'City'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260508114502Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(167078765871783566825)
+,p_query_column_id=>4
+,p_column_alias=>'TOTAL_DEPOSITS'
+,p_column_display_sequence=>40
+,p_column_heading=>'Total Deposits'
+,p_column_alignment=>'RIGHT'
+,p_heading_alignment=>'RIGHT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260508114502Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(167078765940128566826)
+,p_query_column_id=>5
+,p_column_alias=>'TOTAL_DEPOSIT_AMOUNT'
+,p_column_display_sequence=>50
+,p_column_heading=>'Total Deposit Amount'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260508114502Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(167078765788480566824)
+,p_query_column_id=>3
+,p_column_alias=>'TOTAL_EMPLOYEES'
+,p_column_display_sequence=>30
+,p_column_heading=>'Total Employees'
+,p_column_alignment=>'RIGHT'
+,p_heading_alignment=>'RIGHT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260508114502Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(167078767206730566839)
+,p_plug_name=>'Currency Distribution'
+,p_static_id=>'currency-distribution'
+,p_title=>'Currency Distribution'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_escape_on_http_output=>'Y'
+,p_plug_template=>4072358936313175081
+,p_plug_display_sequence=>80
+,p_plug_new_grid_row=>false
+,p_plug_grid_column_span=>6
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_plug_source_type=>'NATIVE_JET_CHART'
+,p_created_on=>wwv_flow_imp.dz('20260508114501Z')
+,p_updated_on=>wwv_flow_imp.dz('20260508114502Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_jet_chart(
+ p_id=>wwv_flow_imp.id(167078767380218566840)
+,p_region_id=>wwv_flow_imp.id(167078767206730566839)
+,p_chart_type=>'donut'
+,p_height=>'400'
+,p_animation_on_display=>'auto'
+,p_animation_on_data_change=>'auto'
+,p_data_cursor=>'auto'
+,p_data_cursor_behavior=>'auto'
+,p_hover_behavior=>'dim'
+,p_value_format_type=>'decimal'
+,p_value_decimal_places=>0
+,p_value_format_scaling=>'none'
+,p_tooltip_rendered=>'Y'
+,p_show_series_name=>true
+,p_show_value=>true
+,p_legend_rendered=>'off'
+,p_pie_other_threshold=>0
+,p_pie_selection_effect=>'highlight'
+,p_created_on=>wwv_flow_imp.dz('20260508114502Z')
+,p_updated_on=>wwv_flow_imp.dz('20260508114502Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_jet_chart_series(
+ p_id=>wwv_flow_imp.id(167078767420432566841)
+,p_chart_id=>wwv_flow_imp.id(167078767380218566840)
+,p_static_id=>'new'
+,p_seq=>10
+,p_name=>'New'
+,p_data_source_type=>'SQL'
+,p_data_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT',
+'    currency AS label,',
+'    COUNT(*) AS value',
+'FROM accounts',
+'GROUP BY currency',
+'ORDER BY COUNT(*) DESC'))
+,p_items_value_column_name=>'VALUE'
+,p_items_label_column_name=>'LABEL'
+,p_items_label_rendered=>true
+,p_items_label_position=>'outsideSlice'
+,p_items_label_display_as=>'LABEL'
+,p_created_on=>wwv_flow_imp.dz('20260508114502Z')
+,p_updated_on=>wwv_flow_imp.dz('20260508114502Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(167078764911954566816)
+,p_plug_name=>'Deposits by Method'
+,p_static_id=>'deposits-by-method'
+,p_title=>'Deposits by Method'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_escape_on_http_output=>'Y'
+,p_plug_template=>4072358936313175081
+,p_plug_display_sequence=>40
+,p_plug_new_grid_row=>false
+,p_plug_grid_column_span=>4
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_plug_source_type=>'NATIVE_JET_CHART'
+,p_created_on=>wwv_flow_imp.dz('20260508114501Z')
+,p_updated_on=>wwv_flow_imp.dz('20260508114502Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_jet_chart(
+ p_id=>wwv_flow_imp.id(167078765016791566817)
+,p_region_id=>wwv_flow_imp.id(167078764911954566816)
+,p_chart_type=>'donut'
+,p_height=>'400'
+,p_animation_on_display=>'auto'
+,p_animation_on_data_change=>'auto'
+,p_data_cursor=>'auto'
+,p_data_cursor_behavior=>'auto'
+,p_hover_behavior=>'dim'
+,p_value_format_type=>'decimal'
+,p_value_decimal_places=>0
+,p_value_format_scaling=>'none'
+,p_tooltip_rendered=>'Y'
+,p_show_series_name=>true
+,p_show_value=>true
+,p_legend_rendered=>'off'
+,p_pie_other_threshold=>0
+,p_pie_selection_effect=>'highlight'
+,p_created_on=>wwv_flow_imp.dz('20260508114502Z')
+,p_updated_on=>wwv_flow_imp.dz('20260508114502Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_jet_chart_series(
+ p_id=>wwv_flow_imp.id(167078765103800566818)
+,p_chart_id=>wwv_flow_imp.id(167078765016791566817)
+,p_static_id=>'new'
+,p_seq=>10
+,p_name=>'New'
+,p_data_source_type=>'SQL'
+,p_data_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT',
+'    deposit_method AS label,',
+'    COUNT(*) AS value',
+'FROM deposits',
+'GROUP BY deposit_method',
+'ORDER BY COUNT(*) DESC'))
+,p_items_value_column_name=>'VALUE'
+,p_items_label_column_name=>'LABEL'
+,p_items_short_desc_column_name=>'VALUE'
+,p_items_label_rendered=>true
+,p_items_label_position=>'outsideSlice'
+,p_items_label_display_as=>'LABEL'
+,p_created_on=>wwv_flow_imp.dz('20260508114502Z')
+,p_updated_on=>wwv_flow_imp.dz('20260508114502Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_region(
+ p_id=>wwv_flow_imp.id(167078766055780566827)
+,p_name=>'Loan Portfolio Summary'
+,p_static_id=>'loan-portfolio-summary'
+,p_title=>'Loan Portfolio Summary'
+,p_template=>4072358936313175081
+,p_display_sequence=>60
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_new_grid_row=>false
+,p_grid_column_span=>6
+,p_source_type=>'NATIVE_SQL_REPORT'
+,p_query_type=>'SQL'
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT',
+'    loan_type,',
+'    COUNT(*) AS total_loans,',
+'    TO_CHAR(SUM(principal_amount), ''FM999,999,999,999.99'') AS total_principal,',
+'    TO_CHAR(AVG(interest_rate), ''FM990.99'') || ''%'' AS avg_interest_rate,',
+'    COUNT(CASE WHEN status = ''Active'' THEN 1 END) AS active,',
+'    COUNT(CASE WHEN status = ''Overdue'' THEN 1 END) AS overdue',
+'FROM loans',
+'GROUP BY loan_type',
+'ORDER BY SUM(principal_amount) DESC'))
+,p_ajax_enabled=>'Y'
+,p_lazy_loading=>false
+,p_query_row_template=>2538654340625403440
+,p_query_num_rows=>15
+,p_query_options=>'DERIVED_REPORT_COLUMNS'
+,p_query_num_rows_type=>'NEXT_PREVIOUS_LINKS'
+,p_pagination_display_position=>'BOTTOM_RIGHT'
+,p_csv_output=>'N'
+,p_prn_output=>'N'
+,p_sort_null=>'L'
+,p_plug_query_strip_html=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260508114501Z')
+,p_updated_on=>wwv_flow_imp.dz('20260508114502Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(167078766563238566832)
+,p_query_column_id=>5
+,p_column_alias=>'ACTIVE'
+,p_column_display_sequence=>50
+,p_column_heading=>'Active'
+,p_column_alignment=>'RIGHT'
+,p_heading_alignment=>'RIGHT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260508114502Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(167078766417451566831)
+,p_query_column_id=>4
+,p_column_alias=>'AVG_INTEREST_RATE'
+,p_column_display_sequence=>40
+,p_column_heading=>'Avg Interest Rate'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260508114502Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(167078766104395566828)
+,p_query_column_id=>1
+,p_column_alias=>'LOAN_TYPE'
+,p_column_display_sequence=>10
+,p_column_heading=>'Loan Type'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260508114502Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(167078766699340566833)
+,p_query_column_id=>6
+,p_column_alias=>'OVERDUE'
+,p_column_display_sequence=>60
+,p_column_heading=>'Overdue'
+,p_column_alignment=>'RIGHT'
+,p_heading_alignment=>'RIGHT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260508114502Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(167078766247549566829)
+,p_query_column_id=>2
+,p_column_alias=>'TOTAL_LOANS'
+,p_column_display_sequence=>20
+,p_column_heading=>'Total Loans'
+,p_column_alignment=>'RIGHT'
+,p_heading_alignment=>'RIGHT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260508114502Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(167078766334547566830)
+,p_query_column_id=>3
+,p_column_alias=>'TOTAL_PRINCIPAL'
+,p_column_display_sequence=>30
+,p_column_heading=>'Total Principal'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260508114502Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_region(
+ p_id=>wwv_flow_imp.id(166857122121578410750)
+,p_name=>'Top 10 Customers by Balance'
+,p_static_id=>'top-10-customers-by-balance'
+,p_title=>'Top 10 Customers by Balance'
+,p_template=>4072358936313175081
+,p_display_sequence=>10
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_grid_column_span=>6
+,p_source_type=>'NATIVE_SQL_REPORT'
+,p_query_type=>'SQL'
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT',
+'    c.customer_id,',
+'    c.first_name || '' '' || c.last_name AS customer_name,',
+'    COUNT(a.account_id) AS total_accounts,',
+'    TO_CHAR(SUM(a.balance), ''FM999,999,999,999.99'') AS total_balance',
+'FROM customers c',
+'JOIN accounts a ON c.customer_id = a.customer_id',
+'GROUP BY c.customer_id, c.first_name, c.last_name',
+'ORDER BY SUM(a.balance) DESC',
+'FETCH FIRST 10 ROWS ONLY'))
+,p_ajax_enabled=>'Y'
+,p_lazy_loading=>false
+,p_query_row_template=>2538654340625403440
+,p_query_num_rows=>15
+,p_query_options=>'DERIVED_REPORT_COLUMNS'
+,p_query_num_rows_type=>'NEXT_PREVIOUS_LINKS'
+,p_pagination_display_position=>'BOTTOM_RIGHT'
+,p_csv_output=>'N'
+,p_prn_output=>'N'
+,p_sort_null=>'L'
+,p_plug_query_strip_html=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260508114501Z')
+,p_updated_on=>wwv_flow_imp.dz('20260508114502Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(167078763497183566801)
+,p_query_column_id=>1
+,p_column_alias=>'CUSTOMER_ID'
+,p_column_display_sequence=>10
+,p_column_heading=>'Customer Id'
+,p_column_alignment=>'RIGHT'
+,p_heading_alignment=>'RIGHT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260508114502Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(167078763522058566802)
+,p_query_column_id=>2
+,p_column_alias=>'CUSTOMER_NAME'
+,p_column_display_sequence=>20
+,p_column_heading=>'Customer Name'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260508114502Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(167078763639294566803)
+,p_query_column_id=>3
+,p_column_alias=>'TOTAL_ACCOUNTS'
+,p_column_display_sequence=>30
+,p_column_heading=>'Total Accounts'
+,p_column_alignment=>'RIGHT'
+,p_heading_alignment=>'RIGHT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260508114502Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(167078763709556566804)
+,p_query_column_id=>4
+,p_column_alias=>'TOTAL_BALANCE'
+,p_column_display_sequence=>40
+,p_column_heading=>'Total Balance'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260508114502Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_region(
+ p_id=>wwv_flow_imp.id(167078763837534566805)
+,p_name=>'Top 10 Most Active Accounts'
+,p_static_id=>'top-10-most-active-accounts'
+,p_title=>'Top 10 Most Active Accounts'
+,p_template=>4072358936313175081
+,p_display_sequence=>20
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_new_grid_row=>false
+,p_grid_column_span=>6
+,p_source_type=>'NATIVE_SQL_REPORT'
+,p_query_type=>'SQL'
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT',
+'    a.account_number,',
+'    c.first_name || '' '' || c.last_name AS customer_name,',
+'    a.account_type,',
+'    COUNT(t.transaction_id) AS total_transactions,',
+'    TO_CHAR(SUM(t.amount), ''FM999,999,999,999.99'') AS total_amount',
+'FROM accounts a',
+'JOIN customers c ON a.customer_id = c.customer_id',
+'JOIN transactions t ON a.account_id = t.account_id',
+'GROUP BY a.account_number, c.first_name, c.last_name, a.account_type',
+'ORDER BY COUNT(t.transaction_id) DESC',
+'FETCH FIRST 10 ROWS ONLY'))
+,p_ajax_enabled=>'Y'
+,p_lazy_loading=>false
+,p_query_row_template=>2538654340625403440
+,p_query_num_rows=>15
+,p_query_options=>'DERIVED_REPORT_COLUMNS'
+,p_query_num_rows_type=>'NEXT_PREVIOUS_LINKS'
+,p_pagination_display_position=>'BOTTOM_RIGHT'
+,p_csv_output=>'N'
+,p_prn_output=>'N'
+,p_sort_null=>'L'
+,p_plug_query_strip_html=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260508114501Z')
+,p_updated_on=>wwv_flow_imp.dz('20260508114502Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(167078763945419566806)
+,p_query_column_id=>1
+,p_column_alias=>'ACCOUNT_NUMBER'
+,p_column_display_sequence=>10
+,p_column_heading=>'Account Number'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260508114502Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(167078764103076566808)
+,p_query_column_id=>3
+,p_column_alias=>'ACCOUNT_TYPE'
+,p_column_display_sequence=>30
+,p_column_heading=>'Account Type'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260508114502Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(167078764065776566807)
+,p_query_column_id=>2
+,p_column_alias=>'CUSTOMER_NAME'
+,p_column_display_sequence=>20
+,p_column_heading=>'Customer Name'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260508114502Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(167078764300271566810)
+,p_query_column_id=>5
+,p_column_alias=>'TOTAL_AMOUNT'
+,p_column_display_sequence=>50
+,p_column_heading=>'Total Amount'
+,p_heading_alignment=>'LEFT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260508114502Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(167078764227419566809)
+,p_query_column_id=>4
+,p_column_alias=>'TOTAL_TRANSACTIONS'
+,p_column_display_sequence=>40
+,p_column_heading=>'Total Transactions'
+,p_column_alignment=>'RIGHT'
+,p_heading_alignment=>'RIGHT'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260508114502Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(167078764407861566811)
+,p_plug_name=>'Transaction Volume by Month'
+,p_static_id=>'transaction-volume-by-month'
+,p_title=>'Transaction Volume by Month'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_escape_on_http_output=>'Y'
+,p_plug_template=>4072358936313175081
+,p_plug_display_sequence=>30
+,p_plug_grid_column_span=>8
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_plug_source_type=>'NATIVE_JET_CHART'
+,p_created_on=>wwv_flow_imp.dz('20260508114501Z')
+,p_updated_on=>wwv_flow_imp.dz('20260508114502Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_jet_chart(
+ p_id=>wwv_flow_imp.id(167078764542181566812)
+,p_region_id=>wwv_flow_imp.id(167078764407861566811)
+,p_chart_type=>'line'
+,p_height=>'400'
+,p_animation_on_display=>'auto'
+,p_animation_on_data_change=>'auto'
+,p_orientation=>'vertical'
+,p_data_cursor=>'auto'
+,p_data_cursor_behavior=>'auto'
+,p_hover_behavior=>'dim'
+,p_stack=>'off'
+,p_connect_nulls=>'Y'
+,p_sorting=>'label-asc'
+,p_fill_multi_series_gaps=>true
+,p_zoom_and_scroll=>'off'
+,p_tooltip_rendered=>'Y'
+,p_show_series_name=>true
+,p_show_group_name=>true
+,p_show_value=>true
+,p_legend_rendered=>'off'
+,p_created_on=>wwv_flow_imp.dz('20260508114502Z')
+,p_updated_on=>wwv_flow_imp.dz('20260508114502Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_jet_chart_series(
+ p_id=>wwv_flow_imp.id(167078764696862566813)
+,p_chart_id=>wwv_flow_imp.id(167078764542181566812)
+,p_static_id=>'new'
+,p_seq=>10
+,p_name=>'New'
+,p_data_source_type=>'SQL'
+,p_data_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT',
+'    TO_CHAR(transaction_date, ''MON-YYYY'') AS label,',
+'    COUNT(*) AS value',
+'FROM transactions',
+'GROUP BY TO_CHAR(transaction_date, ''MON-YYYY''),',
+'         TRUNC(transaction_date, ''MM'')',
+'ORDER BY TRUNC(transaction_date, ''MM'')'))
+,p_items_value_column_name=>'VALUE'
+,p_items_label_column_name=>'LABEL'
+,p_line_style=>'solid'
+,p_line_type=>'auto'
+,p_marker_rendered=>'auto'
+,p_marker_shape=>'auto'
+,p_assigned_to_y2=>'off'
+,p_items_label_rendered=>false
+,p_created_on=>wwv_flow_imp.dz('20260508114502Z')
+,p_updated_on=>wwv_flow_imp.dz('20260508114502Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_jet_chart_axis(
+ p_id=>wwv_flow_imp.id(167078764762577566814)
+,p_chart_id=>wwv_flow_imp.id(167078764542181566812)
+,p_static_id=>'x'
+,p_axis=>'x'
+,p_is_rendered=>'on'
+,p_format_scaling=>'auto'
+,p_scaling=>'linear'
+,p_baseline_scaling=>'zero'
+,p_major_tick_rendered=>'on'
+,p_minor_tick_rendered=>'off'
+,p_tick_label_rendered=>'on'
+,p_tick_label_rotation=>'auto'
+,p_tick_label_position=>'outside'
+,p_created_on=>wwv_flow_imp.dz('20260508114502Z')
+,p_updated_on=>wwv_flow_imp.dz('20260508114502Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_jet_chart_axis(
+ p_id=>wwv_flow_imp.id(167078764842719566815)
+,p_chart_id=>wwv_flow_imp.id(167078764542181566812)
+,p_static_id=>'y'
+,p_axis=>'y'
+,p_is_rendered=>'on'
+,p_format_type=>'decimal'
+,p_decimal_places=>0
+,p_format_scaling=>'none'
+,p_scaling=>'linear'
+,p_baseline_scaling=>'zero'
+,p_position=>'auto'
+,p_major_tick_rendered=>'on'
+,p_minor_tick_rendered=>'off'
+,p_tick_label_rendered=>'on'
+,p_created_on=>wwv_flow_imp.dz('20260508114502Z')
+,p_updated_on=>wwv_flow_imp.dz('20260508114502Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+end;
+/
+prompt --application/pages/page_00012
+begin
+wwv_flow_imp_page.create_page(
+ p_id=>12
+,p_name=>'Profile'
+,p_alias=>'PROFILE'
+,p_step_title=>'Profile'
+,p_autocomplete_on_off=>'OFF'
+,p_step_template=>4072355960268175073
+,p_page_template_options=>'#DEFAULT#'
+,p_protection_level=>'C'
+,p_page_component_map=>'18'
+,p_created_on=>wwv_flow_imp.dz('20260508114940Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20260509135712Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_last_updated_by=>'ADMIN'
+);
+wwv_flow_imp_page.create_report_region(
+ p_id=>wwv_flow_imp.id(167081821238794351448)
+,p_name=>'Deposits Processed'
+,p_static_id=>'deposits-processed'
+,p_title=>'Deposits Processed'
+,p_template=>2674017834225413037
+,p_display_sequence=>40
+,p_region_template_options=>'#DEFAULT#'
+,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_new_grid_row=>false
+,p_grid_column_span=>3
+,p_source_type=>'NATIVE_SQL_REPORT'
+,p_query_type=>'SQL'
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT',
+'    COUNT(*) AS VALUE,',
+'    ''Deposits Processed'' AS LABEL',
+'FROM deposits d',
+'JOIN employees e ON d.processed_by = e.employee_id',
+'WHERE UPPER(e.first_name || ''.'' || e.last_name) = UPPER(:APP_USER)'))
+,p_ajax_enabled=>'Y'
+,p_lazy_loading=>false
+,p_query_row_template=>2538654340625403440
+,p_query_num_rows=>15
+,p_query_options=>'DERIVED_REPORT_COLUMNS'
+,p_query_num_rows_type=>'NEXT_PREVIOUS_LINKS'
+,p_pagination_display_position=>'BOTTOM_RIGHT'
+,p_csv_output=>'N'
+,p_prn_output=>'N'
+,p_sort_null=>'L'
+,p_plug_query_strip_html=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260509135643Z')
+,p_updated_on=>wwv_flow_imp.dz('20260509135643Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(167081821462972351450)
+,p_query_column_id=>2
+,p_column_alias=>'LABEL'
+,p_column_display_sequence=>20
+,p_column_heading=>'Label'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260509135643Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(167081821358233351449)
+,p_query_column_id=>1
+,p_column_alias=>'VALUE'
+,p_column_display_sequence=>10
+,p_column_heading=>'Value'
+,p_column_alignment=>'RIGHT'
+,p_heading_alignment=>'RIGHT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260509135643Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_region(
+ p_id=>wwv_flow_imp.id(167081820974448351445)
+,p_name=>'My Branch'
+,p_static_id=>'my-branch'
+,p_title=>'My Branch'
+,p_template=>2674017834225413037
+,p_display_sequence=>30
+,p_region_template_options=>'#DEFAULT#'
+,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_new_grid_row=>false
+,p_grid_column_span=>3
+,p_source_type=>'NATIVE_SQL_REPORT'
+,p_query_type=>'SQL'
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT',
+'    b.branch_name AS VALUE,',
+'    ''My Branch'' AS LABEL',
+'FROM employees e',
+'JOIN branches b ON e.branch_id = b.branch_id',
+'WHERE UPPER(e.first_name || ''.'' || e.last_name) = UPPER(:APP_USER)'))
+,p_ajax_enabled=>'Y'
+,p_lazy_loading=>false
+,p_query_row_template=>2538654340625403440
+,p_query_num_rows=>15
+,p_query_options=>'DERIVED_REPORT_COLUMNS'
+,p_query_num_rows_type=>'NEXT_PREVIOUS_LINKS'
+,p_pagination_display_position=>'BOTTOM_RIGHT'
+,p_csv_output=>'N'
+,p_prn_output=>'N'
+,p_sort_null=>'L'
+,p_plug_query_strip_html=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260509135643Z')
+,p_updated_on=>wwv_flow_imp.dz('20260509135643Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(167081821166108351447)
+,p_query_column_id=>2
+,p_column_alias=>'LABEL'
+,p_column_display_sequence=>20
+,p_column_heading=>'Label'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260509135643Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(167081821044317351446)
+,p_query_column_id=>1
+,p_column_alias=>'VALUE'
+,p_column_display_sequence=>10
+,p_column_heading=>'Value'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260509135643Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(167319544668128684812)
+,p_plug_name=>'My Deposits by Method'
+,p_static_id=>'my-deposits-by-method'
+,p_title=>'My Deposits by Method'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_escape_on_http_output=>'Y'
+,p_plug_template=>4072358936313175081
+,p_plug_display_sequence=>70
+,p_plug_new_grid_row=>false
+,p_plug_grid_column_span=>4
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_plug_source_type=>'NATIVE_JET_CHART'
+,p_created_on=>wwv_flow_imp.dz('20260509135643Z')
+,p_updated_on=>wwv_flow_imp.dz('20260509135643Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_jet_chart(
+ p_id=>wwv_flow_imp.id(167319544703877684813)
+,p_region_id=>wwv_flow_imp.id(167319544668128684812)
+,p_chart_type=>'donut'
+,p_height=>'400'
+,p_animation_on_display=>'auto'
+,p_animation_on_data_change=>'auto'
+,p_data_cursor=>'auto'
+,p_data_cursor_behavior=>'auto'
+,p_hover_behavior=>'dim'
+,p_value_format_type=>'decimal'
+,p_value_decimal_places=>0
+,p_value_format_scaling=>'none'
+,p_tooltip_rendered=>'Y'
+,p_show_series_name=>true
+,p_show_value=>true
+,p_legend_rendered=>'off'
+,p_pie_other_threshold=>0
+,p_pie_selection_effect=>'highlight'
+,p_created_on=>wwv_flow_imp.dz('20260509135643Z')
+,p_updated_on=>wwv_flow_imp.dz('20260509135643Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_jet_chart_series(
+ p_id=>wwv_flow_imp.id(167319544869521684814)
+,p_chart_id=>wwv_flow_imp.id(167319544703877684813)
+,p_static_id=>'new'
+,p_seq=>10
+,p_name=>'New'
+,p_data_source_type=>'SQL'
+,p_data_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT',
+'    d.deposit_method AS label,',
+'    COUNT(*) AS value',
+'FROM deposits d',
+'JOIN employees e ON d.processed_by = e.employee_id',
+'WHERE UPPER(e.first_name || ''.'' || e.last_name) = UPPER(:APP_USER)',
+'GROUP BY d.deposit_method'))
+,p_items_value_column_name=>'VALUE'
+,p_items_label_column_name=>'LABEL'
+,p_items_label_rendered=>true
+,p_items_label_position=>'outsideSlice'
+,p_items_label_display_as=>'ALL'
+,p_created_on=>wwv_flow_imp.dz('20260509135643Z')
+,p_updated_on=>wwv_flow_imp.dz('20260509135643Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_region(
+ p_id=>wwv_flow_imp.id(167081820681962351442)
+,p_name=>'Position'
+,p_static_id=>'position'
+,p_title=>'Position'
+,p_template=>2674017834225413037
+,p_display_sequence=>20
+,p_region_template_options=>'#DEFAULT#'
+,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_grid_column_span=>3
+,p_source_type=>'NATIVE_SQL_REPORT'
+,p_query_type=>'SQL'
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT',
+'    e.position AS VALUE,',
+'    ''My Position'' AS LABEL',
+'FROM employees e',
+'WHERE UPPER(e.first_name || ''.'' || e.last_name) = UPPER(:APP_USER)'))
+,p_ajax_enabled=>'Y'
+,p_lazy_loading=>false
+,p_query_row_template=>2538654340625403440
+,p_query_num_rows=>15
+,p_query_options=>'DERIVED_REPORT_COLUMNS'
+,p_query_num_rows_type=>'NEXT_PREVIOUS_LINKS'
+,p_pagination_display_position=>'BOTTOM_RIGHT'
+,p_csv_output=>'N'
+,p_prn_output=>'N'
+,p_sort_null=>'L'
+,p_plug_query_strip_html=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260509135643Z')
+,p_updated_on=>wwv_flow_imp.dz('20260509135643Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(167081820864034351444)
+,p_query_column_id=>2
+,p_column_alias=>'LABEL'
+,p_column_display_sequence=>20
+,p_column_heading=>'Label'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260509135643Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(167081820771548351443)
+,p_query_column_id=>1
+,p_column_alias=>'VALUE'
+,p_column_display_sequence=>10
+,p_column_heading=>'Value'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260509135643Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(167319543823974684804)
+,p_plug_name=>'Recently Processed Deposits'
+,p_static_id=>'recently-processed-deposits'
+,p_title=>'Recently Processed Deposits'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4072358936313175081
+,p_plug_display_sequence=>60
+,p_plug_grid_column_span=>8
+,p_plug_item_display_point=>'ABOVE'
+,p_query_type=>'SQL'
+,p_plug_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT',
+'    d.deposit_id,',
+'    a.account_number,',
+'    c.first_name || '' '' || c.last_name AS customer_name,',
+'    TO_CHAR(d.amount, ''FM999,999,999,999.99'') AS amount,',
+'    d.deposit_method,',
+'    d.deposit_date',
+'FROM deposits d',
+'JOIN accounts a ON d.account_id = a.account_id',
+'JOIN customers c ON a.customer_id = c.customer_id',
+'JOIN employees e ON d.processed_by = e.employee_id',
+'WHERE UPPER(e.first_name || ''.'' || e.last_name) = UPPER(:APP_USER)',
+'ORDER BY d.deposit_date DESC',
+'FETCH FIRST 20 ROWS ONLY'))
+,p_plug_source_type=>'NATIVE_IR'
+,p_prn_content_disposition=>'ATTACHMENT'
+,p_prn_units=>'INCHES'
+,p_prn_paper_size=>'LETTER'
+,p_prn_width=>11
+,p_prn_height=>8.5
+,p_prn_orientation=>'HORIZONTAL'
+,p_prn_page_header=>'Recently Processed Deposits'
+,p_prn_page_header_font_color=>'#000000'
+,p_prn_page_header_font_family=>'Helvetica'
+,p_prn_page_header_font_weight=>'normal'
+,p_prn_page_header_font_size=>'12'
+,p_prn_page_footer_font_color=>'#000000'
+,p_prn_page_footer_font_family=>'Helvetica'
+,p_prn_page_footer_font_weight=>'normal'
+,p_prn_page_footer_font_size=>'12'
+,p_prn_header_bg_color=>'#EEEEEE'
+,p_prn_header_font_color=>'#000000'
+,p_prn_header_font_family=>'Helvetica'
+,p_prn_header_font_weight=>'bold'
+,p_prn_header_font_size=>'10'
+,p_prn_body_bg_color=>'#FFFFFF'
+,p_prn_body_font_color=>'#000000'
+,p_prn_body_font_family=>'Helvetica'
+,p_prn_body_font_weight=>'normal'
+,p_prn_body_font_size=>'10'
+,p_prn_border_width=>.5
+,p_prn_page_header_alignment=>'CENTER'
+,p_prn_page_footer_alignment=>'CENTER'
+,p_prn_border_color=>'#666666'
+,p_ai_enabled=>false
+,p_created_on=>wwv_flow_imp.dz('20260509135643Z')
+,p_updated_on=>wwv_flow_imp.dz('20260509135712Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'ADMIN'
+);
+wwv_flow_imp_page.create_worksheet(
+ p_id=>wwv_flow_imp.id(167319543916483684805)
+,p_max_row_count=>'1000000'
+,p_pagination_type=>'ROWS_X_TO_Y'
+,p_pagination_display_pos=>'BOTTOM_RIGHT'
+,p_report_list_mode=>'TABS'
+,p_lazy_loading=>false
+,p_show_detail_link=>'N'
+,p_show_notify=>'Y'
+,p_download_formats=>'CSV:HTML:XLSX:PDF'
+,p_enable_mail_download=>'Y'
+,p_internal_uid=>167319543916483684805
+,p_created_on=>wwv_flow_imp.dz('20260509135643Z')
+,p_updated_on=>wwv_flow_imp.dz('20260509135712Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'ADMIN'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(167319544170320684807)
+,p_db_column_name=>'ACCOUNT_NUMBER'
+,p_display_order=>20
+,p_column_identifier=>'B'
+,p_column_label=>'Account Number'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260509135643Z')
+,p_updated_on=>wwv_flow_imp.dz('20260509135643Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(167319544393106684809)
+,p_db_column_name=>'AMOUNT'
+,p_display_order=>40
+,p_column_identifier=>'D'
+,p_column_label=>'Amount'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260509135643Z')
+,p_updated_on=>wwv_flow_imp.dz('20260509135643Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(167319544202656684808)
+,p_db_column_name=>'CUSTOMER_NAME'
+,p_display_order=>30
+,p_column_identifier=>'C'
+,p_column_label=>'Customer Name'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260509135643Z')
+,p_updated_on=>wwv_flow_imp.dz('20260509135643Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(167319544554609684811)
+,p_db_column_name=>'DEPOSIT_DATE'
+,p_display_order=>60
+,p_column_identifier=>'F'
+,p_column_label=>'Deposit Date'
+,p_column_type=>'DATE'
+,p_heading_alignment=>'LEFT'
+,p_tz_dependent=>'N'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260509135643Z')
+,p_updated_on=>wwv_flow_imp.dz('20260509135643Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(167319544086448684806)
+,p_db_column_name=>'DEPOSIT_ID'
+,p_display_order=>10
+,p_column_identifier=>'A'
+,p_column_label=>'Deposit Id'
+,p_column_type=>'NUMBER'
+,p_heading_alignment=>'RIGHT'
+,p_column_alignment=>'RIGHT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260509135643Z')
+,p_updated_on=>wwv_flow_imp.dz('20260509135643Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_column(
+ p_id=>wwv_flow_imp.id(167319544427936684810)
+,p_db_column_name=>'DEPOSIT_METHOD'
+,p_display_order=>50
+,p_column_identifier=>'E'
+,p_column_label=>'Deposit Method'
+,p_column_type=>'STRING'
+,p_heading_alignment=>'LEFT'
+,p_use_as_row_header=>'N'
+,p_available_clientside=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260509135643Z')
+,p_updated_on=>wwv_flow_imp.dz('20260509135643Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_worksheet_rpt(
+ p_id=>wwv_flow_imp.id(167321798839525058067)
+,p_application_user=>'APXWS_DEFAULT'
+,p_report_seq=>10
+,p_report_alias=>'1673217989'
+,p_status=>'PUBLIC'
+,p_is_default=>'Y'
+,p_report_columns=>'DEPOSIT_ID:ACCOUNT_NUMBER:CUSTOMER_NAME:AMOUNT:DEPOSIT_METHOD:DEPOSIT_DATE'
+,p_created_on=>wwv_flow_imp.dz('20260509135712Z')
+,p_updated_on=>wwv_flow_imp.dz('20260509135712Z')
+,p_created_by=>'ADMIN'
+,p_updated_by=>'ADMIN'
+);
+wwv_flow_imp_page.create_report_region(
+ p_id=>wwv_flow_imp.id(167081819964765351435)
+,p_name=>'Staff Profile'
+,p_static_id=>'staff-profile'
+,p_title=>'Staff Profile'
+,p_template=>2674017834225413037
+,p_display_sequence=>10
+,p_region_template_options=>'#DEFAULT#'
+,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_source_type=>'NATIVE_SQL_REPORT'
+,p_query_type=>'SQL'
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT',
+'    e.first_name || '' '' || e.last_name AS full_name,',
+'    e.position,',
+'    e.salary,',
+'    e.hire_date,',
+'    b.branch_name,',
+'    b.city',
+'FROM employees e',
+'JOIN branches b ON e.branch_id = b.branch_id',
+'WHERE UPPER(e.first_name || ''.'' || e.last_name) = UPPER(:APP_USER)'))
+,p_ajax_enabled=>'Y'
+,p_lazy_loading=>false
+,p_query_row_template=>2538654340625403440
+,p_query_num_rows=>15
+,p_query_options=>'DERIVED_REPORT_COLUMNS'
+,p_query_num_rows_type=>'NEXT_PREVIOUS_LINKS'
+,p_pagination_display_position=>'BOTTOM_RIGHT'
+,p_csv_output=>'N'
+,p_prn_output=>'N'
+,p_sort_null=>'L'
+,p_plug_query_strip_html=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260509135642Z')
+,p_updated_on=>wwv_flow_imp.dz('20260509135643Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(167081820439619351440)
+,p_query_column_id=>5
+,p_column_alias=>'BRANCH_NAME'
+,p_column_display_sequence=>50
+,p_column_heading=>'Branch Name'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260509135643Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(167081820559130351441)
+,p_query_column_id=>6
+,p_column_alias=>'CITY'
+,p_column_display_sequence=>60
+,p_column_heading=>'City'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260509135643Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(167081820004393351436)
+,p_query_column_id=>1
+,p_column_alias=>'FULL_NAME'
+,p_column_display_sequence=>10
+,p_column_heading=>'Full Name'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260509135643Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(167081820338151351439)
+,p_query_column_id=>4
+,p_column_alias=>'HIRE_DATE'
+,p_column_display_sequence=>40
+,p_column_heading=>'Hire Date'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260509135643Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(167081820171199351437)
+,p_query_column_id=>2
+,p_column_alias=>'POSITION'
+,p_column_display_sequence=>20
+,p_column_heading=>'Position'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260509135643Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(167081820263577351438)
+,p_query_column_id=>3
+,p_column_alias=>'SALARY'
+,p_column_display_sequence=>30
+,p_column_heading=>'Salary'
+,p_column_alignment=>'RIGHT'
+,p_heading_alignment=>'RIGHT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260509135643Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_region(
+ p_id=>wwv_flow_imp.id(167319543409300684801)
+,p_name=>'Total Processed'
+,p_static_id=>'total-processed'
+,p_title=>'Total Processed'
+,p_template=>2674017834225413037
+,p_display_sequence=>50
+,p_region_template_options=>'#DEFAULT#'
+,p_component_template_options=>'#DEFAULT#:t-Report--altRowsDefault:t-Report--rowHighlight'
+,p_new_grid_row=>false
+,p_grid_column_span=>3
+,p_source_type=>'NATIVE_SQL_REPORT'
+,p_query_type=>'SQL'
+,p_source=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'SELECT',
+'    TO_CHAR(SUM(d.amount), ''FM999,999,999,999.99'') AS VALUE,',
+'    ''Total Amount Processed'' AS LABEL',
+'FROM deposits d',
+'JOIN employees e ON d.processed_by = e.employee_id',
+'WHERE UPPER(e.first_name || ''.'' || e.last_name) = UPPER(:APP_USER)'))
+,p_ajax_enabled=>'Y'
+,p_lazy_loading=>false
+,p_query_row_template=>2538654340625403440
+,p_query_num_rows=>15
+,p_query_options=>'DERIVED_REPORT_COLUMNS'
+,p_query_num_rows_type=>'NEXT_PREVIOUS_LINKS'
+,p_pagination_display_position=>'BOTTOM_RIGHT'
+,p_csv_output=>'N'
+,p_prn_output=>'N'
+,p_sort_null=>'L'
+,p_plug_query_strip_html=>'N'
+,p_created_on=>wwv_flow_imp.dz('20260509135643Z')
+,p_updated_on=>wwv_flow_imp.dz('20260509135643Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(167319543736854684803)
+,p_query_column_id=>2
+,p_column_alias=>'LABEL'
+,p_column_display_sequence=>20
+,p_column_heading=>'Label'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260509135643Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_report_columns(
+ p_id=>wwv_flow_imp.id(167319543616771684802)
+,p_query_column_id=>1
+,p_column_alias=>'VALUE'
+,p_column_display_sequence=>10
+,p_column_heading=>'Value'
+,p_heading_alignment=>'LEFT'
+,p_disable_sort_column=>'N'
+,p_derived_column=>'N'
+,p_include_in_export=>'Y'
+,p_updated_on=>wwv_flow_imp.dz('20260509135643Z')
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+end;
+/
+prompt --application/pages/page_00013
+begin
+wwv_flow_imp_page.create_page(
+ p_id=>13
+,p_name=>'New Customer'
+,p_alias=>'NEW-CUSTOMER'
+,p_page_mode=>'MODAL'
+,p_step_title=>'New Customer'
+,p_autocomplete_on_off=>'OFF'
+,p_step_template=>2100407606326202693
+,p_page_template_options=>'#DEFAULT#'
+,p_dialog_resizable=>'Y'
+,p_protection_level=>'C'
+,p_page_component_map=>'16'
+,p_created_on=>wwv_flow_imp.dz('20260514192846Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20260514195559Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_last_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(168095973058436642718)
+,p_plug_name=>'Add New Customer'
+,p_static_id=>'add-new-customer'
+,p_title=>'Add New Customer'
+,p_region_template_options=>'#DEFAULT#:t-Region--scrollBody'
+,p_plug_template=>4072358936313175081
+,p_plug_display_sequence=>10
+,p_plug_item_display_point=>'ABOVE'
+,p_location=>null
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'expand_shortcuts', 'N',
+  'output_as', 'HTML')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20260514194555Z')
+,p_updated_on=>wwv_flow_imp.dz('20260514194555Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(168095973932022642727)
+,p_button_sequence=>70
+,p_button_plug_id=>wwv_flow_imp.id(168095973058436642718)
+,p_button_name=>'CANCEL'
+,p_static_id=>'cancel'
+,p_button_action=>'REDIRECT_PAGE'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4072362960822175091
+,p_button_image_alt=>'Cancel'
+,p_button_position=>'CLOSE'
+,p_button_redirect_url=>'f?p=&APP_ID.:2:&SESSION.::&DEBUG.:::'
+,p_warn_on_unsaved_changes=>null
+,p_created_on=>wwv_flow_imp.dz('20260514194555Z')
+,p_updated_on=>wwv_flow_imp.dz('20260514194555Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(168095973887579642726)
+,p_button_sequence=>70
+,p_button_plug_id=>wwv_flow_imp.id(168095973058436642718)
+,p_button_name=>'SAVE_CUSTOMER'
+,p_static_id=>'save-customer'
+,p_button_action=>'SUBMIT'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4072362960822175091
+,p_button_is_hot=>'Y'
+,p_button_image_alt=>'Save Customer'
+,p_button_position=>'HELP'
+,p_created_on=>wwv_flow_imp.dz('20260514194555Z')
+,p_updated_on=>wwv_flow_imp.dz('20260514194555Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_branch(
+ p_id=>wwv_flow_imp.id(168095975098686642738)
+,p_branch_name=>'Close Dialog'
+,p_branch_action=>'f?p=&APP_ID.:2:&SESSION.::&DEBUG.:::&success_msg=#SUCCESS_MSG#'
+,p_branch_point=>'AFTER_PROCESSING'
+,p_branch_type=>'REDIRECT_URL'
+,p_branch_when_button_id=>wwv_flow_imp.id(168095973887579642726)
+,p_branch_sequence=>10
+,p_created_on=>wwv_flow_imp.dz('20260514194555Z')
+,p_updated_on=>wwv_flow_imp.dz('20260514194555Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(168095973425915642722)
+,p_name=>'P13_DATE_OF_BIRTH'
+,p_item_sequence=>30
+,p_item_plug_id=>wwv_flow_imp.id(168095973058436642718)
+,p_prompt=>'Date Of Birth'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_DATE_PICKER_APEX'
+,p_cSize=>30
+,p_field_template=>1609121967514267634
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'display_as', 'POPUP',
+  'max_date', 'NONE',
+  'min_date', 'NONE',
+  'multiple_months', 'N',
+  'show_time', 'N',
+  'use_defaults', 'Y')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20260514194555Z')
+,p_updated_on=>wwv_flow_imp.dz('20260514194555Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(168095973748289642725)
+,p_name=>'P13_EMAIL'
+,p_item_sequence=>60
+,p_item_plug_id=>wwv_flow_imp.id(168095973058436642718)
+,p_prompt=>'Email'
+,p_placeholder=>'Enter email address'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_TEXT_FIELD'
+,p_cSize=>30
+,p_field_template=>1609121967514267634
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'disabled', 'N',
+  'submit_when_enter_pressed', 'N',
+  'subtype', 'TEXT',
+  'trim_spaces', 'BOTH')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20260514194555Z')
+,p_updated_on=>wwv_flow_imp.dz('20260514194555Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(168095973143218642719)
+,p_name=>'P13_FIRST_NAME'
+,p_item_sequence=>10
+,p_item_plug_id=>wwv_flow_imp.id(168095973058436642718)
+,p_prompt=>'First Name'
+,p_placeholder=>'Enter first name'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_TEXT_FIELD'
+,p_cSize=>30
+,p_field_template=>1609121967514267634
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'disabled', 'N',
+  'submit_when_enter_pressed', 'N',
+  'subtype', 'TEXT',
+  'trim_spaces', 'BOTH')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20260514194555Z')
+,p_updated_on=>wwv_flow_imp.dz('20260514194555Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(168095973370584642721)
+,p_name=>'P13_LAST_NAME'
+,p_item_sequence=>20
+,p_item_plug_id=>wwv_flow_imp.id(168095973058436642718)
+,p_prompt=>'Last Name'
+,p_placeholder=>'Enter last name'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_TEXT_FIELD'
+,p_cSize=>30
+,p_field_template=>1609121967514267634
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'disabled', 'N',
+  'submit_when_enter_pressed', 'N',
+  'subtype', 'TEXT',
+  'trim_spaces', 'BOTH')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20260514194555Z')
+,p_updated_on=>wwv_flow_imp.dz('20260514194555Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(168095973581417642723)
+,p_name=>'P13_NATIONAL_ID'
+,p_item_sequence=>40
+,p_item_plug_id=>wwv_flow_imp.id(168095973058436642718)
+,p_prompt=>'National ID'
+,p_placeholder=>'e.g. 123-45-6789'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_TEXT_FIELD'
+,p_cSize=>30
+,p_field_template=>1609121967514267634
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'disabled', 'N',
+  'submit_when_enter_pressed', 'N',
+  'subtype', 'TEXT',
+  'trim_spaces', 'BOTH')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20260514194555Z')
+,p_updated_on=>wwv_flow_imp.dz('20260514194555Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(168095973627440642724)
+,p_name=>'P13_PHONE'
+,p_item_sequence=>50
+,p_item_plug_id=>wwv_flow_imp.id(168095973058436642718)
+,p_prompt=>'Phone'
+,p_placeholder=>'Enter phone number'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_TEXT_FIELD'
+,p_cSize=>30
+,p_field_template=>1609121967514267634
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'disabled', 'N',
+  'submit_when_enter_pressed', 'N',
+  'subtype', 'TEXT',
+  'trim_spaces', 'BOTH')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20260514194555Z')
+,p_updated_on=>wwv_flow_imp.dz('20260514194555Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_validation(
+ p_id=>wwv_flow_imp.id(168095974902041642737)
+,p_validation_name=>'Email Must Be Unique'
+,p_static_id=>'email-must-be-unique'
+,p_validation_sequence=>70
+,p_validation=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'DECLARE',
+'    v_count NUMBER;',
+'BEGIN',
+'    SELECT COUNT(*)',
+'    INTO v_count',
+'    FROM customers',
+'    WHERE email = :P13_EMAIL;',
+'',
+'    IF v_count = 0 THEN',
+'        RETURN TRUE;',
+'    ELSE',
+'        RETURN FALSE;',
+'    END IF;',
+'END;'))
+,p_validation2=>'PLSQL'
+,p_validation_type=>'FUNC_BODY_RETURNING_BOOLEAN'
+,p_error_message=>'A customer with this email already exists'
+,p_associated_item=>wwv_flow_imp.id(168095973748289642725)
+,p_error_display_location=>'INLINE_WITH_FIELD_AND_NOTIFICATION'
+,p_created_on=>wwv_flow_imp.dz('20260514194555Z')
+,p_updated_on=>wwv_flow_imp.dz('20260514194555Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_validation(
+ p_id=>wwv_flow_imp.id(168095974724581642735)
+,p_validation_name=>'Email Required'
+,p_static_id=>'email-required'
+,p_validation_sequence=>50
+,p_validation=>'P13_EMAIL'
+,p_validation_type=>'ITEM_NOT_NULL'
+,p_error_message=>'Email is required'
+,p_error_display_location=>'INLINE_WITH_FIELD_AND_NOTIFICATION'
+,p_created_on=>wwv_flow_imp.dz('20260514194555Z')
+,p_updated_on=>wwv_flow_imp.dz('20260514194555Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_validation(
+ p_id=>wwv_flow_imp.id(168095974313152642731)
+,p_validation_name=>'First Name Required'
+,p_static_id=>'first-name-required'
+,p_validation_sequence=>10
+,p_validation=>'P13_FIRST_NAME'
+,p_validation_type=>'ITEM_NOT_NULL'
+,p_error_message=>'First name is required'
+,p_error_display_location=>'INLINE_WITH_FIELD_AND_NOTIFICATION'
+,p_created_on=>wwv_flow_imp.dz('20260514194555Z')
+,p_updated_on=>wwv_flow_imp.dz('20260514194555Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_validation(
+ p_id=>wwv_flow_imp.id(168095974415972642732)
+,p_validation_name=>'Last Name Required'
+,p_static_id=>'last-name-required'
+,p_validation_sequence=>20
+,p_validation=>'P13_LAST_NAME'
+,p_validation_type=>'ITEM_NOT_NULL'
+,p_error_message=>'Last name is required'
+,p_error_display_location=>'INLINE_WITH_FIELD_AND_NOTIFICATION'
+,p_created_on=>wwv_flow_imp.dz('20260514194555Z')
+,p_updated_on=>wwv_flow_imp.dz('20260514194555Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_validation(
+ p_id=>wwv_flow_imp.id(168095974687303642734)
+,p_validation_name=>'National ID Format'
+,p_static_id=>'national-id-format'
+,p_validation_sequence=>40
+,p_validation=>'REGEXP_LIKE(:P13_NATIONAL_ID, ''^\d{3}-\d{2}-\d{4}$'')'
+,p_validation2=>'PLSQL'
+,p_validation_type=>'EXPRESSION'
+,p_error_message=>'National ID must be in format XXX-XX-XXXX'
+,p_associated_item=>wwv_flow_imp.id(168095973581417642723)
+,p_error_display_location=>'INLINE_WITH_FIELD_AND_NOTIFICATION'
+,p_created_on=>wwv_flow_imp.dz('20260514194555Z')
+,p_updated_on=>wwv_flow_imp.dz('20260514194555Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_validation(
+ p_id=>wwv_flow_imp.id(168095974888273642736)
+,p_validation_name=>'National ID Must Be Unique'
+,p_static_id=>'national-id-must-be-unique'
+,p_validation_sequence=>60
+,p_validation=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'DECLARE',
+'    v_count NUMBER;',
+'BEGIN',
+'    SELECT COUNT(*)',
+'    INTO v_count',
+'    FROM customers',
+'    WHERE national_id = :P13_NATIONAL_ID;',
+'',
+'    IF v_count = 0 THEN',
+'        RETURN TRUE;',
+'    ELSE',
+'        RETURN FALSE;',
+'    END IF;',
+'END;'))
+,p_validation2=>'PLSQL'
+,p_validation_type=>'FUNC_BODY_RETURNING_BOOLEAN'
+,p_error_message=>'A customer with this National ID already exists'
+,p_associated_item=>wwv_flow_imp.id(168095973581417642723)
+,p_error_display_location=>'INLINE_WITH_FIELD_AND_NOTIFICATION'
+,p_created_on=>wwv_flow_imp.dz('20260514194555Z')
+,p_updated_on=>wwv_flow_imp.dz('20260514194555Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_validation(
+ p_id=>wwv_flow_imp.id(168095974575111642733)
+,p_validation_name=>'National ID Required'
+,p_static_id=>'national-id-required'
+,p_validation_sequence=>30
+,p_validation=>'P13_NATIONAL_ID'
+,p_validation_type=>'ITEM_NOT_NULL'
+,p_error_message=>'National ID is required'
+,p_error_display_location=>'INLINE_WITH_FIELD_AND_NOTIFICATION'
+,p_created_on=>wwv_flow_imp.dz('20260514194555Z')
+,p_updated_on=>wwv_flow_imp.dz('20260514194555Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_process(
+ p_id=>wwv_flow_imp.id(168095974263242642730)
+,p_process_sequence=>10
+,p_process_point=>'AFTER_SUBMIT'
+,p_process_type=>'NATIVE_PLSQL'
+,p_process_name=>'Insert New Customer'
+,p_static_id=>'insert-new-customer'
+,p_process_sql_clob=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'INSERT INTO customers (',
+'    first_name,',
+'    last_name,',
+'    date_of_birth,',
+'    national_id,',
+'    phone,',
+'    email,',
+'    created_at',
+')',
+'VALUES (',
+'    :P13_FIRST_NAME,',
+'    :P13_LAST_NAME,',
+'    CAST(:P13_DATE_OF_BIRTH AS DATE),',
+'    :P13_NATIONAL_ID,',
+'    :P13_PHONE,',
+'    :P13_EMAIL,',
+'    SYSDATE',
+');'))
+,p_process_clob_language=>'PLSQL'
+,p_process_error_message=>wwv_flow_string.join(wwv_flow_t_varchar2(
+'&APEX$ERROR_MESSAGE.',
+'',
+''))
+,p_error_display_location=>'INLINE_IN_NOTIFICATION'
+,p_process_success_message=>'Customer added successfully'
+,p_internal_uid=>168095974263242642730
+,p_created_on=>wwv_flow_imp.dz('20260514194555Z')
+,p_updated_on=>wwv_flow_imp.dz('20260514195559Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+end;
+/
+prompt --application/pages/page_09999
+begin
+wwv_flow_imp_page.create_page(
+ p_id=>9999
+,p_name=>'Login Page'
+,p_alias=>'LOGIN'
+,p_step_title=>'Apex Bank - Log In'
+,p_warn_on_unsaved_changes=>'N'
+,p_first_item=>'AUTO_FIRST_ITEM'
+,p_autocomplete_on_off=>'OFF'
+,p_step_template=>2101157952850466385
+,p_page_template_options=>'#DEFAULT#'
+,p_page_is_public_y_n=>'Y'
+,p_protection_level=>'C'
+,p_page_component_map=>'12'
+,p_created_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_last_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_plug(
+ p_id=>wwv_flow_imp.id(163968836299975389466)
+,p_plug_name=>'Apex Bank'
+,p_static_id=>'apex-bank'
+,p_region_template_options=>'#DEFAULT#'
+,p_escape_on_http_output=>'N'
+,p_plug_template=>2674157997338192145
+,p_plug_display_sequence=>10
+,p_plug_item_display_point=>'ABOVE'
+,p_plug_query_headings_type=>'COLON_DELMITED_LIST'
+,p_region_image=>'#APP_FILES#icons/app-icon-512.png'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'expand_shortcuts', 'N',
+  'output_as', 'HTML',
+  'show_line_breaks', 'Y')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_updated_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_button(
+ p_id=>wwv_flow_imp.id(163968837934332389469)
+,p_button_sequence=>40
+,p_button_plug_id=>wwv_flow_imp.id(163968836299975389466)
+,p_button_name=>'LOGIN'
+,p_static_id=>'login'
+,p_button_action=>'SUBMIT'
+,p_button_template_options=>'#DEFAULT#'
+,p_button_template_id=>4072362960822175091
+,p_button_is_hot=>'Y'
+,p_button_image_alt=>'Sign In'
+,p_button_position=>'NEXT'
+,p_grid_new_row=>'Y'
+,p_grid_new_column=>'Y'
+,p_created_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_updated_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(163968837157637389468)
+,p_name=>'P9999_PASSWORD'
+,p_item_sequence=>20
+,p_item_plug_id=>wwv_flow_imp.id(163968836299975389466)
+,p_prompt=>'Password'
+,p_placeholder=>'Password'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_PASSWORD'
+,p_cSize=>40
+,p_cMaxlength=>100
+,p_tag_attributes=>'autocomplete="current-password"'
+,p_label_alignment=>'RIGHT'
+,p_field_template=>2040785906935475274
+,p_item_icon_css_classes=>'fa-key'
+,p_item_template_options=>'#DEFAULT#'
+,p_is_persistent=>'N'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'submit_when_enter_pressed', 'Y')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_updated_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(163968837594688389469)
+,p_name=>'P9999_REMEMBER'
+,p_item_sequence=>30
+,p_item_plug_id=>wwv_flow_imp.id(163968836299975389466)
+,p_prompt=>'Remember username'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_SINGLE_CHECKBOX'
+,p_label_alignment=>'RIGHT'
+,p_display_when=>'apex_authentication.persistent_cookies_enabled'
+,p_display_when2=>'PLSQL'
+,p_display_when_type=>'EXPRESSION'
+,p_field_template=>2040785906935475274
+,p_item_template_options=>'#DEFAULT#'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'checked_value', '',
+  'unchecked_value', '',
+  'use_defaults', 'Y')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_updated_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_item(
+ p_id=>wwv_flow_imp.id(163968836785291389467)
+,p_name=>'P9999_USERNAME'
+,p_item_sequence=>10
+,p_item_plug_id=>wwv_flow_imp.id(163968836299975389466)
+,p_prompt=>'Username'
+,p_placeholder=>'Username'
+,p_source_type=>'ALWAYS_NULL'
+,p_display_as=>'NATIVE_TEXT_FIELD'
+,p_cSize=>40
+,p_cMaxlength=>100
+,p_tag_attributes=>'autocomplete="username"'
+,p_label_alignment=>'RIGHT'
+,p_field_template=>2040785906935475274
+,p_item_icon_css_classes=>'fa-user'
+,p_item_template_options=>'#DEFAULT#'
+,p_is_persistent=>'N'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'disabled', 'N',
+  'submit_when_enter_pressed', 'N',
+  'subtype', 'TEXT',
+  'trim_spaces', 'BOTH')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_updated_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_process(
+ p_id=>wwv_flow_imp.id(163968842166555389473)
+,p_process_sequence=>30
+,p_process_point=>'AFTER_SUBMIT'
+,p_process_type=>'NATIVE_SESSION_STATE'
+,p_process_name=>'Clear Page(s) Cache'
+,p_static_id=>'clear-page-s-cache'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'type', 'CLEAR_CACHE_CURRENT_PAGE')).to_clob
+,p_error_display_location=>'INLINE_IN_NOTIFICATION'
+,p_internal_uid=>163968842166555389473
+,p_created_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_updated_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_process(
+ p_id=>wwv_flow_imp.id(163968841779008389473)
+,p_process_sequence=>10
+,p_process_point=>'BEFORE_HEADER'
+,p_process_type=>'NATIVE_PLSQL'
+,p_process_name=>'Get Username Cookie'
+,p_static_id=>'get-username-cookie'
+,p_process_sql_clob=>wwv_flow_string.join(wwv_flow_t_varchar2(
+':P9999_USERNAME := apex_authentication.get_login_username_cookie;',
+':P9999_REMEMBER := case when :P9999_USERNAME is not null then ''Y'' end;'))
+,p_process_clob_language=>'PLSQL'
+,p_internal_uid=>163968841779008389473
+,p_created_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_updated_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_process(
+ p_id=>wwv_flow_imp.id(163968838237645389470)
+,p_process_sequence=>20
+,p_process_point=>'AFTER_SUBMIT'
+,p_process_type=>'NATIVE_INVOKE_API'
+,p_process_name=>'Login'
+,p_static_id=>'login'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'package', 'APEX_AUTHENTICATION',
+  'package_method', 'LOGIN',
+  'type', 'PLSQL_PACKAGE')).to_clob
+,p_error_display_location=>'INLINE_IN_NOTIFICATION'
+,p_internal_uid=>163968838237645389470
+,p_created_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_updated_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_shared.create_invokeapi_comp_param(
+ p_id=>wwv_flow_imp.id(163968839206327389471)
+,p_page_process_id=>wwv_flow_imp.id(163968838237645389470)
+,p_page_id=>9999
+,p_name=>'p_password'
+,p_direction=>'IN'
+,p_data_type=>'VARCHAR2'
+,p_has_default=>false
+,p_display_sequence=>2
+,p_value_type=>'ITEM'
+,p_value=>'P9999_PASSWORD'
+,p_created_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_updated_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_shared.create_invokeapi_comp_param(
+ p_id=>wwv_flow_imp.id(163968839760050389471)
+,p_page_process_id=>wwv_flow_imp.id(163968838237645389470)
+,p_page_id=>9999
+,p_name=>'p_set_persistent_auth'
+,p_direction=>'IN'
+,p_data_type=>'BOOLEAN'
+,p_has_default=>true
+,p_display_sequence=>3
+,p_value_type=>'API_DEFAULT'
+,p_created_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_updated_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_shared.create_invokeapi_comp_param(
+ p_id=>wwv_flow_imp.id(163968838707569389471)
+,p_page_process_id=>wwv_flow_imp.id(163968838237645389470)
+,p_page_id=>9999
+,p_name=>'p_username'
+,p_direction=>'IN'
+,p_data_type=>'VARCHAR2'
+,p_has_default=>false
+,p_display_sequence=>1
+,p_value_type=>'ITEM'
+,p_value=>'P9999_USERNAME'
+,p_created_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_updated_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_page.create_page_process(
+ p_id=>wwv_flow_imp.id(163968840190964389472)
+,p_process_sequence=>10
+,p_process_point=>'AFTER_SUBMIT'
+,p_process_type=>'NATIVE_INVOKE_API'
+,p_process_name=>'Set Username Cookie'
+,p_static_id=>'set-username-cookie'
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'package', 'APEX_AUTHENTICATION',
+  'package_method', 'SEND_LOGIN_USERNAME_COOKIE',
+  'type', 'PLSQL_PACKAGE')).to_clob
+,p_error_display_location=>'INLINE_IN_NOTIFICATION'
+,p_internal_uid=>163968840190964389472
+,p_created_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_updated_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_shared.create_invokeapi_comp_param(
+ p_id=>wwv_flow_imp.id(163968841110108389472)
+,p_page_process_id=>wwv_flow_imp.id(163968840190964389472)
+,p_page_id=>9999
+,p_name=>'p_consent'
+,p_direction=>'IN'
+,p_data_type=>'BOOLEAN'
+,p_has_default=>false
+,p_display_sequence=>2
+,p_value_type=>'ITEM'
+,p_value=>'P9999_REMEMBER'
+,p_created_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_updated_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+wwv_flow_imp_shared.create_invokeapi_comp_param(
+ p_id=>wwv_flow_imp.id(163968840629155389472)
+,p_page_process_id=>wwv_flow_imp.id(163968840190964389472)
+,p_page_id=>9999
+,p_name=>'p_username'
+,p_direction=>'IN'
+,p_data_type=>'VARCHAR2'
+,p_has_default=>false
+,p_display_sequence=>1
+,p_value_type=>'EXPRESSION'
+,p_value_language=>'PLSQL'
+,p_value=>'lower( :P9999_USERNAME )'
+,p_created_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_updated_on=>wwv_flow_imp.dz('20260428112904Z')
+,p_created_by=>'230107189@SDU.EDU.KZ'
+,p_updated_by=>'230107189@SDU.EDU.KZ'
+);
+end;
+/
+prompt --application/deployment/definition
+begin
+null;
+end;
+/
+prompt --application/deployment/checks
+begin
+null;
+end;
+/
+prompt --application/deployment/buildoptions
+begin
+null;
+end;
+/
+prompt --application/end_environment
+begin
+wwv_flow_imp.import_end(p_auto_install_sup_obj => nvl(wwv_flow_application_install.get_auto_install_sup_obj, false)
+);
+commit;
+end;
+/
+set verify on feedback on define on
+prompt  ...done
